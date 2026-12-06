@@ -1,0 +1,129 @@
+---
+title: "Value inputs"
+sidebarTitle: "Overview"
+description: "Set a field's value with fixed text, a number, true or false, another column, or an expression computed for each row."
+---
+
+A **value input** sets the value a field writes into your data: an override column, a computed column, a default for unmatched rows, a condition, a join key, and more. Use value inputs to modify data as it moves through **Connect** and **Model**.
+
+Each value input pairs a **value-type menu** with a box for the value. Choose the type first, then enter the value.
+
+Value inputs work at the **row level**: they set each row's value from that row. To total or roll up data across rows, use [Generate](/pipeline/build/generate-artifacts). See [Row-level values, aggregation in Generate](/authoring/value-inputs/expressions#row-level-values-aggregation-in-generate).
+
+<Frame caption="The value-type menu: Text, Number, True or false, Column, and Expression">
+  <img src="/images/fig-51-expression-value-type-menu.png" alt="The value-type menu beside a value field, with Text, Number, True or false, Column, and Expression options; Expression is selected and the field holds SUBSTR(x_cost_center, 1, 3)" style={{ width: "100%", maxWidth: "380px" }} />
+</Frame>
+
+## The five value types
+
+<CardGroup cols={3}>
+  <Card title="Text" icon="font" href="#text">
+    Fixed text on every row, such as `Production`.
+  </Card>
+  <Card title="Number" icon="hashtag" href="#number">
+    A fixed number on every row, such as `100`.
+  </Card>
+  <Card title="True or false" icon="toggle-on" href="#true-or-false">
+    A fixed flag on every row, such as `true`.
+  </Card>
+  <Card title="Column" icon="table-columns" href="#column">
+    Another column's value from the same row, such as `ListCost`.
+  </Card>
+  <Card title="Expression" icon="function" href="#expression">
+    A value computed from each row, such as `ListCost * 0.9`.
+  </Card>
+</CardGroup>
+
+## Which type to choose
+
+| You want | Choose | The column holds |
+| --- | --- | --- |
+| The same label on every row | **Text** | Text |
+| The same amount on every row | **Number** | A decimal number |
+| The same flag on every row | **True or false** | True or false |
+| A copy of another column | **Column** | Whatever that column holds |
+| To change, combine, or decide between values | **Expression** | Whatever the expression returns |
+
+The type you choose decides what kind of column you get, and that matters later: math works only on numbers, a comparison only matches like with like, and a Lookup joins only columns of the same type.
+
+## Text
+
+Type the text as it should appear, without quotes. Apostrophes work as typed, so `O'Brien` stays `O'Brien`. Text can be left empty, and it's the type a new value input starts with.
+
+| Scenario | Value | Each row gets |
+| --- | --- | --- |
+| Label every row of a source in an override column, `x_environment` (Connect) | `Production` | `Production` |
+| Owner for rows a Lookup can't match, as its default value (Enrich) | `Unassigned` | `Unassigned` where there's no match |
+| Mapping condition: `RegionId` equals… (Enrich) | `us-east-1` | Rows in `us-east-1` match |
+
+<Warning>
+Text that looks like a number is still text. `100` entered as Text can't be multiplied, and comparing it to a number never matches. As the default for a number column, Text turns the whole column into text, so `1.5` becomes `"1.5"`. Use **Number** for amounts.
+</Warning>
+
+## Number
+
+Type digits, with an optional decimal point: `100` or `0.25`. A value that isn't a number is rejected.
+
+| Scenario | Value | Each row gets |
+| --- | --- | --- |
+| Cost for rows a Lookup can't match, as its default value (Enrich) | `0` | `0.0` where there's no match |
+| A fixed monthly fee in a computed column, `x_platform_fee` (Enrich) | `250` | `250.0` |
+| Mapping condition: `BilledCost` is greater than… (Enrich) | `1000` | Rows above 1,000 match |
+
+<Note>
+A Number value is always a decimal number: `100` becomes `100.0`. Used as the default for a whole-number column, it turns that column into decimals too. Where you need a whole number, such as a Lookup join key, use an **Expression** instead: `CAST(100 AS INT)`.
+</Note>
+
+## True or false
+
+Type `true` or `false`, in any case. Anything else, such as `yes`, is rejected.
+
+| Scenario | Value | Each row gets |
+| --- | --- | --- |
+| Flag every row of a shared-services source, `x_is_shared` (Connect) | `true` | `true` |
+| Flag for rows a Lookup can't match, as its default value (Enrich) | `false` | `false` where there's no match |
+
+Use it for columns that hold true or false. As the default for a text column, it becomes the text `"true"` or `"false"`.
+
+## Column
+
+Type the column's name as it appears, without quotes, even if it contains spaces: `Billed Cost` works as typed. Autocomplete suggests the columns available at the stage you're editing.
+
+| Scenario | Value | Each row gets |
+| --- | --- | --- |
+| Keep the original before you change it, in `x_list_cost_original` (Prepare) | `ListCost` | That row's `ListCost` |
+| Lookup join: the cost dataset's key (Enrich) | `x_cost_center` | Matched to the business dataset's key |
+| Owner for rows a Lookup can't match, from another column (Enrich) | `x_owner_tag` | That row's `x_owner_tag` |
+
+A Column value keeps the source column's type exactly, which makes it the safest choice for join keys and defaults. A Lookup joins only columns of the same type: if one side holds text and the other numbers, use an Expression with `CAST` on one side.
+
+## Expression
+
+Type a SQL expression. It's evaluated for each row and can use any of the row's columns. Inside an expression, text goes in single quotes and column names with spaces go in double quotes.
+
+| Scenario | Value | Each row gets |
+| --- | --- | --- |
+| A discounted cost in a computed column, `x_net_cost` (Enrich) | `ROUND(ListCost * 0.9, 2)` | That row's `ListCost`, less 10% |
+| A key built from two tags (Prepare) | `CONCAT_WS('/', x_team, x_env)` | `core/prod` |
+| Lookup join on a cleaned-up key (Enrich) | `UPPER(TRIM(x_cost_center))` | Matched regardless of case and spaces |
+| A derived business dataset's date column (Connect) | `DATE(x_usage_date, '%Y%m%d')` | A date |
+
+The column holds whatever the expression returns. To control the type, end with `CAST`, for example `CAST(x_val AS DOUBLE)`. See [Expressions](/authoring/value-inputs/expressions) and the [function reference](/authoring/value-inputs/function-reference).
+
+## Fields that offer fewer types
+
+Some fields offer only the types that make sense for them:
+
+- **Date fields**, such as a derived business dataset's date column, offer **Column** and **Expression**.
+- **Fields that transform an existing column**, such as an Unpack operator's target column transformation, take only an **Expression**. Write `{target_column}` where the column's value goes: `UPPER({target_column})`.
+
+## Next
+
+<CardGroup cols={2}>
+  <Card title="Expressions" icon="function" href="/authoring/value-inputs/expressions">
+    How to write an expression, what it returns, and the behaviour to know about.
+  </Card>
+  <Card title="Function reference" icon="book" href="/authoring/value-inputs/function-reference">
+    Every operator and function by category, with an example and its result.
+  </Card>
+</CardGroup>

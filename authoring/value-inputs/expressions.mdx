@@ -1,0 +1,103 @@
+---
+title: "Expressions"
+description: "How to write an expression, what it returns, and the behaviour to know about."
+---
+
+An **Expression** value computes a result for every row from that row's own columns. Choose **Expression** in any [value input](/authoring/value-inputs/overview) and type a SQL expression in the box beside it. Every operator and function in the [function reference](/authoring/value-inputs/function-reference) works anywhere the **Expression** option appears.
+
+<Tip>
+Autocomplete suggests the columns available at the stage you're editing, so you can pick column names instead of typing them. See [Forms and autocomplete](/authoring/forms-and-autocomplete).
+</Tip>
+
+## Writing an expression
+
+| You want | Write | Example |
+| --- | --- | --- |
+| A column | Its name | `BilledCost` |
+| A column whose name has spaces or symbols | Double quotes | `"Billed Cost"` |
+| Text | Single quotes | `'Production'` |
+| A single quote inside text | Two single quotes | `'O''Brien'` |
+| A number | The number | `0.25` |
+| True or false | `TRUE`, `FALSE` | `TRUE` |
+| An empty value | `NULL` | `NULLIF(x_env, 'n/a')` |
+| A date | `DATE '…'` | `DATE '2024-01-01'` |
+
+For operators such as `+`, `=`, `AND`, and `LIKE`, see [Operators](/authoring/value-inputs/function-reference#operators).
+
+## What an expression returns
+
+The column holds whatever the expression returns, so the last function decides its type.
+
+| Expression | Returns |
+| --- | --- |
+| `BilledCost * 0.9` | A number |
+| `CONCAT_WS('/', x_team, x_env)` | Text |
+| `BilledCost > 100` | True or false |
+| `DATE(x_usage_date, '%Y%m%d')` | A date |
+| `CAST(ConsumedQuantity AS DOUBLE)` | A number, converted from text |
+
+To make sure a column gets the type you need, such as a whole-number join key or a number from a text field, finish with `CAST`. See [Changing types](/authoring/value-inputs/function-reference#changing-types).
+
+## Row-level values, aggregation in Generate
+
+Value inputs and expressions work at the **row level**: each row's value is computed from that row's own columns, as data moves through Connect and Model. Calculations **across rows**, such as totals, averages, counts, and rollups by team or month, run in the operators and stages built for them, over the primary dataset or a subset of it.
+
+| You want | Where it's done |
+| --- | --- |
+| A value computed from a row's columns, such as a net cost or a key built from tags | An **expression** in any value input |
+| To combine columns within a row, such as two cost columns or the larger of two | An expression with `+`, `GREATEST`, or `LEAST`. See [Combine columns on a row](/authoring/value-inputs/function-reference#numbers) |
+| A metric aggregated over time, such as effective cost by team per month, or an average, percentile, or distinct count | An **Indicator** in [Generate](/pipeline/build/generate-artifacts) |
+| A custom rollup or report over the primary dataset or a subset, such as a chargeback or cost per tenant | A **derived dataset** in [Generate](/pipeline/build/generate-artifacts) |
+| To spread a shared cost across teams by their share of a metric | A distribution strategy in [Allocate](/pipeline/model/allocate) |
+
+## Behaviour to know about
+
+<AccordionGroup>
+  <Accordion title="One bad value stops the run">
+    `CAST`, `DATE`, `STRPTIME`, and `TO_DATE` fail on the first value they can't convert. Use `TRY_CAST` or `TRY_STRPTIME` when the data may be messy.
+  </Accordion>
+  <Accordion title="Empty values spread">
+    Most functions and operators return an empty value if any input is empty: `NULL + 1` and `NULL || 'x'` are both empty. `CONCAT`, `CONCAT_WS`, `COALESCE`, `GREATEST`, and `LEAST` skip empty values instead.
+  </Accordion>
+  <Accordion title="Expressions work one row at a time">
+    An expression sees only the current row. To add or compare columns, use `+`, `GREATEST`, or `LEAST`. Totals and other calculations across rows are built in Generate. See [Row-level values, aggregation in Generate](#row-level-values-aggregation-in-generate).
+  </Accordion>
+  <Accordion title="Halves in a column round to the even digit">
+    A column value of `2.5` rounds to `2`, and `3.5` rounds to `4`. For the usual away-from-zero rounding, convert to a decimal first: `ROUND(CAST(BilledCost AS DECIMAL(18,2)))`.
+  </Accordion>
+  <Accordion title="Text positions start at 1">
+    `STRPOS` returns `0` when the text isn't found, so `SUBSTR(x, STRPOS(x, '-') + 1)` returns the whole text when there's no `-`.
+  </Accordion>
+  <Accordion title="SPLIT_PART past the end returns empty text">
+    It returns `''`, not an empty value. Wrap it in `NULLIF(…, '')` if you need an empty value.
+  </Accordion>
+  <Accordion title="REGEXP_REPLACE replaces only the first match">
+    Add the `'g'` flag to replace every match.
+  </Accordion>
+  <Accordion title="Matching is case-sensitive">
+    Use `ILIKE`, `~*`, the `'i'` flag, or `LOWER()` on both sides.
+  </Accordion>
+  <Accordion title="Single quotes are text, double quotes are columns">
+    `'RegionId'` is the word "RegionId". `"RegionId"` is the column.
+  </Accordion>
+</AccordionGroup>
+
+## Row-level alternatives
+
+A few functions have a row-level equivalent that works in every value input:
+
+| To | Use |
+| --- | --- |
+| Truncate a date to the month or year | `DATE(STRFTIME(d, '%Y-%m-01'))`, or `'%Y-01-01'` for the year |
+| Read JSON stored as text | Unpack it first with the **Unpack JSON value** operator, then read the new columns |
+
+## Next
+
+<CardGroup cols={2}>
+  <Card title="Function reference" icon="book" href="/authoring/value-inputs/function-reference">
+    Every operator and function by category, with an example and its result.
+  </Card>
+  <Card title="Value inputs" icon="sliders" href="/authoring/value-inputs/overview">
+    The five value types, with examples of each.
+  </Card>
+</CardGroup>
