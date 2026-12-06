@@ -1,0 +1,394 @@
+---
+title: "Function reference"
+description: "Every operator and function you can use in an expression, by category, with an example and its result."
+---
+
+These operators and functions work in any [expression](/authoring/value-inputs/expressions). Each category opens with common tasks; expand a section for the full list.
+
+<CardGroup cols={3}>
+  <Card title="Operators" icon="plus-minus" href="#operators">
+    Arithmetic, comparison, logic, and matching.
+  </Card>
+  <Card title="Text" icon="font" href="#text">
+    Join, cut, pad, and clean text.
+  </Card>
+  <Card title="Pattern matching" icon="asterisk" href="#pattern-matching">
+    Match, replace, and extract with regular expressions.
+  </Card>
+  <Card title="Conditions" icon="code-branch" href="#conditions-and-empty-values">
+    Choose values and handle empty ones.
+  </Card>
+  <Card title="Numbers" icon="calculator" href="#numbers">
+    Combine columns, round, and calculate.
+  </Card>
+  <Card title="Dates and times" icon="calendar" href="#dates-and-times">
+    Parse, format, and compare dates.
+  </Card>
+  <Card title="Changing types" icon="arrows-rotate" href="#changing-types">
+    Convert between text, numbers, and dates.
+  </Card>
+  <Card title="Lists and records" icon="list" href="#lists-and-records">
+    Work with list and record columns.
+  </Card>
+</CardGroup>
+
+## Operators
+
+| Task | Expression | Result |
+| --- | --- | --- |
+| Add a markup | `BilledCost * 1.2` | `144.6` |
+| Check two conditions | `RegionId = 'us-east-1' AND BilledCost > 0` | `true` |
+| Match a family of services | `ServiceName ILIKE '%compute%'` | `true` |
+
+<AccordionGroup>
+  <Accordion title="All operators">
+
+| Kind | Operators | Example |
+| --- | --- | --- |
+| Arithmetic | `+` `-` `*` `/`, `%` (remainder), `//` (whole-number division) | `BilledCost * 1.2` |
+| Comparison | `=` `<>` `<` `<=` `>` `>=` | `BilledCost >= 100` |
+| Logic | `AND`, `OR`, `NOT` | `RegionId = 'us-east-1' AND BilledCost > 0` |
+| Join text | `\|\|` | `ServiceName \|\| ' / ' \|\| RegionId` |
+| Ranges and lists | `BETWEEN … AND …`, `IN (…)` | `RegionId IN ('us-east-1', 'us-west-2')` |
+| Empty checks | `IS NULL`, `IS NOT NULL` | `x_team IS NULL` |
+| Wildcard match | `LIKE`, `ILIKE` (ignores case), `NOT LIKE` | `ServiceName ILIKE '%compute%'` |
+| Pattern match | `~`, `~*` (ignores case), `!~`, `!~*` | `ResourceName ~ '^prod-'` |
+
+In `LIKE` patterns, `%` matches any run of characters and `_` matches exactly one.
+
+  </Accordion>
+</AccordionGroup>
+
+## Text
+
+| Task | Expression | Result |
+| --- | --- | --- |
+| Build a key from optional tags | `CONCAT_WS('/', x_team, x_env)` | `core/prod` |
+| Take the part before a separator | `SPLIT_PART(x_cost_center, '-', 1)` | `ABC` |
+| Clean up a value | `UPPER(TRIM(x_env))` | `PROD` |
+
+<AccordionGroup>
+  <Accordion title="Combine and format">
+
+| Function | What it does | Example | Result |
+| --- | --- | --- | --- |
+| `CONCAT(a, b, …)` | Joins text, skipping empty values | `CONCAT(ServiceName, '-', RegionId)` | `Compute-us-east-1` |
+| `CONCAT_WS(sep, a, b, …)` | Joins text with a separator, skipping empty values | `CONCAT_WS('/', x_team, x_env)` | `core/prod` |
+| `FORMAT(template, …)` | Fills `{}` placeholders | `FORMAT('{}-{}', x_team, x_env)` | `core-prod` |
+| `PRINTF(template, …)` | Fills `%s` and `%d` placeholders | `PRINTF('%s-%d', x_team, x_account_number)` | `core-100` |
+| `REPEAT(text, n)` | Repeats the text | `REPEAT('-', 3)` | `---` |
+
+  </Accordion>
+  <Accordion title="Change case, trim, and pad">
+
+| Function | What it does | Example | Result |
+| --- | --- | --- | --- |
+| `UPPER(text)` | Uppercase | `UPPER(x_env)` | `PROD` |
+| `LOWER(text)` | Lowercase | `LOWER(ServiceName)` | `compute` |
+| `INITCAP(text)` | Capitalizes each word | `INITCAP('data platform')` | `Data Platform` |
+| `TRIM(text)` | Removes spaces from both ends | `TRIM('  core ')` | `core` |
+| `LTRIM(text)`, `RTRIM(text)` | Removes spaces from the start or the end | `RTRIM('core  ')` | `core` |
+| `LPAD(text, length, fill)` | Pads on the left to a length | `LPAD('7', 3, '0')` | `007` |
+| `RPAD(text, length, fill)` | Pads on the right to a length | `RPAD('7', 3, '0')` | `700` |
+| `NORMALIZE(text)` | Unicode normalization | `NORMALIZE(ResourceName)` | `prod-api-01` |
+
+  </Accordion>
+  <Accordion title="Extract and search">
+
+Positions count from **1**.
+
+| Function | What it does | Example | Result |
+| --- | --- | --- | --- |
+| `LEFT(text, n)` | First n characters | `LEFT(x_cost_center, 3)` | `ABC` |
+| `RIGHT(text, n)` | Last n characters | `RIGHT(x_cost_center, 6)` | `123456` |
+| `SUBSTR(text, start, length)` | Part of the text from a start position | `SUBSTR(x_cost_center, 5, 3)` | `123` |
+| `SUBSTRING(text FROM start FOR length)` | Same as `SUBSTR` | `SUBSTRING(x_cost_center FROM 1 FOR 3)` | `ABC` |
+| `SPLIT_PART(text, sep, n)` | The nth piece after splitting; negative counts from the end | `SPLIT_PART(x_cost_center, '-', -1)` | `123456` |
+| `STRPOS(text, find)` | Position of `find`, or 0 if not found | `STRPOS(x_cost_center, '-')` | `4` |
+| `POSITION(find IN text)` | Same as `STRPOS` | `POSITION('-' IN x_cost_center)` | `4` |
+| `REPLACE(text, from, to)` | Replaces every occurrence of fixed text | `REPLACE(RegionId, '-', '_')` | `us_east_1` |
+| `REVERSE(text)` | Reverses the text | `REVERSE('abc')` | `cba` |
+
+  </Accordion>
+  <Accordion title="Test and measure">
+
+| Function | What it does | Example | Result |
+| --- | --- | --- | --- |
+| `STARTS_WITH(text, prefix)` | True if the text starts with `prefix` | `STARTS_WITH(ResourceName, 'prod')` | `true` |
+| `ENDS_WITH(text, suffix)` | True if the text ends with `suffix` | `ENDS_WITH(ResourceName, '01')` | `true` |
+| `LENGTH(text)` | Number of characters (also `CHAR_LENGTH`) | `LENGTH(RegionId)` | `9` |
+| `OCTET_LENGTH(text)` | Length in bytes | `OCTET_LENGTH('abc')` | `3` |
+| `CHR(code)` | Character for a code point | `CHR(65)` | `A` |
+
+  </Accordion>
+</AccordionGroup>
+
+## Pattern matching
+
+Patterns are regular expressions: `^` start, `$` end, `.` any character, `[0-9]` a digit, `+` one or more, `*` zero or more, `( )` a group, `|` or.
+
+| Task | Expression | Result |
+| --- | --- | --- |
+| Classify by naming convention | `CASE WHEN ResourceName ~ '^prod-' THEN 'Production' ELSE 'Other' END` | `Production` |
+| Pull out the first word | `REGEXP_EXTRACT(ResourceName, '^([a-z]+)-', 1)` | `prod` |
+| Mask numbers | `REGEXP_REPLACE(ResourceName, '[0-9]+', 'N', 'g')` | `prod-api-N` |
+
+<AccordionGroup>
+  <Accordion title="Match">
+
+| Function | What it does | Example | Result |
+| --- | --- | --- | --- |
+| `text ~ pattern` | True if the pattern matches | `ResourceName ~ '^prod-'` | `true` |
+| `text ~* pattern` | Same, ignoring case | `ResourceName ~* '^PROD-'` | `true` |
+| `text !~ pattern`, `text !~* pattern` | True if the pattern doesn't match | `ResourceName !~ '^dev-'` | `true` |
+| `REGEXP_LIKE(text, pattern, flags)` | Same as `~`; the flag `'i'` ignores case | `REGEXP_LIKE(ResourceName, '^PROD', 'i')` | `true` |
+| `REGEXP_MATCHES(text, pattern)` | Same as `~` | `REGEXP_MATCHES(ResourceName, '[0-9]+$')` | `true` |
+
+  </Accordion>
+  <Accordion title="Replace and extract">
+
+| Function | What it does | Example | Result |
+| --- | --- | --- | --- |
+| `REGEXP_REPLACE(text, pattern, with)` | Replaces the **first** match | `REGEXP_REPLACE(RegionId, '-', '_')` | `us_east-1` |
+| `REGEXP_REPLACE(text, pattern, with, 'g')` | Replaces **every** match | `REGEXP_REPLACE(RegionId, '-', '_', 'g')` | `us_east_1` |
+| `REGEXP_EXTRACT(text, pattern, group)` | The numbered `( )` group of the first match, or empty text | `REGEXP_EXTRACT(ResourceName, '^([a-z]+)-', 1)` | `prod` |
+| `REGEXP_SUBSTR(text, pattern)` | The first matching text, or an empty value | `REGEXP_SUBSTR(ResourceName, '[0-9]+')` | `01` |
+
+  </Accordion>
+</AccordionGroup>
+
+## Conditions and empty values
+
+| Task | Expression | Result |
+| --- | --- | --- |
+| Two-way choice | `IF(BilledCost > 100, 'High', 'Low')` | `High` |
+| Fall back when a tag is missing | `COALESCE(x_owner, x_team, 'Unassigned')` | `core` |
+| Treat a placeholder as empty | `NULLIF(x_env, 'n/a')` | `prod` |
+
+<AccordionGroup>
+  <Accordion title="All condition functions">
+
+| Function | What it does | Example | Result |
+| --- | --- | --- | --- |
+| `CASE WHEN … THEN … ELSE … END` | The first branch whose condition is true | `CASE WHEN ProviderName = 'AWS' THEN 'aws' WHEN ProviderName ILIKE 'google%' THEN 'gcp' ELSE 'other' END` | `aws` |
+| `IF(condition, a, b)` | `a` if true, otherwise `b` | `IF(BilledCost > 100, 'High', 'Low')` | `High` |
+| `COALESCE(a, b, …)` | The first value that isn't empty | `COALESCE(x_owner, x_team, 'Unassigned')` | `core` |
+| `IFNULL(a, b)` | `b` when `a` is empty | `IFNULL(x_owner, 'Unassigned')` | `Unassigned` |
+| `NULLIF(a, b)` | Empty when `a` equals `b` | `NULLIF(x_env, 'prod')` | empty |
+| `GREATEST(a, b, …)` | The largest value | `GREATEST(BilledCost, EffectiveCost)` | `120.5` |
+| `LEAST(a, b, …)` | The smallest value | `LEAST(BilledCost, 100)` | `100.0` |
+
+`CASE` checks its branches in order. Without `ELSE`, rows that match no branch are left empty.
+
+  </Accordion>
+</AccordionGroup>
+
+## Numbers
+
+| Task | Expression | Result |
+| --- | --- | --- |
+| Add two cost columns | `COALESCE(BilledCost, 0) + COALESCE(x_support_cost, 0)` | `130.5` |
+| Apply a discount | `ROUND(BilledCost * 0.9, 2)` | `108.45` |
+| Take the larger of two columns | `GREATEST(BilledCost, EffectiveCost)` | `120.5` |
+
+<AccordionGroup>
+  <Accordion title="Combine columns on a row">
+
+Expressions work on one row at a time. To combine columns, use operators and `GREATEST` or `LEAST` rather than `SUM`, `MIN`, or `MAX`.
+
+| You want | Expression | Result |
+| --- | --- | --- |
+| The sum of columns | `BilledCost + x_support_cost` | `130.5` |
+| The sum, treating empty as 0 | `COALESCE(BilledCost, 0) + COALESCE(x_unused_credit, 0)` | `120.5` |
+| The largest of several columns | `GREATEST(BilledCost, EffectiveCost, x_support_cost)` | `120.5` |
+| The smallest of several columns | `LEAST(BilledCost, EffectiveCost, x_support_cost)` | `10.0` |
+| The sum of the items in a list column | `ARRAY_SUM(x_hourly_usage)` | `6` |
+
+<Warning>
+`+` returns an empty value if any column is empty, so wrap columns that may be empty in `COALESCE(column, 0)`. `GREATEST` and `LEAST` skip empty values and compare the rest.
+</Warning>
+
+  </Accordion>
+  <Accordion title="Rounding">
+
+| Function | What it does | Example | Result |
+| --- | --- | --- | --- |
+| `ROUND(x, n)` | Rounds to `n` decimal places | `ROUND(BilledCost * 0.9, 2)` | `108.45` |
+| `CEIL(x)` | Rounds up (also `CEILING`) | `CEIL(BilledCost)` | `121.0` |
+| `FLOOR(x)` | Rounds down | `FLOOR(BilledCost)` | `120.0` |
+| `TRUNC(x, n)` | Cuts off decimals without rounding (also `TRUNCATE`) | `TRUNC(BilledCost)` | `120.0` |
+
+<Note>
+When `ROUND` works on a column, it sends an exact half to the nearest even digit: a `BilledCost` of `2.5` rounds to `2`, and `3.5` rounds to `4`. To round halves away from zero, as most warehouses and spreadsheets do, convert to a decimal first: `ROUND(CAST(BilledCost AS DECIMAL(18,2)))` turns `2.5` into `3.00`.
+</Note>
+
+  </Accordion>
+  <Accordion title="Arithmetic and powers">
+
+| Function | What it does | Example | Result |
+| --- | --- | --- | --- |
+| `ABS(x)` | Absolute value | `ABS(-4.2)` | `4.2` |
+| `SIGN(x)` | −1, 0, or 1 | `SIGN(BilledCost)` | `1.0` |
+| `MOD(x, y)` | Remainder (also `x % y`) | `MOD(x_account_number, 7)` | `2` |
+| `DIV(x, y)` | Whole-number division (also `x // y`) | `DIV(x_account_number, 7)` | `14` |
+| `POW(x, y)` | `x` to the power `y` (also `POWER`) | `POW(2, 10)` | `1024` |
+| `SQRT(x)` | Square root | `SQRT(16)` | `4.0` |
+| `CBRT(x)` | Cube root | `CBRT(27)` | `3.0` |
+| `EXP(x)` | e to the power `x` | `EXP(0)` | `1.0` |
+| `LN(x)` | Natural logarithm | `LN(1)` | `0.0` |
+| `LOG(x, base)` | Logarithm in a base | `LOG(8, 2)` | `3.0` |
+| `LOG2(x)`, `LOG10(x)` | Base-2 and base-10 logarithms | `LOG10(100)` | `2.0` |
+| `LOG1P(x)` | ln(x + 1) | `LOG1P(0)` | `0.0` |
+| `PI()` | π | `PI()` | `3.141592653589793` |
+
+  </Accordion>
+  <Accordion title="More math: trigonometry and bitwise">
+
+| Group | Functions |
+| --- | --- |
+| Trigonometry, in radians | `SIN`, `COS`, `TAN`, `COT`, `ASIN`, `ACOS`, `ATAN`, and `ATAN2`. Add `D` for degrees, for example `SIND(90)` |
+| Angle conversion | `DEGREES` and `RADIANS` |
+| Bitwise | `BIT_AND`, `BIT_OR`, `BIT_XOR`, `BIT_NOT`, and `BIT_COUNT` |
+| Statistics | `ERF` and `ERFC` |
+
+  </Accordion>
+</AccordionGroup>
+
+## Dates and times
+
+| Task | Expression | Result |
+| --- | --- | --- |
+| Turn a text column into a date | `DATE(x_usage_date, '%Y%m%d')` | `2024-01-15` |
+| Label rows by month | `STRFTIME(ChargePeriodStart, '%Y-%m')` | `2024-01` |
+| First day of the month | `DATE(STRFTIME(ChargePeriodStart, '%Y-%m-01'))` | `2024-01-01` |
+
+<AccordionGroup>
+  <Accordion title="Text to date">
+
+| Function | What it does | Example | Result |
+| --- | --- | --- | --- |
+| `DATE(text, format)` | Text to a date | `DATE(x_usage_date, '%Y%m%d')` | `2024-01-15` |
+| `TO_DATE(text, template)` | Text to a date, with a `YYYY-MM-DD` style template | `TO_DATE(x_usage_date, 'YYYYMMDD')` | `2024-01-15` |
+| `STRPTIME(text, format)` | Text to a date and time | `STRPTIME(x_usage_start, '%Y-%m-%dT%H:%M:%SZ')` | `2024-01-15 10:30:00` |
+| `TRY_STRPTIME(text, format)` | Same, but empty when the text doesn't match | `TRY_STRPTIME('n/a', '%Y%m%d')` | empty |
+| `TIMESTAMP(text)` | Text to a date and time (also `DATETIME`) | `TIMESTAMP('2024-01-15 10:30:00')` | `2024-01-15 10:30:00` |
+| `TO_TIMESTAMP(text, template)` | Text to a date and time, with a `YYYY-MM-DD` style template | `TO_TIMESTAMP(x_usage_date, 'YYYYMMDD')` | `2024-01-15 00:00:00` |
+| `MAKE_DATE(year, month, day)` | A date from three numbers | `MAKE_DATE(2024, 1, 15)` | `2024-01-15` |
+
+  </Accordion>
+  <Accordion title="Date to text">
+
+| Function | What it does | Example | Result |
+| --- | --- | --- | --- |
+| `STRFTIME(date, format)` | Date to text, with `%` codes | `STRFTIME(ChargePeriodStart, '%Y-%m')` | `2024-01` |
+| `TO_CHAR(date, template)` | Date to text, with a `YYYY-MM` style template | `TO_CHAR(ChargePeriodStart, 'YYYY-MM')` | `2024-01` |
+
+  </Accordion>
+  <Accordion title="Parts and differences">
+
+| Function | What it does | Example | Result |
+| --- | --- | --- | --- |
+| `DATE_PART(part, date)` | One part of a date | `DATE_PART('quarter', ChargePeriodStart)` | `1` |
+| `EXTRACT(part FROM date)` | Same as `DATE_PART` | `EXTRACT(MONTH FROM ChargePeriodStart)` | `1` |
+| `DATE_DIFF(part, start, end)` | Days, months, or another part between two dates | `DATE_DIFF('day', ChargePeriodStart, DATE '2024-03-01')` | `46` |
+
+Parts include `year`, `quarter`, `month`, `week`, `day`, `dow` (day of week), `doy` (day of year), `hour`, `minute`, and `second`.
+
+  </Accordion>
+  <Accordion title="Today's date and adding time">
+
+| Function | What it does | Example | Result |
+| --- | --- | --- | --- |
+| `CURRENT_DATE` | Today's date | `CURRENT_DATE` | today |
+| `NOW()` | The current date and time (also `CURRENT_TIMESTAMP`) | `NOW()` | now |
+| `date + INTERVAL '…'` | Adds time to a date | `ChargePeriodStart + INTERVAL '1 month'` | `2024-02-15` |
+
+  </Accordion>
+  <Accordion title="Format codes">
+
+| `%` code | Template | Meaning | Sample |
+| --- | --- | --- | --- |
+| `%Y` | `YYYY` | 4-digit year | 2024 |
+| `%m` | `MM` | 2-digit month | 01 |
+| `%d` | `DD` | 2-digit day | 15 |
+| `%H`, `%M`, `%S` | `HH24`, `MI`, `SS` | Hour, minute, second | 10, 30, 00 |
+| `%b` | `Mon` | Short month name | Jan |
+
+`DATE`, `STRPTIME`, and `STRFTIME` use `%` codes. `TO_DATE`, `TO_TIMESTAMP`, and `TO_CHAR` use templates.
+
+  </Accordion>
+</AccordionGroup>
+
+## Changing types
+
+| Task | Expression | Result |
+| --- | --- | --- |
+| Text to a number | `CAST(ConsumedQuantity AS DOUBLE)` | `12.5` |
+| Convert, tolerating bad values | `TRY_CAST(x_cost_center_code AS INT)` | empty |
+
+<AccordionGroup>
+  <Accordion title="CAST and TRY_CAST">
+
+| Function | What it does | Example | Result |
+| --- | --- | --- | --- |
+| `CAST(x AS type)` | Converts to another type, and stops the run if a value can't convert. `x::type` is the same | `CAST(BilledCost AS DECIMAL(18,2))` | `120.50` |
+| `TRY_CAST(x AS type)` | Converts, or returns an empty value if a value can't convert | `TRY_CAST('abc' AS INT)` | empty |
+
+Types: `INT`, `BIGINT`, `DOUBLE`, `DECIMAL(precision, scale)`, `VARCHAR`, `DATE`, `TIMESTAMP`, and `BOOLEAN`.
+
+  </Accordion>
+</AccordionGroup>
+
+## Lists and records
+
+| Task | Expression | Result |
+| --- | --- | --- |
+| Read a field from a tags record | `"Tags".team` | `core` |
+| Count the items in a list | `ARRAY_LENGTH(x_labels)` | `3` |
+
+<AccordionGroup>
+  <Accordion title="Lists">
+
+These work on columns that hold a list of values, such as the result of `STRING_TO_ARRAY`.
+
+| Function | What it does | Example | Result |
+| --- | --- | --- | --- |
+| `STRING_TO_ARRAY(text, sep)` | Splits text into a list | `STRING_TO_ARRAY(x_cost_center, '-')` | `[ABC, 123456]` |
+| `ARRAY_GET(list, n)` | The nth item, counting from 1 | `ARRAY_GET(STRING_TO_ARRAY(x_cost_center, '-'), 1)` | `ABC` |
+| `list[n]` | Same as `ARRAY_GET` | `STRING_TO_ARRAY(x_cost_center, '-')[2]` | `123456` |
+| `ARRAY_LENGTH(list)` | Number of items (also `CARDINALITY`) | `ARRAY_LENGTH(x_labels)` | `3` |
+| `ARRAY_CONTAINS(list, value)` | True if the list holds the value | `ARRAY_CONTAINS(x_labels, 'gpu')` | `true` |
+| `ARRAY_TO_STRING(list, sep)` | Joins the items into text | `ARRAY_TO_STRING(x_labels, ',')` | `gpu,spot,batch` |
+| `ARRAY_UNIQUE(list)` | Removes repeated items | `ARRAY_UNIQUE(x_labels)` | `[gpu, spot, batch]` |
+| `ARRAY_REVERSE(list)` | Reverses the order | `ARRAY_REVERSE(x_labels)` | `[batch, spot, gpu]` |
+| `ARRAY_SUM(list)`, `ARRAY_MEAN(list)` | Sum or average of number items | `ARRAY_SUM(x_hourly_usage)` | `6` |
+| `ARRAY_LOWER(list)`, `ARRAY_UPPER(list)` | Smallest or largest item | `ARRAY_UPPER(x_hourly_usage)` | `3` |
+| `LIST_FILTER(list, lambda x: …)` | Keeps the items that match (also `ARRAY_FILTER`) | `LIST_FILTER(x_hourly_usage, lambda x: x > 1)` | `[2, 3]` |
+| `LIST_TRANSFORM(list, lambda x: …)` | Changes every item (also `ARRAY_TRANSFORM`) | `LIST_TRANSFORM(x_hourly_usage, lambda x: x * 2)` | `[2, 4, 6]` |
+
+  </Accordion>
+  <Accordion title="Record columns">
+
+Some columns, such as tags, hold a record of named fields. With `Tags` holding `team: core` and `env: prod`:
+
+| Expression | Result |
+| --- | --- |
+| `"Tags".team` | `core` |
+| `Tags ->> 'env'` | `prod` |
+| `JSON_EXTRACT_PATH_TEXT(Tags, 'team')` | `core` |
+
+These work on record columns. For JSON stored as text, unpack it first with the **Unpack JSON value** operator in [Prepare or Enrich](/pipeline/model/enrich).
+
+  </Accordion>
+</AccordionGroup>
+
+## Next
+
+<CardGroup cols={2}>
+  <Card title="Expressions" icon="function" href="/authoring/value-inputs/expressions">
+    How to write an expression, what it returns, and the behaviour to know about.
+  </Card>
+  <Card title="Value inputs" icon="sliders" href="/authoring/value-inputs/overview">
+    The five value types, with examples of each.
+  </Card>
+</CardGroup>

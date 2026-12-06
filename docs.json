@@ -100,6 +100,14 @@
               "authoring/set-up-the-editor",
               "authoring/explore-your-data",
               "authoring/forms-and-autocomplete",
+              {
+                "group": "Value inputs",
+                "pages": [
+                  "authoring/value-inputs/overview",
+                  "authoring/value-inputs/expressions",
+                  "authoring/value-inputs/function-reference"
+                ]
+              },
               "authoring/ai-chat",
               "authoring/version-control",
               {
