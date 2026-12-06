@@ -38,6 +38,18 @@ The column holds whatever the expression returns, so the last function decides i
 
 To make sure a column gets the type you need, such as a whole-number join key or a number from a text field, finish with `CAST`. See [Changing types](/authoring/value-inputs/function-reference#changing-types).
 
+## Row-level values, aggregation in Generate
+
+Value inputs and expressions work at the **row level**: each row's value is computed from that row's own columns, as data moves through Connect and Model. Calculations **across rows**, such as totals, averages, counts, and rollups by team or month, run in the operators and stages built for them, over the primary dataset or a subset of it.
+
+| You want | Where it's done |
+| --- | --- |
+| A value computed from a row's columns, such as a net cost or a key built from tags | An **expression** in any value input |
+| To combine columns within a row, such as two cost columns or the larger of two | An expression with `+`, `GREATEST`, or `LEAST`. See [Combine columns on a row](/authoring/value-inputs/function-reference#numbers) |
+| A metric aggregated over time, such as effective cost by team per month, or an average, percentile, or distinct count | An **Indicator** in [Generate](/pipeline/build/generate-artifacts) |
+| A custom rollup or report over the primary dataset or a subset, such as a chargeback or cost per tenant | A **derived dataset** in [Generate](/pipeline/build/generate-artifacts) |
+| To spread a shared cost across teams by their share of a metric | A distribution strategy in [Allocate](/pipeline/model/allocate) |
+
 ## Behaviour to know about
 
 <AccordionGroup>
@@ -48,7 +60,7 @@ To make sure a column gets the type you need, such as a whole-number join key or
     Most functions and operators return an empty value if any input is empty: `NULL + 1` and `NULL || 'x'` are both empty. `CONCAT`, `CONCAT_WS`, `COALESCE`, `GREATEST`, and `LEAST` skip empty values instead.
   </Accordion>
   <Accordion title="Expressions work one row at a time">
-    An expression sees only the current row. To add or compare columns, use `+`, `GREATEST`, or `LEAST`, not `SUM`, `MAX`, or `MIN`. See [Combine columns on a row](/authoring/value-inputs/function-reference#numbers).
+    An expression sees only the current row. To add or compare columns, use `+`, `GREATEST`, or `LEAST`. Totals and other calculations across rows are built in Generate. See [Row-level values, aggregation in Generate](#row-level-values-aggregation-in-generate).
   </Accordion>
   <Accordion title="Halves in a column round to the even digit">
     A column value of `2.5` rounds to `2`, and `3.5` rounds to `4`. For the usual away-from-zero rounding, convert to a decimal first: `ROUND(CAST(BilledCost AS DECIMAL(18,2)))`.
@@ -70,13 +82,14 @@ To make sure a column gets the type you need, such as a whole-number join key or
   </Accordion>
 </AccordionGroup>
 
-## Not available in expressions
+## Row-level alternatives
 
-| Instead of | Use |
+A few functions have a row-level equivalent that works in every value input:
+
+| To | Use |
 | --- | --- |
-| `DATE_TRUNC('month', d)` | `DATE(STRFTIME(d, '%Y-%m-01'))`. For the year, use `'%Y-01-01'` |
-| `SUM`, `MIN`, `MAX`, `AVG`, and other totals | Operators, `GREATEST`, and `LEAST` on a row. Totals across rows belong in an [Indicator](/pipeline/build/generate-artifacts) |
-| JSON functions on a text column | Unpack the JSON first with **Unpack JSON value** |
+| Truncate a date to the month or year | `DATE(STRFTIME(d, '%Y-%m-01'))`, or `'%Y-01-01'` for the year |
+| Read JSON stored as text | Unpack it first with the **Unpack JSON value** operator, then read the new columns |
 
 ## Next
 

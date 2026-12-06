@@ -8,6 +8,8 @@ A **value input** sets the value a field writes into your data: an override colu
 
 Each value input pairs a **value-type menu** with a box for the value. Choose the type first, then enter the value.
 
+Value inputs work at the **row level**: they set each row's value from that row. To total or roll up data across rows, use [Generate](/pipeline/build/generate-artifacts). See [Row-level values, aggregation in Generate](/authoring/value-inputs/expressions#row-level-values-aggregation-in-generate).
+
 <Frame caption="The value-type menu: Text, Number, True or false, Column, and Expression">
   <img src="/images/fig-51-expression-value-type-menu.png" alt="The value-type menu beside a value field, with Text, Number, True or false, Column, and Expression options; Expression is selected and the field holds SUBSTR(x_cost_center, 1, 3)" style={{ width: "100%", maxWidth: "380px" }} />
 </Frame>

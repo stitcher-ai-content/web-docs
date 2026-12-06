@@ -194,7 +194,7 @@ Patterns are regular expressions: `^` start, `$` end, `.` any character, `[0-9]`
 <AccordionGroup>
   <Accordion title="Combine columns on a row">
 
-Expressions work on one row at a time. To combine columns, use operators and `GREATEST` or `LEAST` rather than `SUM`, `MIN`, or `MAX`.
+Expressions work on one row at a time. To combine columns within a row, use operators and `GREATEST` or `LEAST`. To total or average across rows, use an Indicator or derived dataset in [Generate](/pipeline/build/generate-artifacts).
 
 | You want | Expression | Result |
 | --- | --- | --- |
