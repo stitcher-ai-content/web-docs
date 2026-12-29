@@ -56,17 +56,17 @@ Everything below happens in the web app, before you ever open the authoring envi
 With the connection saved and named, reference it from your pipeline configuration.
 
 <Steps>
-  <Step title="Add a data source under Connect">
-    In the Stitcher Editor, add a data source under **Connect** and pick your connection **by name** from the source picker. Dedicated connections appear under **Cost** or **Business**; a shared, multi-purpose source connection appears under its own **Shared** group.
+  <Step title="Add a cost or business source under Connect">
+    In the Stitcher Editor's sidebar, open **Connect** → **Cost data** (spend, normalized to FOCUS) or **Business data** (context such as ownership, headcount, or budgets, joined to cost later), and choose **+ Add source**.
   </Step>
-  <Step title="Choose cost or business">
-    For a dedicated connection the purpose is already fixed by its dataset. For a shared connection you declare it here: **cost** (spend, normalized to FOCUS) or **business** (context such as ownership, headcount, or budgets, joined to cost later).
+  <Step title="Pick the connection by name">
+    In the source's side panel, choose **Single-purpose connection** for a connection dedicated to this dataset, or **Shared, multi-purpose connection**, then pick the connection by name. A single-purpose connection already knows its data's shape, so its name is all you need.
   </Step>
-  <Step title="For a cost source, choose the provider">
+  <Step title="For a shared cost source, choose the provider">
     Name the **provider** and the schema — FOCUS or custom — so Stitcher knows how to normalize it. A business source needs neither.
   </Step>
   <Step title="Set the source's options">
-    Add what is specific to this source — the folder or table within the shared location, and any options the dataset supports, such as the per-provider inputs described in [Connect](/pipeline/connect#per-provider-inputs-for-accurate-cost).
+    For a shared connection, add what is specific to this source — for files, the format, the folder, the date in the path, and the file name ending; for a database, the table and date column — and any options the dataset supports, such as the per-provider inputs described in [Connect](/pipeline/connect#per-provider-inputs-for-accurate-cost).
   </Step>
 </Steps>
 

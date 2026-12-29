@@ -40,12 +40,17 @@ Signed out, the editor is a plain text view of your repository. **The schema bro
 
 ## What you see in the editor
 
-- **Stages** tree — Connect, Model (Prepare, Normalize, Enrich, Allocate), Build, Engage. Right-click a stage to **add a new configuration** to it.
-- **Data** folder — the datasets and sources the model refers to.
-- **Validate Configuration** — checks the whole model against each stage's rules without running it.
-- Top bar — the **AI chat**, **schema browser**, and **account** icons.
+Open the **Stitcher** view in the activity bar. The sidebar has:
 
-Within **Enrich** and **Allocate**, rules run in the order they're listed. Each rule is numbered (100, 200, 300…) so there's room to insert one between two existing rules without renumbering.
+- **Header** — your repository and branch, **Validate config** (checks the whole model against each stage's rules without running it, and shows whether it passed), and **Manage pipeline**.
+- **Pipeline configuration** — Connect, Model (Prepare, Normalize, Enrich, Allocate), Build, and Engage. Each opens a page for that stage:
+  - **Connect** — **Cost data** and **Business data** pages list every source as a card, grouped by file. Add, move, or delete sources and groups, and click a card to edit the source in a side panel.
+  - **Model** — each sub-stage (and each Allocate level) lists its operations as numbered cards in run order. Drag a card or a group to reorder; files are renumbered for you. Badges flag problems such as a rule that never runs or fixed ratios that don't add up.
+  - **Engage** — every export as a card, with its destination, format or table, and notifications. Badges flag an export that sends nothing or sends the same data twice.
+- **Chats** and **Saved prompts** — your conversations for this branch, and prompts you reuse. See [AI chat](/authoring/ai-chat).
+- **Account** — at the bottom: **Pipeline metadata** (when it was last updated, and the [schema browser](/authoring/explore-your-data)), extension settings, documentation, and **Sign out**.
+
+Within **Enrich** and **Allocate**, rules run in the order they're listed.
 
 ## Two surfaces, one model
 

@@ -59,20 +59,20 @@ It refreshes when you sign in, switch environment or branch, or click **Refresh*
 | A **column** field — filter, metric, group-by, SQL expression | Columns available **at that stage**, FOCUS and custom, each with its type |
 | A dedicated **cost-source** connection field | Connections carrying a cost dataset, for the relevant provider |
 | A dedicated **business-source** connection field | Connections carrying a business dataset |
-| A **shared, multi-purpose source connection** field | Only shared connections. You then declare whether the source you craft from it is **cost** or **business** — and, for cost, its **provider** and schema |
+| A **shared, multi-purpose source connection** field | Only shared connections. The source you add it to — a cost or a business source — decides how the data is treated; for cost you also set its **provider** and schema |
 | An **artifact** reference — in a downstream artifact or in Engage | Artifacts by group and name |
 
 <Tip>
-Pickers that list connections show **Cost**, **Business**, and **Shared** sections. A shared connection starts unselected and asks you to choose cost or business before it will save — the choice is what tells the pipeline how to treat the data. See [Datasets, connectors & data connections](/data-foundation/overview).
+Add a source on the **Cost data** or **Business data** page — that choice is what tells the pipeline how to treat the data. In the source's side panel, a switch chooses **Single-purpose connection** or **Shared, multi-purpose connection**, and the picker lists only that kind. A new source is offered its connection's columns before it has ever run. See [Datasets, connectors & data connections](/data-foundation/overview).
 </Tip>
 
 ## Where it deliberately stays quiet
 
-Autocomplete is designed to suggest only what fits, so an empty list is information:
+Autocomplete is designed to suggest only what fits. When it has nothing to offer, the box says why — **No autocomplete options**, a prompt to **Sign in**, still loading, couldn't load (with **Try again**), or that the source hasn't run yet:
 
-- **Signed out, or before metadata has refreshed** — nothing to suggest yet. Sign in, or wait for **Metadata refreshed at [time]**.
+- **Signed out, or before metadata has refreshed** — nothing to suggest yet. Sign in, or wait for **Pipeline metadata** to update.
 - **A cost-only field never offers a business source**, and vice versa. A provider-bound field offers only that provider's connections.
-- **It suggests only columns that exist in the metadata.** It won't propose a column because the name looks plausible. If a column you expect is missing, the step that should create it hasn't been run yet — run a scoped [debug run](/operating/running-and-monitoring) against your branch and refresh.
+- **It suggests only columns that exist in the metadata** — plus columns that earlier operations in the same file create (in Prepare and Enrich). It won't propose a column because the name looks plausible. If a column you expect is missing, the step that should create it hasn't been run yet — run a scoped [debug run](/operating/running-and-monitoring) against your branch and refresh.
 - **Column-name collisions are flagged, not resolved silently.** When two sources or steps would produce the same column name, autocomplete warns you so you can rename or disambiguate.
 
 ## Direct configuration gets the same help

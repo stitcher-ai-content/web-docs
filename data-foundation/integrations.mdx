@@ -14,15 +14,15 @@ This list is **representative, not exhaustive**. New providers are added without
 | Provider | What's ingested | How it's retrieved | FOCUS |
 |---|---|---|---|
 | **AWS** | Cost & Usage Report (CUR), CUR 2.0, FOCUS 1.2 export | File / blob storage (S3) | CUR converted; FOCUS 1.2 export read natively |
-| **Azure** | FOCUS billing export, MCA billing export | File / blob storage (Azure Storage) | FOCUS export native; MCA converted |
+| **Azure** | FOCUS billing export (1.0 and 1.2), MCA billing export | File / blob storage (Azure Storage) | FOCUS export native; MCA converted |
 | **Google Cloud** | Billing export, FOCUS billing export | Database (BigQuery) or blob (GCS) | Billing export converted; FOCUS export native |
 
 ## Data warehouses & platforms
 
 | Provider | What's ingested | How it's retrieved | FOCUS |
 |---|---|---|---|
-| **Snowflake** | Organization usage & cost — also usable as a business-data source | Database (password or key-pair) | Converted; you supply your discount % |
-| **Databricks** | Usage report | Database (service principal) | Converted |
+| **Snowflake** | Organization usage & cost — also usable as a business-data source | Database (password or key-pair) | Converted; you supply your discount %, storage discount %, and AI-credit discount % |
+| **Databricks** | Usage & cost report, hourly or daily, from the billing system tables | Database (SQL warehouse, OAuth service principal) | Converted |
 
 ## SaaS & usage APIs
 
@@ -32,6 +32,9 @@ This list is **representative, not exhaustive**. New providers are added without
 | **Confluent Cloud** | Usage & cost | Provider API | Converted; optional prepaid balance |
 | **Elastic Cloud** | Usage & cost (billed in ECU) | Provider API | Converted; you supply the ECU rate |
 | **MongoDB Atlas** | Invoices & usage | Provider API | Converted; optional discount % and prepaid balance |
+| **Temporal Cloud** | FOCUS billing report, hourly, daily, or monthly | Provider API (API key) | Native FOCUS |
+| **Clumio** | Consumption report | Provider API (API token) | Converted; optional prepaid balance |
+| **GitHub Enterprise** | Enterprise usage report, including AI credits and premium requests | Provider API (Stitcher GitHub App) | Converted; optional prepaid balance and commitment discount % |
 
 <Note>
 A few providers leave information out of their exports that FOCUS cost columns need — a negotiated discount, an ECU rate, a prepaid balance. You supply those small inputs on the source itself, in the Connect phase. See [Connect → Per-provider inputs](/pipeline/connect#per-provider-inputs-for-accurate-cost).
@@ -41,9 +44,13 @@ A few providers leave information out of their exports that FOCUS cost columns n
 
 | Provider | What's ingested | How it's retrieved | FOCUS |
 |---|---|---|---|
-| **OpenAI** | Organization cost and usage (completions, embeddings; further usage endpoints being added) plus billing | Provider API (Admin key) | Converted |
-| **Anthropic — Claude Platform** | Organization cost and usage, including Claude Code | Provider API (Admin key) | Converted |
+| **OpenAI Platform** | Organization cost and usage (completions, embeddings, projects, API keys) | Provider API (Admin key), or files staged in S3 / GCS | Converted |
+| **OpenAI Enterprise** | ChatGPT and Codex cost and usage | Provider API (workspace admin key), or files staged in S3 / GCS | Converted |
+| **Anthropic — Claude Platform** | Organization cost and usage, including Claude Code | Provider API (Admin key), or files staged in S3 / GCS | Converted |
 | **Anthropic — Claude Enterprise** | Per-seat analytics usage | Provider API (Analytics key) | Converted |
+| **Cursor Enterprise** | Cost and usage, prorated across token types | Provider API (Admin key) | Converted |
+
+Some providers keep billing detail only for a short time — OpenAI Enterprise cost logs, for example, are kept for about 30 days. Turn on **Enable billing data snapshot** on the connection (Temporal Cloud, OpenAI Enterprise) and Stitcher keeps each day's billing data after the provider's window passes.
 
 For how AI spend is enriched beyond the vendor bill — by feature, team, or customer — see [AI cost management](/cost-model/ai-cost-management).
 
@@ -76,8 +83,6 @@ Business data is context, not spend, so it is never converted to FOCUS. You use 
 
 Connectors in progress. Each is named here so you know it's on the way; none is available yet.
 
-- **Temporal Cloud**, **Clumio**, **GitHub Enterprise** — dedicated connectors are in progress. Today these providers come in as invoices.
-- **Microsoft FOCUS 1.2** — support for Azure's FOCUS 1.2 export is in progress; the current Azure FOCUS export and MCA export are supported now.
 - **Oracle Cloud (OCI)** and **IBM Cloud** — FOCUS conversion is ready; the connectors that retrieve the exports are coming.
 
 <Note>
@@ -100,10 +105,24 @@ Credentials are always entered in the **web app** — never in your configuratio
     Access is granted with least-privilege SQL — a user, role, and warehouse with read access to the organization usage views. Terraform cannot grant inside Snowflake, so this is a SQL template rather than a module. Authenticate with a password or a key pair.
   </Accordion>
   <Accordion title="Databricks" icon="database">
-    A service principal with read access to the usage report, provisioned with the module or entered directly in the web app.
+    An OAuth (machine-to-machine) service principal and a SQL warehouse with read access to the billing system tables. The Databricks module creates both; then enter the client id and secret, account id, host URL, and warehouse id in the web app.
   </Accordion>
   <Accordion title="SaaS & usage APIs · AI vendors" icon="key">
-    Create an API key in the provider's console with permission to read usage and cost — for OpenAI and the Claude Platform an **Admin key**, for Claude Enterprise an **Analytics key** — and enter it directly in the web app along with your organization id where the provider requires one.
+    Create an API key in the provider's console with permission to read usage and cost and enter it directly in the web app, along with any ids the provider requires:
+
+    | Provider | Credential | Also enter |
+    |---|---|---|
+    | OpenAI Platform, Claude Platform | Admin key | Organization id where required |
+    | OpenAI Enterprise | Workspace admin key | Workspace id and organization id |
+    | Claude Enterprise | Analytics key | — |
+    | Cursor Enterprise | Admin key | Billing account name |
+    | Temporal Cloud | API key | — |
+    | Clumio | API token | Regional API base URL and company id |
+
+    For OpenAI and the Claude Platform you can instead stage the provider's exported files in S3 or GCS and read them through a storage connection — you set the file format (CSV or Parquet), the date-path pattern, and the file paths.
+  </Accordion>
+  <Accordion title="GitHub Enterprise" icon="github">
+    While creating the connection, choose **Install GitHub App** to install the Stitcher GitHub App on your enterprise. It needs only Enterprise billing read permission — no repository access — and fills in your enterprise slug. A personal access token is still accepted for GitHub Enterprise Server but is deprecated.
   </Accordion>
   <Accordion title="Vendor invoices, custom files & business-data files" icon="file-invoice">
     Read access to the bucket where the files land, provisioned with the module for that cloud's storage. One [shared, multi-purpose source connection](/data-foundation/overview#a-shared-multi-purpose-source-connection) to that bucket can back both cost files and business files.

@@ -3,7 +3,7 @@ title: "Running & monitoring the pipeline"
 description: "The three ways to run your cost model — standard, scheduled, and debug runs — how to watch a run live, what the run statuses mean, and how to diagnose and fix a failure."
 ---
 
-A run executes your cost model end to end: it connects to your sources, normalizes and attributes the data, builds artifacts, evaluates governance, and delivers output. This page covers the three ways to run it, how to watch a run, how to read a failure, and the pipeline settings that govern production runs — [automatic retry and notifications](/operating/retry-and-notifications) and [execution rules](/operating/execution-rules).
+A run executes your cost model end to end: it connects to your sources, normalizes and attributes the data, builds artifacts, evaluates governance, and delivers output. This page covers the three ways to run it, how to watch a run, how to read a failure, and the pipeline settings that shape runs — [automatic retry and notifications](/operating/retry-and-notifications) for production runs, and [execution rules](/operating/execution-rules), which apply to every run invoked while they're in effect.
 
 <Note>
 Looking for the hands-on version instead? [How to: Execute a pipeline](/getting-started/execute-a-pipeline) walks through running a pipeline, watching it, and fixing a failure.
@@ -134,7 +134,7 @@ Three pipeline-level settings shape how production runs behave. None of them req
     Choose the run events, the notification groups (email, Slack, webhook), and the run types that notify. Toggle off per run.
   </Card>
   <Card title="Execution rules" icon="filter" href="/operating/execution-rules">
-    Skip a provider or a source over a bounded window so the schedule keeps producing everything else. Outputs are partial for that window.
+    Skip a provider or a cost data source over a bounded window so the schedule keeps producing everything else. The skipped source is missing from the affected months' outputs.
   </Card>
 </CardGroup>
 
