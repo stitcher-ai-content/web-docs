@@ -4,9 +4,25 @@
   "name": "StitcherAI",
   "description": "Documentation for StitcherAI — the system of intelligence for IT Finance.",
   "colors": {
-    "primary": "#2A9FAA",
-    "light": "#6BE0D6",
-    "dark": "#17A6B4"
+    "primary": "#0080B9",
+    "light": "#8BD6EB",
+    "dark": "#006593"
+  },
+  "background": {
+    "color": {
+      "light": "#FCFCFC",
+      "dark": "#102A34"
+    }
+  },
+  "fonts": {
+    "heading": {
+      "family": "Mona Sans",
+      "weight": 600
+    },
+    "body": {
+      "family": "Mona Sans",
+      "weight": 400
+    }
   },
   "favicon": "/favicon.svg",
   "logo": {
