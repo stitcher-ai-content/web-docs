@@ -14,7 +14,7 @@ Two pipeline-level settings govern what happens when a production run needs atte
 
 ## Automatic retry
 
-When a run fails because expected data was not available yet — a **precondition failure**, typically a provider export or a business dataset that hasn't landed — StitcherAI can schedule a retry after an interval, up to a set number of attempts, instead of ending the run as failed.
+When a run fails because expected data was not available yet — a **precondition failure**, typically a provider export or a business dataset that hasn't landed — Stitcher can schedule a retry after an interval, up to a set number of attempts, instead of ending the run as failed.
 
 ### How it behaves
 
@@ -26,7 +26,7 @@ When a run fails because expected data was not available yet — a **preconditio
     If retry is on and attempts remain, the run's status becomes **Retry scheduled** with the time of the next attempt. The pipeline waits — no other run starts on it.
   </Step>
   <Step title="The retry runs automatically">
-    At the scheduled time StitcherAI starts a new attempt with the same scope and inputs. It keeps the original's name and schedule and records which run it retried and the attempt number.
+    At the scheduled time Stitcher starts a new attempt with the same scope and inputs. It keeps the original's name and schedule and records which run it retried and the attempt number.
   </Step>
   <Step title="Success, or Precondition failed">
     If the data has arrived, the run completes normally. If attempts run out, the run ends as **Precondition failed** — a final status.

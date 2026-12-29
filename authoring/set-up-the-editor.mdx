@@ -1,12 +1,12 @@
 ---
-title: "Set up the StitcherAI Editor"
-description: "Where the StitcherAI Editor runs, how sign-in works, and how it chooses your environment from the open repository — including what happens when none or several are linked, and how to switch."
+title: "Set up the Stitcher Editor"
+description: "Where the Stitcher Editor runs, how sign-in works, and how it chooses your environment from the open repository — including what happens when none or several are linked, and how to switch."
 ---
 
-The **StitcherAI Editor** is a VS Code extension. It runs in VS Code for the Web — the tab the web app opens for you — or in desktop VS Code, and it signs you in with the same identity you use for the web app. This page goes deeper than the one-time setup on where it runs, how sign-in behaves, and how an environment is chosen.
+The **Stitcher Editor** is a VS Code extension. It runs in VS Code for the Web — the tab the web app opens for you — or in desktop VS Code, and it signs you in with the same identity you use for the web app. This page goes deeper than the one-time setup on where it runs, how sign-in behaves, and how an environment is chosen.
 
 <Info>
-Getting a StitcherAI account, GitHub access to your configuration repository, and opening the editor from the web app are covered step by step — with screenshots — in [How to access StitcherAI](/getting-started/access-stitcherai). Do that first if you haven't.
+Getting a Stitcher account, GitHub access to your configuration repository, and opening the editor from the web app are covered step by step — with screenshots — in [How to access Stitcher](/getting-started/access-stitcherai). Do that first if you haven't.
 </Info>
 
 ## Where the editor runs
@@ -16,12 +16,12 @@ Getting a StitcherAI account, GitHub access to your configuration repository, an
     In the web app, open **Pipelines**, click the **GitHub icon** for your pipeline, and choose **Edit pipeline configuration**. A browser tab opens VS Code already pointed at your repository. Install the editor there — nothing on your machine.
   </Card>
   <Card title="Desktop VS Code" icon="laptop-code">
-    Install the [StitcherAI Editor](https://marketplace.visualstudio.com/items?itemName=StitcherAIInc.stitcherai-editor) from the **VS Code Marketplace** — search **StitcherAI** in the Extensions view — then open a clone of your configuration repository.
+    Install the [Stitcher Editor](https://marketplace.visualstudio.com/items?itemName=StitcherAIInc.stitcherai-editor) from the **VS Code Marketplace** — search **Stitcher** in the Extensions view — then open a clone of your configuration repository.
   </Card>
 </CardGroup>
 
-<Frame caption="Installing the StitcherAI Editor from the Extensions view">
-  ![Installing the StitcherAI Editor from the Extensions view](/images/quickstart-stitcherai-extension-install.png)
+<Frame caption="Installing the Stitcher Editor from the Extensions view">
+  ![Installing the Stitcher Editor from the Extensions view](/images/quickstart-stitcherai-extension-install.png)
 </Frame>
 
 <Tip>
@@ -35,14 +35,14 @@ The editor checks for newer versions of itself and shows a banner when one is av
     Sign in only **after** your configuration repository is the open folder. The editor uses that context to complete the sign-in loop and to choose your environment.
   </Step>
   <Step title="Click Log In">
-    On the editor's **Welcome to StitcherAI** start page, click **Log In** (also available from the account icon in the editor's top bar).
+    On the editor's **Welcome to Stitcher** start page, click **Log In** (also available from the account icon in the editor's top bar).
 
     <Frame caption="The editor's start page: Log In in the top bar, with Start a Chat and ready-made use cases below">
       ![The editor's start page: Log In in the top bar, with Start a Chat and ready-made use cases below](/images/quickstart-extension-login.png)
     </Frame>
   </Step>
   <Step title="Sign in in the browser">
-    A browser tab opens the StitcherAI sign-in page. Use **the same identity as the web app** — your StitcherAI account, or your corporate identity if your organization uses single sign-on. The first time, confirm the prompt to **trust the domain**.
+    A browser tab opens the Stitcher sign-in page. Use **the same identity as the web app** — your Stitcher account, or your corporate identity if your organization uses single sign-on. The first time, confirm the prompt to **trust the domain**.
   </Step>
   <Step title="Return to VS Code">
     The browser hands control back to VS Code. The account icon shows you're signed in and the schema browser icon spins while your metadata loads.
@@ -67,7 +67,7 @@ Empty picker? Confirm you opened the right repository, then check the environmen
 
 ## Switch environment
 
-Open the Command Palette (**Ctrl+Shift+P** on Windows/Linux, **Cmd+Shift+P** on Mac) and run **StitcherAI: Switch environment**, or use the account icon in the top bar. Pick the environment you want.
+Open the Command Palette (**Ctrl+Shift+P** on Windows/Linux, **Cmd+Shift+P** on Mac) and run **Stitcher: Switch environment**, or use the account icon in the top bar. Pick the environment you want.
 
 The schema browser, autocomplete, and AI chat all follow the selected environment. Switching refreshes the metadata they draw on, so what you see next describes the environment you just chose.
 
@@ -77,7 +77,7 @@ The schema browser, autocomplete, and AI chat all follow the selected environmen
 - The schema browser icon spins, then the schema browser header reads **Metadata refreshed at [time]**.
 - Autocomplete offers columns and connections when you edit a configuration.
 
-If none of these appear, confirm the repository is still the open folder, then sign out and back in. The screenshots for each check are in [How to access StitcherAI](/getting-started/access-stitcherai#verify-it-worked).
+If none of these appear, confirm the repository is still the open folder, then sign out and back in. The screenshots for each check are in [How to access Stitcher](/getting-started/access-stitcherai#verify-it-worked).
 
 ## Next
 

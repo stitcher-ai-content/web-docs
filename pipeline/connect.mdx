@@ -19,11 +19,11 @@ You can also:
 
 ### Per-provider inputs for accurate cost
 
-Some providers' billing exports leave out information StitcherAI needs to compute FOCUS cost columns such as `ListCost`, `BilledCost`, and `EffectiveCost`. You supply it here.
+Some providers' billing exports leave out information Stitcher needs to compute FOCUS cost columns such as `ListCost`, `BilledCost`, and `EffectiveCost`. You supply it here.
 
 <Tabs>
   <Tab title="Snowflake">
-    The billing export doesn't include your enterprise discount, so provide a **discount percentage** (and, separately, a **storage discount percentage**). StitcherAI uses it to compute accurate FOCUS cost — specifically `ListCost`.
+    The billing export doesn't include your enterprise discount, so provide a **discount percentage** (and, separately, a **storage discount percentage**). Stitcher uses it to compute accurate FOCUS cost — specifically `ListCost`.
   </Tab>
   <Tab title="MongoDB Atlas">
     Provide a **discount percentage** and, where applicable, a **prepaid balance**.
@@ -55,7 +55,7 @@ Business data brings the context that makes cost attributable — ownership, tea
 
 ## Preconditions — gate a run before it processes bad input
 
-A precondition is a **cheap, deterministic check** — no AI involved — that declares the shape data must have before the pipeline spends money working on it. When a precondition fails, the run **stops before it produces partial output**, and the run graph shows exactly which check failed and why — see [the precondition-failure report](/operating/running-and-monitoring#the-precondition-failure-report). With [automatic retry](/operating/retry-and-notifications) enabled, StitcherAI tries again later. A source that simply has no data for the period is skipped, not failed.
+A precondition is a **cheap, deterministic check** — no AI involved — that declares the shape data must have before the pipeline spends money working on it. When a precondition fails, the run **stops before it produces partial output**, and the run graph shows exactly which check failed and why — see [the precondition-failure report](/operating/running-and-monitoring#the-precondition-failure-report). With [automatic retry](/operating/retry-and-notifications) enabled, Stitcher tries again later. A source that simply has no data for the period is skipped, not failed.
 
 <AccordionGroup>
   <Accordion title="Data exists" icon="list-check">
