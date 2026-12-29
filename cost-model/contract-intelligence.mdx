@@ -29,16 +29,16 @@ It answers three questions:
     In the Stitcher Editor, add a source of type **Contract intelligence** in Connect. Point it at the contract PDF in your file-based connection.
   </Step>
   <Step title="Describe what to extract">
-    Reference a short **parsing-instructions** note — a markdown file in your repository — that says what matters in this agreement: term, committed amounts, rates, discounts, renewal terms.
+    Write short **parsing instructions** in the source itself — markdown that says what matters in this agreement: term, committed amounts, rates, discounts, renewal terms. The form shows them formatted, with **Edit**. A source that still points at an instructions file offers **Move into this config** to bring them inline.
   </Step>
   <Step title="Parse into contract datasets">
-    Stitcher parses the agreement into named **contract datasets** — a cost dataset plus supporting business datasets. They appear in the schema browser under Connect → Business like any other business data.
+    Switch on and name the **contract datasets** you want — **SKU details**, **Cost data**, **Spend commitments**, **Prepayments**, **Discounts**. Each is a business dataset; they appear in the schema browser under Connect → Business like any other business data.
   </Step>
 </Steps>
 
 ## Deriving cost when there is no billing feed
 
-Some vendors bill only against the contract — there is no usage feed to connect. For that case you add a cost source that **derives from the contract**. It has no feed of its own; its FOCUS rows come from the parsed contract's cost dataset, under the provider name you assign.
+Some vendors bill only against the contract — there is no usage feed to connect. For that case you add a cost source that **derives from the contract** — in the editor, the source type **A contract**, with **Which contract** and **Provider**. It has no feed of its own; its FOCUS rows are built from the parsed contract terms, under the provider name you assign.
 
 | Billing shape | How the contract is recorded |
 |---|---|
@@ -49,10 +49,15 @@ The contract's discount is the difference between `ListCost` and `ContractedCost
 
 ## Linking usage and invoices so nothing double-counts
 
-A live usage-based cost source — a Snowflake or Twilio feed, for example — can declare a **linked contract** and a **linked invoice** in its **Links** section.
+A live usage-based cost source — a Snowflake or Twilio feed, for example — can declare a **linked contract** and a **linked invoice** (or **usage statement**) in its **Links** section.
 
-- When a usage feed is linked and active, the contract emits **no cost of its own**. It becomes intelligence-only — commitment and liability — so the same spend is never counted twice.
-- The linked invoice source is what invoice reconciliation compares against Consumption.
+- When a usage feed is linked, the contract's consumption and committed-spend rows are dropped — the usage feed carries that cost — and the contract stays intelligence-only for commitment and liability, so the same spend is never counted twice. Fixed fees in the contract, such as services or support, are kept.
+- Mark the invoice's own cost source with **This cost source is an invoice** (or **This cost source is a usage statement** for prepaid statements). A linked invoice is kept out of the primary cost so it isn't counted on top of usage, but it is still read for reconciliation.
+- Invoice and statement links don't need a contract. A feed can link a contract, an invoice or usage statement, or all of them.
+- Only a **linked** invoice is kept out of cost. If an invoice is your only record of a vendor's spend, don't mark it — it is the cost source.
+- Several feeds can link the same invoice — one per region, for example — and reconciliation adds them together.
+- Invoices and statements arrive as files, so their cost source uses a Custom cost data connection or a shared connection.
+- A link that points at a source that doesn't exist, or isn't marked, fails the run rather than risk counting the vendor twice.
 
 ## Consumption and reconciliation
 
@@ -73,35 +78,35 @@ After the linked usage feeds are normalized, Stitcher aggregates their billed an
 Contract artifacts are built in [Generate](/pipeline/build/generate-artifacts) like any other artifact.
 
 <AccordionGroup>
-  <Accordion title="Commitment burn-down" icon="chart-line">
-    Publishes the liability curve per contract: committed plan, Consumption, running balance, and forecast projection.
+  <Accordion title="Contract consumption (commitment burn-down)" icon="chart-line">
+    Publishes the liability curve per contract, one row per contract-month from the first month of the term: committed plan, Consumption (monthly and cumulative), remaining commitment, and forecast projection. Months already realized carry no forecast.
 
     | Option | What it does |
     |---|---|
-    | Contract selection | Which contract sources to include |
-    | Include contracts without cost | Show contracts that have no linked or derived cost yet |
-    | Month range | Full term by default, or a window |
-    | Include forecast | Add the forward projection |
-
-    **Currently in preview.**
+    | Contract selection | All contract-linked data sources, or specific providers |
+    | Reporting period | Through the current month, through each contract's end, or a set number of months past the run month |
   </Accordion>
   <Accordion title="Renewal/expiry tracker" icon="calendar-clock">
-    One row per contract: term end, days remaining, and an expiry state from thresholds you set (for example *expiring within 90 days*).
-
-    **Currently in preview.**
+    One row per contract: expiry date, the as-of date, and days until expiry. Choose all contract-linked data sources or specific providers. Expiry thresholds (for example *expiring within 90 days*) are set as a [control](/pipeline/build/govern) on this artifact — the **Contract renewal** preset gives you Expired, ≤30 days, and ≤90 days tiers.
   </Accordion>
   <Accordion title="Invoice reconciliation" icon="scale-balanced">
-    Compares each invoice-linked source's invoiced cost against its Consumption for the billing month, for all invoice-linked sources or a named subset.
-
-    **Configurable in the editor today; the reconciliation results are coming soon.**
+    Compares each invoice with the summed cost of every usage feed linked to it for the billing month — billed cost and tax on each side, the variance (invoice minus usage) as an amount and a percentage, and a status: **Matched**, **Overbilled**, **Underbilled**, **Awaiting**, or **Overdue** (no invoice by your organization's financial close day in the following month — the 7th unless your administrator has changed it). **Matched** means the difference is within rounding tolerance. Run it for all invoice-linked sources or a named subset.
+  </Accordion>
+  <Accordion title="Invoice audit" icon="magnifying-glass-dollar">
+    Breaks each invoice's reconciliation down by charge category and any cost columns you choose (for example service or region), so you can see which lines drive a variance. Values are matched loosely across invoice and usage; lines on only one side show as **Not invoiced** or **Not in usage**.
+  </Accordion>
+  <Accordion title="Usage statement reconciliation and audit" icon="file-invoice">
+    The prepaid counterpart of the invoice artifacts: compares a usage statement with its linked usage feeds on effective cost, with statuses **Matched**, **Overstated**, **Understated**, **Awaiting**, or **Overdue**, and an audit breakdown that marks lines **Not in statement**.
   </Accordion>
 </AccordionGroup>
 
-Further contract artifacts — invoice audit, budget variance, and anomaly detection — are planned.
+[Budget variance](/pipeline/build/generate-artifacts) and [anomaly detection](/pipeline/build/generate-artifacts) are available as artifact types alongside these.
 
 ## The contracts report in chat
 
-In the editor's chat, and through the [FinOps Agent](/reasoning-engine/overview) in your AI tools, a **contracts report** renders inline: each contract's committed spend, Consumption to date, remaining balance, and time to expiry — the same figures the burn-down artifact publishes. Ask about a contract and the report answers with the current position.
+In the editor's chat, and through the [IT Finance Agent](/reasoning-engine/overview) in your AI tools, a **contracts report** renders inline: each contract's committed spend, Consumption to date, remaining balance, and time to expiry — the same figures the burn-down artifact publishes. Ask about a contract and the report answers with the current position.
+
+You can also start from the PDF in chat: attach a contract, review the extracted terms, correct any term by typing it, and save the result into a new Contract intelligence source.
 
 <Frame caption="The contracts report, inline in chat.">
   ![The contracts report, inline in chat.](/images/fig-22-contracts-dashboard-chat.png)

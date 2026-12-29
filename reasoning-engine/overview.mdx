@@ -1,6 +1,6 @@
 ---
 title: "The reasoning engine"
-description: "A network of IT-Finance agents that plan and take multi-step actions against your cost model — coordination, IT finance, planning, and custom-cost onboarding, each paired with a critic — reachable inside your own AI platforms, under your credentials."
+description: "A network of IT-Finance agents that plan and take multi-step actions against your cost model — coordination, IT finance, planning, and custom-cost onboarding, some with built-in critics — reachable inside your own AI platforms, under your credentials."
 ---
 
 The Reasoning Engine is the always-present layer of IT-Finance agents that acts on your cost model inside your workflows. It's **agentic, not a chatbot**: a network of agents that plan and take multi-step actions against your model — with a human in the loop where it matters — rather than returning a single answer.
@@ -27,7 +27,7 @@ The agents reason over **exactly what the Semantic Engine produced** — the sam
 </CardGroup>
 
 <Note>
-**Each agent is paired with a critic that reviews its work.** The critic checks the agent's reasoning and output before it reaches you, so what you see has already been challenged.
+**Some agents have critics built in.** In [what-if simulation](/reasoning-engine/what-if-simulation), for example, a critic checks the scenario's reasoning and output before it reaches you, so what you see has already been challenged.
 </Note>
 
 ## In your own AI platforms
@@ -57,7 +57,7 @@ The agents run under your credentials and policies; Stitcher does not bypass you
 
 ## Connect it to your AI tools
 
-In your AI tools the Reasoning Engine appears as the **FinOps Agent**. Connecting takes a few minutes and no keys to copy:
+In your AI tools the Reasoning Engine appears as the **IT Finance Agent**. Connecting takes a few minutes and no keys to copy:
 
 <Steps>
   <Step title="Add Stitcher as a custom connector">
@@ -94,7 +94,7 @@ The agents orchestrate multi-step workflows that span your systems — ERPs, ITS
     Pull, match, and reconcile invoices against the cost model — surfacing discrepancies rather than asking you to chase them by hand.
   </Accordion>
   <Accordion title="Run a what-if before committing capacity">
-    Describe a change — grow a service, add an AI workload, swap a model — and the agent simulates it from your live FOCUS model: a baseline, the scenario's trajectory, and a **paired finance and FinOps critic review**, *before* you commit the capacity. It's the quick, conversational tier of what-if; durable, versioned scenarios live in [Events](/pipeline/build/events). See [What-if simulation with the agent](/reasoning-engine/what-if-simulation).
+    Describe a change — grow a service, add an AI workload, swap a model — and the agent simulates it from your live FOCUS model: a baseline, the scenario's trajectory, and a **critic review**, *before* you commit the capacity. It's the quick, conversational tier of what-if; durable, versioned scenarios live in [Events](/pipeline/build/events). See [What-if simulation with the agent](/reasoning-engine/what-if-simulation).
   </Accordion>
   <Accordion title="Generate and submit a chargeback">
     From the [allocated model](/pipeline/model/allocate), the agent reports chargeback by cost center — direct cost + allocation in − allocation out = net chargeback — drafts one invoice per cost center with a line item per provider, and submits them to your ERP. Currently in preview, with Zoho Books as the first ERP with end-to-end submission. See [Chargeback & ERP invoicing](/reasoning-engine/chargeback-and-erp).

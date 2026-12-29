@@ -34,47 +34,51 @@ The editor checks for newer versions of itself and shows a banner when one is av
   <Step title="Open your repository first">
     Sign in only **after** your configuration repository is the open folder. The editor uses that context to complete the sign-in loop and to choose your environment.
   </Step>
-  <Step title="Click Log In">
-    On the editor's **Welcome to Stitcher** start page, click **Log In** (also available from the account icon in the editor's top bar).
+  <Step title="Click Sign in">
+    Open the **Stitcher** view in the activity bar and click **Sign in** in the account area at the bottom of the sidebar.
 
-    <Frame caption="The editor's start page: Log In in the top bar, with Start a Chat and ready-made use cases below">
-      ![The editor's start page: Log In in the top bar, with Start a Chat and ready-made use cases below](/images/quickstart-extension-login.png)
-    </Frame>
   </Step>
   <Step title="Sign in in the browser">
     A browser tab opens the Stitcher sign-in page. Use **the same identity as the web app** — your Stitcher account, or your corporate identity if your organization uses single sign-on. The first time, confirm the prompt to **trust the domain**.
   </Step>
   <Step title="Return to VS Code">
-    The browser hands control back to VS Code. The account icon shows you're signed in and the schema browser icon spins while your metadata loads.
+    The browser hands control back to VS Code. The account area shows you're signed in, and your pipeline metadata loads.
   </Step>
 </Steps>
 
-To sign out, use the account icon in the top bar. Signing out returns the editor to a plain text view of the repository — the schema browser, autocomplete, and AI chat need a signed-in session.
+To sign out, open the account menu at the bottom of the sidebar and choose **Sign out**. Signing out returns the editor to a plain text view of the repository — the schema browser, autocomplete, and AI chat need a signed-in session.
+
+<Info>
+Editor sessions last up to 12 hours, and end sooner after 12 hours idle; you're asked to sign in again after that. Signing out of the web app also signs out the editor sessions you started from that browser — the sidebar then reads *"Not authorized on this pipeline… Sign out, then sign in again."*
+</Info>
 
 ## How the editor chooses your environment
 
-The editor does not ask you to pick an environment from a list on every sign-in. It looks at the **repository you have open** and finds the environments you can access that are linked to it.
+The editor doesn't ask you to pick an environment when you sign in. It looks at the **repository you have open** and finds the environment you can access that has a pipeline for it.
 
 | Repository state | What the editor does |
 |---|---|
-| **Exactly one** environment is linked | Selects it automatically and remembers it. No prompt. |
-| **Several** environments are linked — for example, a test and a production environment sharing one repository | Shows an environment picker. Choose the one you're authoring for. |
-| **None** linked | Shows a picker of the environments you can access. If it's empty, this repository isn't linked to any environment you have access to. |
+| **Exactly one** environment has a pipeline for this repository | Selects it automatically. No prompt. |
+| **Several** environments have a pipeline for this repository | Doesn't sign you in, and explains why: *"This repo is set up in more than one environment… Remove the duplicate pipeline, then sign in again."* |
+| **None** of your environments has a pipeline for it | Doesn't sign you in: *"No environment you can use has a pipeline for this repo… Set one up or ask for access, then sign in again."* |
+| You can't use any environment yet | Doesn't sign you in: *"Your account can't use any environment yet. Ask your admin for access, then sign in again."* |
+
+The reason also stays visible in the sidebar's account area until you resolve it.
 
 <Note>
-Empty picker? Confirm you opened the right repository, then check the environment's pipeline settings in the web app — an administrator links a repository to an environment there. See [Access & administration](/security/access-and-administration).
+Not signed in? Confirm you opened the right repository, then check the environment's pipeline settings in the web app — an administrator links a repository to an environment there. See [Access & administration](/security/access-and-administration).
 </Note>
 
 ## Switch environment
 
-Open the Command Palette (**Ctrl+Shift+P** on Windows/Linux, **Cmd+Shift+P** on Mac) and run **Stitcher: Switch environment**, or use the account icon in the top bar. Pick the environment you want.
+Open the Command Palette (**Ctrl+Shift+P** on Windows/Linux, **Cmd+Shift+P** on Mac) and run **Stitcher: Switch Environment**. Pick the environment you want from the list.
 
 The schema browser, autocomplete, and AI chat all follow the selected environment. Switching refreshes the metadata they draw on, so what you see next describes the environment you just chose.
 
 ## Verify it worked
 
-- The start page shows **Start a Chat**, **Quick Start Guide**, and **Manage Pipeline**.
-- The schema browser icon spins, then the schema browser header reads **Metadata refreshed at [time]**.
+- The chat start page reads **What should we work on?**, with the Connect, Model, Build, and Engage stages and ready-made use cases.
+- The account menu's **Pipeline metadata** shows when it was last updated.
 - Autocomplete offers columns and connections when you edit a configuration.
 
 If none of these appear, confirm the repository is still the open folder, then sign out and back in. The screenshots for each check are in [How to access Stitcher](/getting-started/access-stitcherai#verify-it-worked).

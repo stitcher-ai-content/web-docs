@@ -62,7 +62,7 @@ A precondition is a **cheap, deterministic check** — no AI involved — that d
     A **row-count threshold** on a filtered subset — for example, "this dataset must have more than zero rows after filtering." Choose the comparison and the threshold.
   </Accordion>
   <Accordion title="Daily coverage" icon="calendar-days">
-    Assert that **every group has data for every day** in the run period. You pick the date column and the columns that define a group — useful for catching a source that silently dropped a day or a region.
+    Assert that **every day in the run period has data**. You pick the date column that says which day each row is for — useful for catching a source that silently dropped a day. Group-by columns are optional; today the check counts a day as covered when any row carries it, so it doesn't yet catch one group (such as a region) going missing while others report.
   </Accordion>
   <Accordion title="Aggregate threshold" icon="calculator">
     A **single numeric result** — computed with a SQL aggregate over the dataset — compared against a threshold. The run period is available as a placeholder so the check can be period-aware.

@@ -49,7 +49,7 @@ Event banks live under **Build → Events**. Add one under **Custom** and give i
     - **When** it starts and stops — a date range, or a start date with no end.
     - **Where** (optional) — which dimensions it affects, offered as the filter columns available on the indicator (for example `BillingAccountId`, `ChargeCategory`, `ProviderName`, `ServiceName`).
 
-    The assistant saves it as an event in the bank.
+    The assistant reads the event back for you to confirm, previews its impact (including correlated costs), and runs the forecast with and without it. To keep it, it hands you the updated event bank with **Create file** — review it, then check it in.
   </Tab>
   <Tab title="Add it directly">
     Add an item to the bank's **Events** list and set its **Event name** and **Description**. Use **Active** to control whether it currently applies; reorder with the up/down controls or remove it with delete.
@@ -84,7 +84,7 @@ When an event is scoped to part of the model (a `ServiceCategory`, a `ProviderNa
     Add or remove a bank from the indicator's **Event banks to apply** to compare futures at the bank level — *with the migration* versus *without*.
   </Step>
   <Step title="Re-run and compare">
-    Re-run the pipeline (see [How to: Execute a pipeline](/getting-started/execute-a-pipeline)) — the regenerated forecast is shown [with vs without its events](/pipeline/build/events), so the effect of what you toggled is visible directly.
+    Re-run the pipeline (see [How to: Execute a pipeline](/getting-started/execute-a-pipeline)) — the regenerated forecast reflects the events now active. To see an event's effect side by side, with and without it, simulate it in chat.
   </Step>
 </Steps>
 
@@ -95,7 +95,7 @@ When an event is scoped to part of the model (a `ServiceCategory`, a `ProviderNa
     On the `effective_cost_by_team` indicator: Enable forecast on; forecast period **Six months**; look-back period **One year**; no cutoff date needed.
   </Step>
   <Step title="Build an event bank">
-    A Custom bank named `Migration scenarios`. In chat: what — "increase compute cost during the migration"; when — March 1, 2026 through June 30, 2026; where — `ServiceCategory` = Compute. Saved as event `Compute migration, Mar-Jun 2026`, Active on.
+    A Custom bank named `Migration scenarios`. In chat: what — "increase compute cost by 15% during the migration"; when — March 1, 2026 through June 30, 2026; where — `ServiceCategory` = Compute. Saved (via **Create file**) as event `Compute migration, Mar-Jun 2026`, Active on. Always include an amount — a percentage or a dollar figure — or the event can't be applied.
   </Step>
   <Step title="Apply it">
     Set the indicator's Event banks to apply to `Migration scenarios`.
@@ -123,5 +123,5 @@ When an event is scoped to part of the model (a `ServiceCategory`, a `ProviderNa
 </CardGroup>
 
 <Tip>
-  For a quick what-if in conversation rather than a versioned scenario, ask the FinOps Agent — see [What-if simulation](/reasoning-engine/what-if-simulation).
+  For a quick what-if in conversation rather than a versioned scenario, ask the IT Finance Agent — see [What-if simulation](/reasoning-engine/what-if-simulation).
 </Tip>

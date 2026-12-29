@@ -1,9 +1,9 @@
 ---
 title: "Author with AI chat"
-description: "Build the cost model conversationally — start from ready-made prompts, work side by side with an assistant that shows its plan as a checklist, sees your uncommitted edits, returns charts and forecasts, writes configurations, and validates without a run."
+description: "Build the cost model conversationally — start from ready-made prompts, work side by side with an assistant that shows its plan as it works, sees your uncommitted edits, returns charts and forecasts, writes configurations, and validates without a run."
 ---
 
-The Stitcher Editor's AI chat sits **beside the configuration you're editing**. You describe the outcome; the assistant proposes the change, shows its plan as an inline checklist, and carries it out across as many stages as the change needs. It is the same [Reasoning Engine](/reasoning-engine/overview) you meet as the FinOps Agent in your AI tools — here its job is authoring, and it can see your configuration and your data metadata.
+The Stitcher Editor's AI chat sits **beside the configuration you're editing**. You describe the outcome; the assistant proposes the change, shows its plan, and carries it out across as many stages as the change needs. It is the same [Reasoning Engine](/reasoning-engine/overview) you meet as the IT Finance Agent in your AI tools — here its job is authoring, and it can see your configuration and your data metadata.
 
 <Note>
 AI chat is available once you're signed in — see [Set up the editor](/authoring/set-up-the-editor).
@@ -11,36 +11,47 @@ AI chat is available once you're signed in — see [Set up the editor](/authorin
 
 ## Start from the start page
 
-The **Welcome to Stitcher** start page offers **Start a Chat** and a set of **use cases** — ready-made prompts that open a chat already framed for a goal: understand what's configured in your pipeline, model TCO for your organization, connect a new cost or business data source, and more.
-
-<Frame caption="The editor's start page: Start a Chat, and ready-made use cases to open a chat from">
-  ![The editor's start page: Start a Chat, and ready-made use cases to open a chat from](/images/quickstart-extension-login.png)
-</Frame>
+A new chat opens on **What should we work on?** — type a message, pick one of the stages (Connect, Model, Build, Engage) to frame it, or choose from **Or start from a use case**: ready-made prompts that open a chat already framed for a goal — get started with what's configured in your pipeline, model TCO for your organization, connect a new cost or business data source, ingest a software contract, and more.
 
 A real selection of starter prompts, grouped by goal:
 
 <AccordionGroup>
+  <Accordion title="Get started" icon="compass">
+    - "What is this pipeline configured to do"
+    - "Deep-dive into a stage or operation"
+    - "What can I build in this environment"
+  </Accordion>
+  <Accordion title="Model TCO" icon="sitemap">
+    - "Attribute cloud spend to the teams and cost centers utilizing it"
+    - "Allocate AI cost based on telemetry data"
+    - "Simulate an end-of-month charge during the month"
+  </Accordion>
   <Accordion title="Bring data in" icon="file-import">
-    - "Ingest a cloud cost dataset into my cost model"
-    - "Connect a new cost or business data source"
+    - "Ingest a cloud cost dataset into your cost model"
+    - "Incorporate a PDF or custom CSV dataset into your cost model"
+    - "Add a budget dataset for governance"
+    - "Ingest a software contract"
   </Accordion>
   <Accordion title="Forecast & simulate" icon="chart-line">
-    - "Add the ability to forecast a KPI configured in the pipeline"
-    - "Simulate the forecast based on a future event"
-    - "Explain a past anomaly event to improve my forecast"
+    - "Build a forecast for a configured KPI"
+    - "Simulate a forecast based on a future event"
+    - "Explain a past anomaly to improve my forecast"
   </Accordion>
   <Accordion title="Build artifacts" icon="cubes">
-    - "Build an artifact based on your cost model"
+    - "Build a chargeback report"
+    - "Build a unit economics KPI"
+    - "Track how application-level costs have shifted over time"
   </Accordion>
   <Accordion title="Govern & alert" icon="shield-check">
-    - "Alert when a cost control exceeds a threshold"
+    - "Alert when costs for a team exceed a threshold"
+    - "Alert on forecasted spend above budget"
     - "Alert when disallowed services and SKUs are used"
   </Accordion>
 </AccordionGroup>
 
 ## Side by side, with a plan you can see
 
-Chat opens in a panel beside your configuration. For anything beyond a question, the assistant first shows **its plan as an inline checklist** — each step ticked off as it completes — so you see and approve what it will do before it acts.
+Chat opens in a panel beside your configuration. For anything beyond a question, the assistant first proposes **a plan** and waits for your approval before it acts. While it works, the floating plan button shows progress as a ring — open it to see each step and which are done. Suggested **Next steps** appear under the latest reply, and new or changed files arrive with **Preview** and **Create file**, so nothing is written until you choose.
 
 It handles **multi-stage edits** in one go. Ask for a new allocation driver and it can add the Normalize change that produces the driver column *and* the allocation rule that uses it, checking each against its stage's rules.
 
@@ -81,11 +92,10 @@ Autocomplete and the assistant share the same refreshed metadata, so a column th
 
 ## Saved prompts
 
-Prompts you reuse — a monthly chargeback question, a standard anomaly explanation, a validation pass — live in the **Chat Prompts** sidebar. Select one to start a chat with it.
+Prompts you reuse — a monthly chargeback question, a standard anomaly explanation, a validation pass — live in the **Saved prompts** section of the Stitcher sidebar: your own prompts first, then a **Built-in** group. Select one to start a chat with it, use **New prompt** to write one, or hover over a message you sent and choose **Save as prompt**.
 
-<Frame caption="The Chat Prompts sidebar: saved prompts you can start a chat from.">
-  ![The Chat Prompts sidebar: saved prompts you can start a chat from.](/images/fig-34-chat-prompts-sidebar.png)
-</Frame>
+Your past conversations are in the sidebar's **Chats** section — chats for the current branch, grouped by day — where you can reopen, rename, or delete them, or start a **New chat**.
+
 ## Validate without running
 
 Ask the assistant to **validate the configuration**, or click **Validate Configuration** in the left sidebar. The whole model is checked against the rules of each stage and the result lists what would fail — before you spend a run on it.

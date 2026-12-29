@@ -7,9 +7,13 @@ AI spend is one family of spend in the [cost model](/cost-model/overview). It fl
 
 | Provider | What's ingested |
 |---|---|
-| **OpenAI** | Organization cost and usage, plus billing |
-| **Anthropic Claude Platform** | Organization cost and usage, including Claude Code |
+| **OpenAI Platform** | Organization cost and usage — from the API or from staged files |
+| **OpenAI Enterprise** | ChatGPT and Codex cost and usage |
+| **Anthropic Claude Platform** | Organization cost and usage, including Claude Code — from the API or from staged files |
 | **Claude Enterprise** | Per-seat usage |
+| **Cursor Enterprise** | Cost and usage, prorated across token types |
+
+See [Supported integrations](/data-foundation/integrations) for how each is retrieved.
 
 The **model**, **workspace**, and **API key** already arrive in the data. What's distinctive is reaching *what the spend was for*. Stitcher closes that gap in two steps.
 

@@ -26,7 +26,10 @@ description: "Build a control group in the editor — general configuration, the
 
 <Steps>
   <Step title="Source artifact type">
-    Choose the kind of artifact this control group evaluates — **Primary dataset** (the normalized cost dataset produced by Model), a **Time series indicator**, or a **Derived dataset** — then pick the specific artifact.
+    Choose the kind of artifact this control group evaluates — **Primary dataset** (the normalized cost dataset produced by Model), a **Time series indicator**, a **Derived dataset**, or one of the other generated artifacts (contract consumption, renewal tracker, invoice or usage statement reconciliation and audit, budget variance, or anomaly detection) — then pick the specific artifact.
+  </Step>
+  <Step title="Preconditions (optional)">
+    Skip the whole control group when a precondition fails — for example, when the provider has no data yet this month — instead of raising a false alert.
   </Step>
   <Step title="Enable scope (optional)">
     Limit the evaluation to a subset of the source artifact.
@@ -45,11 +48,11 @@ description: "Build a control group in the editor — general configuration, the
 
 ## Add controls
 
-Add one or more controls to the group. For each:
+Add one or more controls to the group. For the contract, invoice, usage statement, and budget artifacts, start from a **Preset**: it fills in the name and conditions, and everything stays editable. Choose **Custom** to write your own. See [ready-made controls](/pipeline/build/govern#ready-made-controls). For each control:
 
 <Steps>
   <Step title="Control type">
-    **Row-level control** evaluates each row independently and records a pass/fail per row, so you can identify exactly which rows are non-compliant. **Aggregate-level control** evaluates the dataset as a whole, producing a single pass/fail per condition.
+    **Row-level control** evaluates each row independently and records a pass/fail per row, so you can identify exactly which rows are non-compliant. **Aggregate-level control** evaluates the dataset as a whole, producing a single pass/fail per condition — or, with **Group by columns** set, one pass/fail per group (for example per `ContractId`).
   </Step>
   <Step title="Name">
     The control's name.

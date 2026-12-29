@@ -1,6 +1,6 @@
 ---
 title: "Events"
-description: "Define named business events that feed forecasts — explainable with vs without events, comparable as what-if scenarios, and propagated through the cost series that move together."
+description: "Define named business events that feed forecasts — explainable with vs without events in chat, comparable as what-if scenarios, and propagated through the cost series that move together."
 ---
 
 **Events** define named **event banks** — collections of described business changes and what-ifs (a launch, a migration, a contract change, a past anomaly) that **feed forecasts**. Toggling an event bank on or off lets you compare what-if scenarios side by side.
@@ -30,7 +30,7 @@ Events are organized into named **event banks** — a collection of events you c
 
 ## Explainable
 
-Because the inputs are named, described business events, a forecast explains itself. It's shown **with vs without its events** — two lines, so you can see exactly what the events moved — alongside a plain-language **impact summary** of what changed and why.
+Because the inputs are named, described business events, a forecast explains itself. When you simulate an event in the editor's chat, the forecast is shown **with vs without the event** — two lines, so you can see exactly what it moved — with an **80% prediction interval** around the projection and a plain-language **impact summary** of what changed and why. A pipeline run publishes the forecast with its active events applied.
 
 <Frame caption="A forecast shown with vs without business events, plus an impact summary">
   ![A forecast shown with vs without business events, plus an impact summary](/images/fig-12-forecast-with-without-events.png)
@@ -51,7 +51,7 @@ A forecast is explained by business reality, not opaque math.
 What-if analysis is simply toggling which events apply.
 
 <Tip>
-For a quick, conversational what-if — scale a service, swap an AI model, add a workload — without authoring an event, ask the **FinOps Agent**. See [What-if simulation](/reasoning-engine/what-if-simulation). Use event banks when you want a durable, versioned scenario that regenerates on every run.
+For a quick, conversational what-if — scale a service, swap an AI model, add a workload — without authoring an event, ask the **IT Finance Agent**. See [What-if simulation](/reasoning-engine/what-if-simulation). Use event banks when you want a durable, versioned scenario that regenerates on every run.
 </Tip>
 
 ## Correlated costs
@@ -71,23 +71,10 @@ From the panel you can **add a linked effect**: a matching change on a correlate
 Relationships are computed from your own cost history and are a **ranking to guide you**, not a guarantee. Review the direction and lag before adding a linked effect.
 </Note>
 
-## Improving accuracy
-
-Beyond cost history, a forecast can draw on further signals:
-
-<CardGroup cols={2}>
-  <Card title="Calendar events" icon="calendar-days">
-    Public holidays, fiscal year-end, and other recurring dates.
-  </Card>
-  <Card title="External business-driver series" icon="chart-mixed">
-    Headcount, customer count, transaction volume — external series as forecast inputs. **Still maturing**; see below.
-  </Card>
-</CardGroup>
-
 ## What's still maturing
 
 <Info>
-**Available today:** natural-language events, event banks, with-vs-without projections, impact summaries, and correlated-cost surfacing with linked effects. **Still maturing**, and we'd rather be plain about it: the depth of **customer-authored event logic**, **external business-driver series** (headcount, customer count, transaction volume) as forecast inputs, and **confidence bands** on the projection.
+**Available today:** natural-language events, event banks, with-vs-without projections and an 80% prediction interval in chat, impact summaries, and correlated-cost surfacing with linked effects. **Still maturing**, and we'd rather be plain about it: the depth of **customer-authored event logic**, and **external business-driver series** (headcount, customer count, transaction volume) as forecast inputs.
 </Info>
 
 ## Next

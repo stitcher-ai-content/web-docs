@@ -1,9 +1,9 @@
 ---
 title: "What-if simulation with the agent"
-description: "Describe a change — scale a service, add an AI workload, swap a model — and the FinOps Agent simulates it from your live FOCUS model with a baseline, a scenario trajectory, and a paired finance and FinOps critic review."
+description: "Describe a change — scale a service, add an AI workload, swap a model — and the IT Finance Agent simulates it from your live FOCUS model with a baseline, a scenario trajectory, and a critic review."
 ---
 
-In your AI tool, you describe a change and the **FinOps Agent** simulates its effect on spend from your live FOCUS model — a **baseline summary**, the **scenario's trajectory** over the horizon you choose, and a **critic review** of the decision — in one conversation.
+In your AI tool, you describe a change and the **IT Finance Agent** simulates its effect on spend from your live FOCUS model — a **baseline summary**, the **scenario's trajectory** over the horizon you choose, and a **critic review** of the decision — in one conversation.
 
 This is the quick, agent-driven tier of what-if. The durable, versioned tier is in-product event forecasting under [Events](/pipeline/build/events); the two are compared [below](#two-tiers-of-what-if).
 
@@ -15,19 +15,29 @@ Available through the [Reasoning Engine](/reasoning-engine/overview) in any MCP-
 
 <CardGroup cols={2}>
   <Card title="Scale a service" icon="server">
-    *"Grow our EKS usage 30% over six months."*
+    One service, scaled by a percentage or multiple.
+
+    *"What if our EKS usage grows 30%?"*
   </Card>
   <Card title="Scale a category" icon="layer-group">
-    *"Compute up 20%, storage flat, through year-end."*
+    One service category, scaled by a percentage or multiple.
+
+    *"What happens to spend if compute goes up 20%?"*
   </Card>
   <Card title="Add a new AI workload" icon="robot">
-    *"Add a customer-support assistant at roughly two million requests a month."*
+    A model and its monthly input and output tokens.
+
+    *"Add a support assistant on model A at 50 million input and 10 million output tokens a month."*
   </Card>
   <Card title="Swap a model" icon="right-left">
-    *"Move our summarization workload from model A to model B."*
+    Move all or part of the traffic from one model to another.
+
+    *"Move half of our model A traffic to model B."*
   </Card>
   <Card title="Grow AI traffic" icon="arrow-trend-up">
-    *"AI traffic grows 15% month over month for a year."*
+    Your Anthropic and OpenAI usage, scaled by a multiple.
+
+    *"What if our AI traffic doubles?"*
   </Card>
 </CardGroup>
 
@@ -41,16 +51,16 @@ Available through the [Reasoning Engine](/reasoning-engine/overview) in any MCP-
     It applies the change you described over the horizon you asked for.
   </Step>
   <Step title="Critic review">
-    Two paired critics review the scenario before you see a recommendation (details below). Both verdicts are shown.
+    A critic reviews the scenario before you see a recommendation (details below).
   </Step>
   <Step title="Scenario trajectory">
-    The projected month-by-month path versus the baseline, so you can see when and how much the change lands.
+    The projected cost of the change against the baseline at 3, 6, 12, and 24 months, so you can see how much it adds up to.
   </Step>
 </Steps>
 
 ## The critic review
 
-Every simulation is reviewed from two lenses before it reaches you. The two are meant to disagree when the decision is genuinely contested — that disagreement is the signal.
+Scenarios are reviewed through a **finance** lens, and a **FinOps** lens where it's enabled for your organization. When both run, they are meant to disagree when the decision is genuinely contested — that disagreement is the signal.
 
 <CardGroup cols={2}>
   <Card title="Finance critic" icon="scale-balanced">
@@ -71,8 +81,8 @@ Stitcher offers what-if analysis in two places. Use the one that matches the dec
 
 | | In-product event forecasting | Agent simulation |
 |---|---|---|
-| **Where** | [Build → Events](/pipeline/build/events), on an Indicator/KPI, in the Stitcher Editor | The FinOps Agent in your AI tool |
-| **Mechanism** | Named **event banks** applied to a real indicator, shown with vs without events | Scenarios over the live FOCUS model, with a paired critic review |
+| **Where** | [Build → Events](/pipeline/build/events), on an Indicator/KPI, in the Stitcher Editor | The IT Finance Agent in your AI tool |
+| **Mechanism** | Named **event banks** applied to a real indicator; with vs without an event shown when you simulate it in the editor's chat | Scenarios over the live FOCUS model, with a critic review |
 | **Result** | A **durable, versioned** forecast artifact that re-runs with every pipeline run | A **conversational** answer for the decision in front of you |
 | **Use it for** | Plans of record, budgets, governed forecasts you [control](/pipeline/build/govern) | Quick exploration before committing capacity or a vendor change |
 | **Get started** | [How to: Build a forecast](/authoring/recipes/build-a-forecast) | [How to: Connect your AI tools (MCP)](/getting-started/connect-via-mcp) |
