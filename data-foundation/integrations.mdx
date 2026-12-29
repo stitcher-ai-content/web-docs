@@ -1,9 +1,9 @@
 ---
 title: "Supported integrations"
-description: "The providers StitcherAI connects to today — cloud billing, warehouses and data platforms, SaaS and usage APIs, AI vendors, vendor invoices, business data, and destinations — how each is retrieved, and how to set up access."
+description: "The providers Stitcher connects to today — cloud billing, warehouses and data platforms, SaaS and usage APIs, AI vendors, vendor invoices, business data, and destinations — how each is retrieved, and how to set up access."
 ---
 
-StitcherAI ships connectors for the major cloud billing exports, data platforms, SaaS and usage APIs, and AI vendors, and ingests anything else as a vendor invoice or custom file. Every entry below is the same thing under the hood: a **dataset** (what the data is) paired with a **connector** (how it's retrieved) — see [Datasets, connectors & data connections](/data-foundation/overview).
+Stitcher ships connectors for the major cloud billing exports, data platforms, SaaS and usage APIs, and AI vendors, and ingests anything else as a vendor invoice or custom file. Every entry below is the same thing under the hood: a **dataset** (what the data is) paired with a **connector** (how it's retrieved) — see [Datasets, connectors & data connections](/data-foundation/overview).
 
 <Info>
 This list is **representative, not exhaustive**. New providers are added without changing the model, and any provider not listed here can be brought in as a PDF invoice or custom cost file through [AI-powered ingestion](/data-foundation/ai-ingestion). For what you can do with the data once it's connected, see [the cost model](/cost-model/overview).
@@ -81,14 +81,14 @@ Connectors in progress. Each is named here so you know it's on the way; none is 
 - **Oracle Cloud (OCI)** and **IBM Cloud** — FOCUS conversion is ready; the connectors that retrieve the exports are coming.
 
 <Note>
-**OpenRouter is not a cost source.** StitcherAI does not read OpenRouter billing. AI-vendor cost is ingested from each vendor directly, as listed above.
+**OpenRouter is not a cost source.** Stitcher does not read OpenRouter billing. AI-vendor cost is ingested from each vendor directly, as listed above.
 </Note>
 
 ## Setting up access
 
-Credentials are always entered in the **web app** — never in your configuration repository — and every connection is validated before use. Least-privilege access is provisioned with StitcherAI's public Terraform modules wherever they apply; the per-provider IAM detail lives there rather than on this page.
+Credentials are always entered in the **web app** — never in your configuration repository — and every connection is validated before use. Least-privilege access is provisioned with Stitcher's public Terraform modules wherever they apply; the per-provider IAM detail lives there rather than on this page.
 
-<Card title="StitcherAI Terraform modules" icon="github" href="https://github.com/StitcherAI/tf-modules">
+<Card title="Stitcher Terraform modules" icon="github" href="https://github.com/StitcherAI/tf-modules">
   Per-provider setup modules — provision the access, then create the connection in the web app.
 </Card>
 

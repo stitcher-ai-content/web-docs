@@ -49,10 +49,10 @@ The engine is reachable from inside the AI tools your teams already use, so cost
   </Card>
 </CardGroup>
 
-You set StitcherAI as the **IT-Finance expert** in your AI platform, so spend-impacting decisions are reasoned against *your* model — and the agents act **under your own credentials**. An engineer or analyst doesn't leave their workflow to get grounded cost, feature, and margin context.
+You set Stitcher as the **IT-Finance expert** in your AI platform, so spend-impacting decisions are reasoned against *your* model — and the agents act **under your own credentials**. An engineer or analyst doesn't leave their workflow to get grounded cost, feature, and margin context.
 
 <Warning>
-The agents run under your credentials and policies; StitcherAI does not bypass your authentication, authorization, or audit. The full trust-boundary model is covered in [Security](/security/tenancy-and-guardrails).
+The agents run under your credentials and policies; Stitcher does not bypass your authentication, authorization, or audit. The full trust-boundary model is covered in [Security](/security/tenancy-and-guardrails).
 </Warning>
 
 ## Connect it to your AI tools
@@ -60,11 +60,11 @@ The agents run under your credentials and policies; StitcherAI does not bypass y
 In your AI tools the Reasoning Engine appears as the **FinOps Agent**. Connecting takes a few minutes and no keys to copy:
 
 <Steps>
-  <Step title="Add StitcherAI as a custom connector">
+  <Step title="Add Stitcher as a custom connector">
     In any **MCP-supported AI platform**, add a custom connector with the URL `https://app.stitcher.ai/v1/mcp`.
   </Step>
   <Step title="Sign in">
-    A browser window opens; sign in with your StitcherAI identity and approve the connection (standard OAuth).
+    A browser window opens; sign in with your Stitcher identity and approve the connection (standard OAuth).
   </Step>
   <Step title="Select an environment and ask">
     Pick the environment to work in, then ask — cost questions, chargeback, what-if simulation, connection setup, configuration generation.
@@ -82,7 +82,7 @@ The Reasoning Engine exposes itself as an **MCP (Model Context Protocol) server*
 Once connected, an AI platform gets a typed catalog of capabilities to call: querying the cost model directly (with guardrails such as dry-run confirmation before a large scan), running what-if simulations, generating chargeback and submitting it to an ERP, managing data connections, and orchestrating the coordination, planning, and custom-cost agents described above. Each capability declares its own cost profile, so a lightweight lookup and a heavyweight simulation are governed — and rate-limited — differently rather than treated the same.
 
 <Info>
-Because MCP is the transport, adding StitcherAI to a new AI platform is a matter of pointing an MCP-compatible client at the server — not building a bespoke integration for every tool your teams use.
+Because MCP is the transport, adding Stitcher to a new AI platform is a matter of pointing an MCP-compatible client at the server — not building a bespoke integration for every tool your teams use.
 </Info>
 
 ## Orchestrating across your systems

@@ -1,9 +1,9 @@
 ---
 title: "FOCUS — the open cost language"
-description: "StitcherAI normalizes every cost source into FOCUS, the open FinOps cost and usage standard, and outputs Parquet and CSV you own. What FOCUS guarantees, what's best-effort, and the two roads every source takes to get there."
+description: "Stitcher normalizes every cost source into FOCUS, the open FinOps cost and usage standard, and outputs Parquet and CSV you own. What FOCUS guarantees, what's best-effort, and the two roads every source takes to get there."
 ---
 
-StitcherAI normalizes every cost source — a cloud bill, a SaaS invoice, a Kubernetes export — into one common language: **FOCUS**, the [FinOps Open Cost and Usage Specification](https://focus.finops.org). Because everything speaks FOCUS, cost from any provider is directly comparable, and the output is yours.
+Stitcher normalizes every cost source — a cloud bill, a SaaS invoice, a Kubernetes export — into one common language: **FOCUS**, the [FinOps Open Cost and Usage Specification](https://focus.finops.org). Because everything speaks FOCUS, cost from any provider is directly comparable, and the output is yours.
 
 ## One language, open output
 
@@ -17,12 +17,12 @@ StitcherAI normalizes every cost source — a cloud bill, a SaaS invoice, a Kube
 </CardGroup>
 
 <Note>
-FOCUS is an open standard, not a StitcherAI format. StitcherAI's founder co-created it. Building your finance practice on FOCUS means your data stays portable and isn't locked to any one tool.
+FOCUS is an open standard, not a Stitcher format. Stitcher's founder co-created it. Building your finance practice on FOCUS means your data stays portable and isn't locked to any one tool.
 </Note>
 
 ## Guaranteed vs best-effort columns
 
-StitcherAI is precise about what normalization delivers. Some columns are always populated; others depend on what the source actually contains.
+Stitcher is precise about what normalization delivers. Some columns are always populated; others depend on what the source actually contains.
 
 <Tabs>
   <Tab title="Guaranteed">
@@ -52,7 +52,7 @@ StitcherAI is precise about what normalization delivers. Some columns are always
 </Tabs>
 
 <Warning>
-**StitcherAI does not manufacture definition that isn't present in the source.** If a vendor's data doesn't distinguish regions or carry resource ids, those columns won't be invented. This is what keeps the model trustworthy — it never implies a level of detail the underlying data can't support. Where richer definition is needed for AI spend, [telemetry](/cost-model/ai-cost-management) supplies it.
+**Stitcher does not manufacture definition that isn't present in the source.** If a vendor's data doesn't distinguish regions or carry resource ids, those columns won't be invented. This is what keeps the model trustworthy — it never implies a level of detail the underlying data can't support. Where richer definition is needed for AI spend, [telemetry](/cost-model/ai-cost-management) supplies it.
 </Warning>
 
 <Frame caption="FOCUS columns — a guaranteed core, plus best-effort detail to the extent the source supports it">
@@ -71,7 +71,7 @@ Every source reaches FOCUS one of two ways, and both converge on the same column
   </Card>
 </CardGroup>
 
-StitcherAI ships native converters for these providers' structured exports:
+Stitcher ships native converters for these providers' structured exports:
 
 <CardGroup cols={3}>
   <Card title="AWS" icon="aws" />

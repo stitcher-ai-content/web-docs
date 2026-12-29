@@ -1,19 +1,19 @@
 ---
 title: "AI-powered ingestion"
-description: "Bring PDF invoices and arbitrary custom cost files into your FOCUS model through chat — StitcherAI proposes a mapping you preview and refine, applies custom-trained models for fuzzy values, and can extract intelligence from unstructured data to enrich or even create a cost dataset."
+description: "Bring PDF invoices and arbitrary custom cost files into your FOCUS model through chat — Stitcher proposes a mapping you preview and refine, applies custom-trained models for fuzzy values, and can extract intelligence from unstructured data to enrich or even create a cost dataset."
 ---
 
-Not all cost data arrives as a clean export. Vendor invoices — including PDFs — and one-off internal cost files rarely match any standard schema. StitcherAI brings them into the model with AI, so you don't wrangle them by hand, and the result lands in the same [FOCUS](/data-foundation/focus) columns as every other source.
+Not all cost data arrives as a clean export. Vendor invoices — including PDFs — and one-off internal cost files rarely match any standard schema. Stitcher brings them into the model with AI, so you don't wrangle them by hand, and the result lands in the same [FOCUS](/data-foundation/focus) columns as every other source.
 
 ## Bring a file in through chat
 
-Ingestion is managed in a chat conversation in the authoring environment. You bring in the file, StitcherAI proposes how to map it into FOCUS, and you stay in control of the result.
+Ingestion is managed in a chat conversation in the authoring environment. You bring in the file, Stitcher proposes how to map it into FOCUS, and you stay in control of the result.
 
 <Steps>
   <Step title="Bring in a PDF or custom file">
     A vendor invoice (including a PDF) or an arbitrary internal cost file.
   </Step>
-  <Step title="StitcherAI proposes a FOCUS mapping">
+  <Step title="Stitcher proposes a FOCUS mapping">
     It reads the file and proposes how each part maps into FOCUS columns.
   </Step>
   <Step title="Preview the result">
@@ -27,8 +27,8 @@ Ingestion is managed in a chat conversation in the authoring environment. You br
   </Step>
 </Steps>
 
-<Frame caption="Bring a PDF invoice into chat; StitcherAI proposes a FOCUS mapping to preview and refine">
-  ![Bring a PDF invoice into chat; StitcherAI proposes a FOCUS mapping to preview and refine](/images/fig-08-chat-ingest-pdf-to-focus.png)
+<Frame caption="Bring a PDF invoice into chat; Stitcher proposes a FOCUS mapping to preview and refine">
+  ![Bring a PDF invoice into chat; Stitcher proposes a FOCUS mapping to preview and refine](/images/fig-08-chat-ingest-pdf-to-focus.png)
 </Frame>
 <Tip>
 Because the mapping is saved as part of your model, the same invoice format is recognized automatically on future runs — you do this once per format, not once per file.
@@ -36,7 +36,7 @@ Because the mapping is saved as part of your model, the same invoice format is r
 
 ## Fuzzy mapping with custom-trained models
 
-Real invoices are full of values that defeat simple rules — the same vendor, region, or service written many different ways. StitcherAI applies **custom-trained mapping models** that collapse those variants into a single canonical value.
+Real invoices are full of values that defeat simple rules — the same vendor, region, or service written many different ways. Stitcher applies **custom-trained mapping models** that collapse those variants into a single canonical value.
 
 <CardGroup cols={3}>
   <Card title="Vendor names" icon="building">
@@ -56,7 +56,7 @@ This same fuzzy-mapping capability is available inside the model as a mapping st
 
 ## AI intelligence operators
 
-StitcherAI can go beyond mapping known fields. **AI intelligence operators** extract meaning from unstructured data and use it to add definition to your cost model.
+Stitcher can go beyond mapping known fields. **AI intelligence operators** extract meaning from unstructured data and use it to add definition to your cost model.
 
 <CardGroup cols={2}>
   <Card title="Enrich an existing cost dataset" icon="circle-plus">
@@ -72,10 +72,10 @@ Either way, the result is **normalized to FOCUS like any other source**, so it's
 ## Built for breadth
 
 <Info>
-The approach is general, not tied to a fixed provider list. It handles arbitrary vendor invoices — cloud, SaaS, and even non-IT vendors. If a vendor sends you a bill, StitcherAI can bring it into your FOCUS model.
+The approach is general, not tied to a fixed provider list. It handles arbitrary vendor invoices — cloud, SaaS, and even non-IT vendors. If a vendor sends you a bill, Stitcher can bring it into your FOCUS model.
 </Info>
 
-Remember the guarantee from [FOCUS](/data-foundation/focus): StitcherAI populates what the data supports and does not manufacture definition that isn't there. AI-powered ingestion gets *more* signal out of an unstructured file than a rules-only approach could — but it still maps what's present, rather than inventing what isn't.
+Remember the guarantee from [FOCUS](/data-foundation/focus): Stitcher populates what the data supports and does not manufacture definition that isn't there. AI-powered ingestion gets *more* signal out of an unstructured file than a rules-only approach could — but it still maps what's present, rather than inventing what isn't.
 
 ## Next
 

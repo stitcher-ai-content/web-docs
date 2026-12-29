@@ -111,7 +111,7 @@ Here's why each tab looks the way it does for this example:
 
 ## Split EKS/ECS shared cost to teams
 
-On AWS, container compute is billed to the EC2 instance while the pods and tasks that used it carry no cost. AWS's **Split Cost Allocation Data** reports each pod's and task's share of its instance; StitcherAI's predefined **AWS EKS/ECS split cost** method applies those shares to move the instance's cost onto the pod/task rows, in place and with the bill total conserved (see the predefined-method section on [Allocate](/pipeline/model/allocate)).
+On AWS, container compute is billed to the EC2 instance while the pods and tasks that used it carry no cost. AWS's **Split Cost Allocation Data** reports each pod's and task's share of its instance; Stitcher's predefined **AWS EKS/ECS split cost** method applies those shares to move the instance's cost onto the pod/task rows, in place and with the bill total conserved (see the predefined-method section on [Allocate](/pipeline/model/allocate)).
 
 <Note>
   **AWS prerequisite.** In **AWS Billing**, enable **Split Cost Allocation Data** on a **CUR 2.0** export, and bring that export in as your AWS cost source. The rule cannot run without the split data in the export.

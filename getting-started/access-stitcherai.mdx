@@ -1,18 +1,18 @@
 ---
-title: "How to Access StitcherAI"
-description: "Get access to the web app and the authoring environment — the one-time setup that unlocks StitcherAI end to end."
+title: "How to Access Stitcher"
+description: "Get access to the web app and the authoring environment — the one-time setup that unlocks Stitcher end to end."
 ---
 
-StitcherAI has two surfaces: the **web app**, where you manage connections, runs, and schedules, and the **authoring environment**, where you build the cost model itself. Each has its own one-time setup, covered below.
+Stitcher has two surfaces: the **web app**, where you manage connections, runs, and schedules, and the **authoring environment**, where you build the cost model itself. Each has its own one-time setup, covered below.
 
 ## Prerequisites
 
-- Access to the relevant [environment](/security/access-and-administration) — provisioned by StitcherAI and based on your organization's identity provider
+- Access to the relevant [environment](/security/access-and-administration) — provisioned by Stitcher and based on your organization's identity provider
 - GitHub access to your pipeline configuration repo — see [Access & administration](/security/access-and-administration)
 
 ## The web app
 
-The web app at **[app.stitcher.ai](https://app.stitcher.ai)** is where you operate StitcherAI day to day. From it, you can:
+The web app at **[app.stitcher.ai](https://app.stitcher.ai)** is where you operate Stitcher day to day. From it, you can:
 
 - Manage **environments** and switch between the ones you have access to
 - Configure **data connections** — sources and destinations
@@ -21,7 +21,7 @@ The web app at **[app.stitcher.ai](https://app.stitcher.ai)** is where you opera
 
 <Steps>
   <Step title="Sign in">
-    StitcherAI provisions your account — your email and password. Organizations can optionally connect their own identity provider via SAML for single sign-on with a corporate identity.
+    Stitcher provisions your account — your email and password. Organizations can optionally connect their own identity provider via SAML for single sign-on with a corporate identity.
 
     <Frame caption="Signing in to the web app with a work email.">
       <img src="/images/quickstart-webapp-login.png" alt="Signing in to the web app with a work email" />
@@ -40,7 +40,7 @@ The authoring environment is where you build the cost model, in a VS Code editor
 - Use the **AI chat side-by-side** to make multi-stage edits, reviewing its plan as an inline checklist before it applies changes
 
 <Note>
-  AI chat, the schema browser, and autocomplete are available only once you're logged in to the StitcherAI extension with your StitcherAI account — logging in is what turns the editor from a text view into the full authoring environment.
+  AI chat, the schema browser, and autocomplete are available only once you're logged in to the Stitcher extension with your Stitcher account — logging in is what turns the editor from a text view into the full authoring environment.
 </Note>
 
 ### The easiest way — edit a pipeline from the web app
@@ -53,24 +53,24 @@ From the web app, open **Pipelines**, find your pipeline, and click the **GitHub
 
 <Steps>
   <Step title="Sign in with your GitHub account">
-    GitHub hosts your pipeline configuration repo, so this is what grants access to it. This is a **separate identity** from your StitcherAI account.
+    GitHub hosts your pipeline configuration repo, so this is what grants access to it. This is a **separate identity** from your Stitcher account.
   </Step>
-  <Step title="Install the StitcherAI extension">
-    Click the **Extensions** icon in the Activity Bar, search for **StitcherAI**, and click **Install**.
+  <Step title="Install the Stitcher extension">
+    Click the **Extensions** icon in the Activity Bar, search for **Stitcher**, and click **Install**.
 
     Turn on **Auto Update** for the extension so you always stay on the latest version.
 
-    <Frame caption="Searching for and installing the StitcherAI extension from the Extensions view.">
-      <img src="/images/quickstart-stitcherai-extension-install.png" alt="Searching for and installing the StitcherAI extension" />
+    <Frame caption="Searching for and installing the Stitcher extension from the Extensions view.">
+      <img src="/images/quickstart-stitcherai-extension-install.png" alt="Searching for and installing the Stitcher extension" />
     </Frame>
 
     The first time, VS Code asks you to **trust the extension's publisher** and to **trust the workspace** — confirm both. These are one-time prompts per browser.
   </Step>
-  <Step title="Log in to the StitcherAI extension">
+  <Step title="Log in to the Stitcher extension">
     Click **log in**; a browser tab opens to sign in with the same identity you use for the web app. You're also asked to **trust the domain** — confirm it (another one-time prompt). Confirming completes the login and hands control back to VS Code.
 
-    <Frame caption="Logging in to the StitcherAI extension from the start page.">
-      <img src="/images/quickstart-extension-login.png" alt="Logging in to the StitcherAI extension from the start page" />
+    <Frame caption="Logging in to the Stitcher extension from the start page.">
+      <img src="/images/quickstart-extension-login.png" alt="Logging in to the Stitcher extension from the start page" />
     </Frame>
   </Step>
 </Steps>
@@ -87,8 +87,8 @@ If you'd rather work in a local, desktop copy of VS Code, you can set it up by h
       <img src="/images/quickstart-vscode-extensions-icon.png" alt="The Extensions icon in VS Code's Activity Bar" />
     </Frame>
   </Step>
-  <Step title="Install the StitcherAI extension">
-    Open the **Extensions** view — click the Extensions icon in the Activity Bar on the left (or press **Ctrl+Shift+X** on Windows/Linux, **Cmd+Shift+X** on Mac). Search for **StitcherAI** and click **Install** on the [StitcherAI extension](https://marketplace.visualstudio.com/items?itemName=StitcherAIInc.stitcherai-editor).
+  <Step title="Install the Stitcher extension">
+    Open the **Extensions** view — click the Extensions icon in the Activity Bar on the left (or press **Ctrl+Shift+X** on Windows/Linux, **Cmd+Shift+X** on Mac). Search for **Stitcher** and click **Install** on the [Stitcher extension](https://marketplace.visualstudio.com/items?itemName=StitcherAIInc.stitcherai-editor).
 
     Turn on **Auto Update** for the extension so you always stay on the latest version — the same Extensions view as above.
   </Step>
@@ -110,8 +110,8 @@ If you'd rather work in a local, desktop copy of VS Code, you can set it up by h
   <Step title="Open that repo in VS Code">
     If you used **Git: Clone** above, VS Code offers to open the cloned folder right away — accept that. Otherwise, use **File → Open Folder...** (Windows/Linux) or **File → Open...** (Mac) and select the folder you cloned.
   </Step>
-  <Step title="Log into the StitcherAI extension">
-    With the repo open, click **log in** in the StitcherAI extension. A new browser tab opens — sign in with the same identity you use for the web app. You're also asked to **trust the domain** — confirm it (another one-time prompt). Confirming completes the login and hands control back to VS Code.
+  <Step title="Log into the Stitcher extension">
+    With the repo open, click **log in** in the Stitcher extension. A new browser tab opens — sign in with the same identity you use for the web app. You're also asked to **trust the domain** — confirm it (another one-time prompt). Confirming completes the login and hands control back to VS Code.
   </Step>
 </Steps>
 
@@ -121,7 +121,7 @@ If you'd rather work in a local, desktop copy of VS Code, you can set it up by h
 
 ## Verify it worked
 
-Once logged in, the **Welcome to StitcherAI** start page appears, with **Start a Chat**, **Quick Start Guide**, and **Manage Pipeline** actions, and the four stages — Connect, Model, Build, Engage — laid out below.
+Once logged in, the **Welcome to Stitcher** start page appears, with **Start a Chat**, **Quick Start Guide**, and **Manage Pipeline** actions, and the four stages — Connect, Model, Build, Engage — laid out below.
 
 Open the **Schema Browser** (the icon in the top bar, next to the AI chat icon) to confirm your data is connected. Right after logging in it shows a spinning icon while metadata is retrieved:
 

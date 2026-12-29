@@ -21,7 +21,7 @@ Anything that costs money can be a cost dataset in the [cost model](/cost-model/
 
 ## Custom cost files
 
-You bring a custom cost file in through a **shared, multi-purpose source connection** to your storage account, then craft a cost source from it in the StitcherAI Editor. At the point of use you name the **provider** the spend belongs to and choose the **schema**:
+You bring a custom cost file in through a **shared, multi-purpose source connection** to your storage account, then craft a cost source from it in the Stitcher Editor. At the point of use you name the **provider** the spend belongs to and choose the **schema**:
 
 | Schema | When to use it | What happens |
 |---|---|---|
@@ -32,10 +32,10 @@ Rows carry the provider name you assign, so the vendor's spend groups, filters, 
 
 ## PDF invoices
 
-A custom cost source also accepts **PDF**. Through chat in the editor, StitcherAI reads the invoice, proposes how to map it into FOCUS, shows a preview, and lets you refine before saving it as a source. Known vendors have dedicated invoice parsers; a general parser handles everyone else — including non-IT vendors. The full flow is on [AI-powered ingestion](/data-foundation/ai-ingestion).
+A custom cost source also accepts **PDF**. Through chat in the editor, Stitcher reads the invoice, proposes how to map it into FOCUS, shows a preview, and lets you refine before saving it as a source. Known vendors have dedicated invoice parsers; a general parser handles everyone else — including non-IT vendors. The full flow is on [AI-powered ingestion](/data-foundation/ai-ingestion).
 
-<Frame caption="Bring a PDF invoice into chat; StitcherAI proposes a FOCUS mapping to preview and refine">
-  ![Bring a PDF invoice into chat; StitcherAI proposes a FOCUS mapping to preview and refine](/images/fig-08-chat-ingest-pdf-to-focus.png)
+<Frame caption="Bring a PDF invoice into chat; Stitcher proposes a FOCUS mapping to preview and refine">
+  ![Bring a PDF invoice into chat; Stitcher proposes a FOCUS mapping to preview and refine](/images/fig-08-chat-ingest-pdf-to-focus.png)
 </Frame>
 
 <Tip>
@@ -57,26 +57,26 @@ Datasets, connectors, and the shared connection you craft sources from are descr
 ## How custom cost lands in FOCUS
 
 <Note>
-Guaranteed FOCUS columns — billing and charge periods, billed and effective cost, provider, service, currency, charge category — are populated for every custom source. Best-effort columns are populated to the extent the file or invoice carries them. StitcherAI does not manufacture definition that isn't present in the source. See [FOCUS](/data-foundation/focus).
+Guaranteed FOCUS columns — billing and charge periods, billed and effective cost, provider, service, currency, charge category — are populated for every custom source. Best-effort columns are populated to the extent the file or invoice carries them. Stitcher does not manufacture definition that isn't present in the source. See [FOCUS](/data-foundation/focus).
 </Note>
 
-A signed contract is the fourth way in: when a vendor has no billing feed, StitcherAI can derive its cost from the contract itself. See [Contract Intelligence](/cost-model/contract-intelligence).
+A signed contract is the fourth way in: when a vendor has no billing feed, Stitcher can derive its cost from the contract itself. See [Contract Intelligence](/cost-model/contract-intelligence).
 
 ## Push your own data in
 
-Because you own your data, you can push it in from your own side. Customer-side push tools write **any cost dataset to your own storage** — your own keys, your own infrastructure — where a StitcherAI **file source** then reads it.
+Because you own your data, you can push it in from your own side. Customer-side push tools write **any cost dataset to your own storage** — your own keys, your own infrastructure — where a Stitcher **file source** then reads it.
 
 <Steps>
   <Step title="Run a push tool on your side">
     A customer-side tool (for example, one that syncs an AI platform's usage, or one that files your contract and invoice PDFs) runs with **your credentials, in your environment**, and writes files to **your own bucket**.
   </Step>
   <Step title="Read it with a file source">
-    A StitcherAI file [data source](/data-foundation/connections-and-credentials) points at that storage and ingests the files like any other source — see [the data foundation](/data-foundation/overview) and the [supported integrations](/data-foundation/integrations).
+    A Stitcher file [data source](/data-foundation/connections-and-credentials) points at that storage and ingests the files like any other source — see [the data foundation](/data-foundation/overview) and the [supported integrations](/data-foundation/integrations).
   </Step>
 </Steps>
 
 <Info>
-Your credentials never leave your side. The push tool runs in your environment; StitcherAI only reads the resulting files from storage you own.
+Your credentials never leave your side. The push tool runs in your environment; Stitcher only reads the resulting files from storage you own.
 </Info>
 
 ## Next

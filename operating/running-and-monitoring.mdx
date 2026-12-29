@@ -77,7 +77,7 @@ Alongside running, completed, failed, and cancelled, two statuses come from [aut
 
 | Status | What it means | What happens next |
 |---|---|---|
-| **Retry scheduled** | The run stopped because expected data wasn't available yet, and a retry is booked for a later time. Not final. | StitcherAI starts the retry automatically at the scheduled time. Cancel the run to free the pipeline instead. |
+| **Retry scheduled** | The run stopped because expected data wasn't available yet, and a retry is booked for a later time. Not final. | Stitcher starts the retry automatically at the scheduled time. Cancel the run to free the pipeline instead. |
 | **Precondition failed** | Expected data wasn't available and no retries remain (or retry is off). Final. | Read the [precondition-failure report](#the-precondition-failure-report), fix or wait for the data, then run again. |
 
 A retried run keeps the original's name and schedule and records which run it retried and the attempt number, so the sequence reads cleanly in the run list.
@@ -95,7 +95,7 @@ When a step fails, the run details page is also where you fix it.
     The failed step is marked, with its **error and logs** shown directly. Read the reason there — you don't go hunting for it. If the failure is a missing-data precondition, you'll see a table instead of a raw error (below).
   </Step>
   <Step title="Fix the configuration">
-    Make the change in the [StitcherAI Editor](/authoring/version-control) on your working branch.
+    Make the change in the [Stitcher Editor](/authoring/version-control) on your working branch.
   </Step>
   <Step title="Re-run a scoped debug run">
     Re-run on just the relevant scope — the single day, the one source, the stages you changed — to confirm the fix cheaply.

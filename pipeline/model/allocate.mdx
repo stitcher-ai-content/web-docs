@@ -11,7 +11,7 @@ Looking for the hands-on version instead? [How to: Build an allocation](/authori
 
 ## Double-entry accounting
 
-Allocation is where a cost model is most easily broken — move cost carelessly and totals stop matching the bill. StitcherAI prevents that with **double-entry accounting**.
+Allocation is where a cost model is most easily broken — move cost carelessly and totals stop matching the bill. Stitcher prevents that with **double-entry accounting**.
 
 Every allocation posts two kinds of entry:
 
@@ -84,7 +84,7 @@ A rule reads like a sentence. You author it in this order:
 
 The strategies above are **Custom** rules: you select the cost and choose how to distribute it. A billing-account rule can instead be **Predefined**, applying a ready-made method to a known provider data shape. The one predefined method today is **AWS EKS/ECS split cost**, and it fixes the rule's scope to AWS.
 
-| | What AWS gives you | What StitcherAI adds |
+| | What AWS gives you | What Stitcher adds |
 |---|---|---|
 | **Usage** | Split Cost Allocation Data reports, per EKS pod and ECS task, the share of its EC2 instance's CPU and memory it consumed. | Reads those shares as the distribution ratios — nothing for you to author. |
 | **Cost** | Stays on the instance's compute line; pod and task rows carry zero cost. | Moves each instance's cost onto its pod/task rows **in place**, conserving the bill exactly. |

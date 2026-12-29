@@ -1,9 +1,9 @@
 ---
 title: "Contract Intelligence"
-description: "Contract Intelligence treats a signed vendor contract as a first-class cost source: StitcherAI parses the PDF into committed spend, term, rates, and discounts, tracks Consumption against the commitment, derives cost when there is no billing feed, and reconciles usage and invoices so nothing is counted twice."
+description: "Contract Intelligence treats a signed vendor contract as a first-class cost source: Stitcher parses the PDF into committed spend, term, rates, and discounts, tracks Consumption against the commitment, derives cost when there is no billing feed, and reconciles usage and invoices so nothing is counted twice."
 ---
 
-**Contract Intelligence** treats a signed vendor agreement — a contract PDF — as a first-class source in the [cost model](/cost-model/overview). StitcherAI parses the contract into structured datasets (committed spend, term dates, rates, discounts) and models the vendor's **committed liability**: what was committed, how much has been consumed each month, the running balance, and a forward projection.
+**Contract Intelligence** treats a signed vendor agreement — a contract PDF — as a first-class source in the [cost model](/cost-model/overview). Stitcher parses the contract into structured datasets (committed spend, term dates, rates, discounts) and models the vendor's **committed liability**: what was committed, how much has been consumed each month, the running balance, and a forward projection.
 
 It answers three questions:
 
@@ -13,7 +13,7 @@ It answers three questions:
 
 ## Contract Intelligence vs Commitment Discounts
 
-"Commitment" is an overloaded word. StitcherAI has two separate constructs and names them apart everywhere.
+"Commitment" is an overloaded word. Stitcher has two separate constructs and names them apart everywhere.
 
 | | **Contract Intelligence** | **Commitment Discounts** |
 |---|---|---|
@@ -26,13 +26,13 @@ It answers three questions:
 
 <Steps>
   <Step title="Add a Contract intelligence source">
-    In the StitcherAI Editor, add a source of type **Contract intelligence** in Connect. Point it at the contract PDF in your file-based connection.
+    In the Stitcher Editor, add a source of type **Contract intelligence** in Connect. Point it at the contract PDF in your file-based connection.
   </Step>
   <Step title="Describe what to extract">
     Reference a short **parsing-instructions** note — a markdown file in your repository — that says what matters in this agreement: term, committed amounts, rates, discounts, renewal terms.
   </Step>
   <Step title="Parse into contract datasets">
-    StitcherAI parses the agreement into named **contract datasets** — a cost dataset plus supporting business datasets. They appear in the schema browser under Connect → Business like any other business data.
+    Stitcher parses the agreement into named **contract datasets** — a cost dataset plus supporting business datasets. They appear in the schema browser under Connect → Business like any other business data.
   </Step>
 </Steps>
 
@@ -56,7 +56,7 @@ A live usage-based cost source — a Snowflake or Twilio feed, for example — c
 
 ## Consumption and reconciliation
 
-After the linked usage feeds are normalized, StitcherAI aggregates their billed and effective cost per month and reports it **back to the contract**. That monthly figure is **Consumption** — the amount the commitment draws down by.
+After the linked usage feeds are normalized, Stitcher aggregates their billed and effective cost per month and reports it **back to the contract**. That monthly figure is **Consumption** — the amount the commitment draws down by.
 
 - An in-progress month is shown as **plan** and replaced by the **measured actual** once the month completes.
 - Consumption also feeds a forward forecast of contract usage, so the burn-down projects whether the commitment will be used before expiry. See [Events & forecasting](/pipeline/build/events).
@@ -124,7 +124,7 @@ Getting contract and invoice PDFs into a file-based source is a filing job. The 
     Copies are filed into the plan's folders. The originals are left in place, and the last apply can be undone.
   </Step>
   <Step title="Sync">
-    It prints the sync command (for example an S3 sync) that copies the organized folders to the landing bucket your file-based StitcherAI connection reads.
+    It prints the sync command (for example an S3 sync) that copies the organized folders to the landing bucket your file-based Stitcher connection reads.
   </Step>
 </Steps>
 
