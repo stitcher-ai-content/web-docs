@@ -11,17 +11,6 @@ It answers three questions:
 - **Are we on track to use it before expiry?**
 - **Does the vendor's invoice match what we actually consumed?**
 
-## Contract Intelligence vs Commitment Discounts
-
-"Commitment" is an overloaded word. Stitcher has two separate constructs and names them apart everywhere.
-
-| | **Contract Intelligence** | **Commitment Discounts** |
-|---|---|---|
-| What it is | A signed vendor agreement (a SaaS, data-platform, or API provider) parsed from PDF | Cloud provider discount instruments — Reserved Instances, Savings Plans, Committed Use Discounts |
-| Where the data comes from | The contract PDF, parsed into structured contract datasets | The FOCUS `CommitmentDiscount*` columns already in the billing feed |
-| What you get | Committed-liability curve, Consumption, invoice reconciliation, renewal/expiry | Coverage and utilization against usage |
-| Where it surfaces | The Contract intelligence source and the contract artifacts on this page | The Commitment-coverage report indicator in [Generate](/pipeline/build/generate-artifacts); see [Cloud & SaaS](/cost-model/cloud-and-saas#commitment-discounts) |
-
 ## How a contract becomes a source
 
 <Steps>
@@ -141,7 +130,7 @@ The doc-organizer works on copies, handles PDFs only, and sends nothing over the
 
 <CardGroup cols={3}>
   <Card title="Cloud & SaaS cost management" icon="cloud" href="/cost-model/cloud-and-saas">
-    Commitment Discounts and the usage feeds a contract links to.
+    The cloud, data cloud, and SaaS usage feeds a contract links to.
   </Card>
   <Card title="Custom & internal cost datasets" icon="file-import" href="/cost-model/custom-and-internal">
     PDF invoices and custom cost files.

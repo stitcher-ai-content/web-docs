@@ -39,6 +39,8 @@ Most data is **structured** — Parquet, CSV, or database tables. Stitcher also 
 
 ## A shared, multi-purpose source connection
 
+**Set up access once, use it for many datasets.** Grant Stitcher access to a storage bucket or warehouse one time, then read as many cost and business datasets from it as you need, each from its own folder or table, without new credentials or new access grants for each one.
+
 You don't re-enter connection details every time you add a source. A **shared, multi-purpose source connection** holds only the reusable parts of an integration — the credentials and the location of a system — with no dataset attached. You define it once in the web app, then craft as many data sources from it as you need in the Stitcher Editor — each one a **cost** or a **business** source.
 
 <Steps>

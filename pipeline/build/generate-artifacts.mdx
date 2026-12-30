@@ -40,19 +40,11 @@ An Indicator rolls detailed cost up with an **aggregation** — sum, average, a 
 
 Optionally link an Indicator to a **budget** to combine it with budget figures and track **budget versus actual** and the variance between them.
 
-### Commitment Discounts vs Contract Intelligence
+### Commitment discount coverage
 
-"Commitment" means two different things, and Stitcher keeps them apart:
+The **Commitment-coverage report** indicator shows how much of your eligible cloud usage is covered by commitment discounts (Reserved Instances, Savings Plans, committed-use discounts) and how well those commitments are used, over time. It reads the FOCUS `CommitmentDiscount*` columns in your cost feed. See [Cloud & SaaS](/cost-model/cloud-and-saas#commitment-discounts).
 
-| | **Commitment Discounts coverage** | **Contract Intelligence artifacts** |
-|---|---|---|
-| **About** | Cloud-provider discount instruments — Reserved Instances, Savings Plans, committed-use discounts. | Signed vendor agreements (a data-warehouse or messaging contract, say) parsed from PDF into committed spend, term, and rates. |
-| **Data** | The FOCUS `CommitmentDiscount*` columns in your cost feed. | The contract document itself, brought in as a Contract Intelligence source. |
-| **You get** | Coverage and utilization of eligible usage, over time. | **Contract consumption** (committed plan, Consumption, remaining commitment, projection), a **renewal/expiry tracker**, and **invoice** and **usage statement** reconciliation and audit. |
-
-<Info>
-The Contract Intelligence artifacts are described on [Contract Intelligence](/cost-model/contract-intelligence).
-</Info>
+Signed vendor contracts are a separate feature with their own artifacts: see [Contract Intelligence](/cost-model/contract-intelligence).
 
 ## Artifacts can be chained
 

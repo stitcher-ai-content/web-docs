@@ -36,7 +36,7 @@ They differ only in **scope**, **where output goes**, and **whether governance a
   <Tab title="Scheduled run">
     A standard run on a schedule you define — daily, weekly, or monthly at a time you choose — left to run unattended. This is normal production operation. It runs the full scope at each interval and takes no extra inputs; a scheduled run can't be named or put into debug mode, because the point is that it runs the same full model every time without anyone starting it.
 
-    Because it runs unattended, scheduled runs are where [automatic retry](/operating/retry-and-notifications#automatic-retry) matters most: when a provider's export hasn't landed yet, the run waits and tries again rather than failing for the day.
+    Set one up in [Schedules](/operating/schedules). Because it runs unattended, scheduled runs are where [automatic retry](/operating/retry-and-notifications#automatic-retry) matters most: when a provider's export hasn't landed yet, the run waits and tries again rather than failing for the day.
   </Tab>
   <Tab title="Debug run">
     A scoped, low-cost run for validating a change **before it ships**. You narrow it three ways and run it against the branch you're working on (see [Authoring & version control](/authoring/version-control)):

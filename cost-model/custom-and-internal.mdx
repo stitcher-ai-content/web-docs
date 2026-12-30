@@ -62,21 +62,30 @@ Guaranteed FOCUS columns — billing and charge periods, billed and effective co
 
 A signed contract is the fourth way in: when a vendor has no billing feed, Stitcher can derive its cost from the contract itself. See [Contract Intelligence](/cost-model/contract-intelligence).
 
-## Push your own data in
+## Stage your data in storage you own
 
-Because you own your data, you can push it in from your own side. Customer-side push tools write **any cost dataset to your own storage** — your own keys, your own infrastructure — where a Stitcher **file source** then reads it.
+You don't have to open your network or give Stitcher broad access to your systems. Instead, copy just the data you want to model into an intermediate storage location you own — Amazon S3, Google Cloud Storage, or Azure Blob Storage — and give Stitcher read access to that one location.
+
+| Without staging | With staging |
+|---|---|
+| Stitcher needs a path into each source system, and access to it | Stitcher reads one storage location; your source systems stay closed |
+| Access is as broad as the source system allows | Access covers only the files you chose to put there |
+| Each system needs its own credentials in Stitcher | One [shared, multi-purpose connection](/data-foundation/overview#a-shared-multi-purpose-source-connection) to the bucket backs every cost and business file in it |
 
 <Steps>
-  <Step title="Run a push tool on your side">
-    A customer-side tool (for example, one that syncs an AI platform's usage, or one that files your contract and invoice PDFs) runs with **your credentials, in your environment**, and writes files to **your own bucket**.
+  <Step title="Copy the data you want to model into your bucket">
+    Export or sync from your own systems on your side, with your own credentials — for example, a job that writes an AI platform's usage, your contract and invoice PDFs, or a headcount file to a folder in your bucket. Nothing in this step involves Stitcher.
   </Step>
-  <Step title="Read it with a file source">
-    A Stitcher file [data source](/data-foundation/connections-and-credentials) points at that storage and ingests the files like any other source — see [the data foundation](/data-foundation/overview) and the [supported integrations](/data-foundation/integrations).
+  <Step title="Grant read access to that location">
+    Provision read access to the bucket or path, using the storage module for your cloud from the [Stitcher Terraform modules](https://github.com/StitcherAI/tf-modules), and create one shared connection to it in the web app. See [Connections & credentials](/data-foundation/connections-and-credentials).
+  </Step>
+  <Step title="Add a source per dataset">
+    In the editor, add a cost or business source for each folder or file set, all pointing at the same shared connection.
   </Step>
 </Steps>
 
 <Info>
-Your credentials never leave your side. The push tool runs in your environment; Stitcher only reads the resulting files from storage you own.
+Your credentials to your own systems never reach Stitcher. Stitcher holds only read access to the storage location, and you decide what lands there.
 </Info>
 
 ## Next

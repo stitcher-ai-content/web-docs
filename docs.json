@@ -73,40 +73,30 @@
             ]
           },
           {
-            "group": "The semantic pipeline",
+            "group": "The semantic engine",
             "pages": [
               "pipeline/overview",
-              {
-                "group": "Connect",
-                "pages": [
-                  "pipeline/connect"
-                ]
-              },
+              "pipeline/connect",
               {
                 "group": "Model",
                 "pages": [
-                  "pipeline/model/overview",
                   "pipeline/model/prepare",
                   "pipeline/model/normalize",
                   "pipeline/model/enrich",
                   "pipeline/model/allocate"
-                ]
+                ],
+                "root": "pipeline/model/overview"
               },
               {
                 "group": "Build",
                 "pages": [
-                  "pipeline/build/overview",
                   "pipeline/build/generate-artifacts",
                   "pipeline/build/govern",
                   "pipeline/build/events"
-                ]
+                ],
+                "root": "pipeline/build/overview"
               },
-              {
-                "group": "Engage",
-                "pages": [
-                  "pipeline/engage"
-                ]
-              }
+              "pipeline/engage"
             ]
           },
           {
@@ -119,10 +109,10 @@
               {
                 "group": "Value inputs",
                 "pages": [
-                  "authoring/value-inputs/overview",
                   "authoring/value-inputs/expressions",
                   "authoring/value-inputs/function-reference"
-                ]
+                ],
+                "root": "authoring/value-inputs/overview"
               },
               "authoring/ai-chat",
               "authoring/version-control",
@@ -147,9 +137,10 @@
             ]
           },
           {
-            "group": "Operating StitcherAI",
+            "group": "Operating Stitcher",
             "pages": [
               "operating/running-and-monitoring",
+              "operating/schedules",
               "operating/execution-rules",
               "operating/retry-and-notifications"
             ]

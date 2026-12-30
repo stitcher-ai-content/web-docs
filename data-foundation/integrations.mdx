@@ -1,9 +1,9 @@
 ---
 title: "Supported integrations"
-description: "The providers Stitcher connects to today — cloud billing, warehouses and data platforms, SaaS and usage APIs, AI vendors, vendor invoices, business data, and destinations — how each is retrieved, and how to set up access."
+description: "The providers Stitcher connects to today — cloud billing, data clouds, SaaS and usage APIs, AI vendors, vendor invoices, business data, and destinations — how each is retrieved, and how to set up access."
 ---
 
-Stitcher ships connectors for the major cloud billing exports, data platforms, SaaS and usage APIs, and AI vendors, and ingests anything else as a vendor invoice or custom file. Every entry below is the same thing under the hood: a **dataset** (what the data is) paired with a **connector** (how it's retrieved) — see [Datasets, connectors & data connections](/data-foundation/overview).
+Stitcher ships connectors for the major cloud billing exports, data clouds, SaaS and usage APIs, and AI vendors, and ingests anything else as a vendor invoice or custom file. Every entry below is the same thing under the hood: a **dataset** (what the data is) paired with a **connector** (how it's retrieved) — see [Datasets, connectors & data connections](/data-foundation/overview).
 
 <Info>
 This list is **representative, not exhaustive**. New providers are added without changing the model, and any provider not listed here can be brought in as a PDF invoice or custom cost file through [AI-powered ingestion](/data-foundation/ai-ingestion). For what you can do with the data once it's connected, see [the cost model](/cost-model/overview).
@@ -17,7 +17,7 @@ This list is **representative, not exhaustive**. New providers are added without
 | **Azure** | FOCUS billing export (1.0 and 1.2), MCA billing export | File / blob storage (Azure Storage) | FOCUS export native; MCA converted |
 | **Google Cloud** | Billing export, FOCUS billing export | Database (BigQuery) or blob (GCS) | Billing export converted; FOCUS export native |
 
-## Data warehouses & platforms
+## Data clouds
 
 | Provider | What's ingested | How it's retrieved | FOCUS |
 |---|---|---|---|
@@ -125,7 +125,7 @@ Credentials are always entered in the **web app** — never in your configuratio
     While creating the connection, choose **Install GitHub App** to install the Stitcher GitHub App on your enterprise. It needs only Enterprise billing read permission — no repository access — and fills in your enterprise slug. A personal access token is still accepted for GitHub Enterprise Server but is deprecated.
   </Accordion>
   <Accordion title="Vendor invoices, custom files & business-data files" icon="file-invoice">
-    Read access to the bucket where the files land, provisioned with the module for that cloud's storage. One [shared, multi-purpose source connection](/data-foundation/overview#a-shared-multi-purpose-source-connection) to that bucket can back both cost files and business files.
+    Read access to the bucket where the files land, provisioned with the module for that cloud's storage. Set up access once: one [shared, multi-purpose source connection](/data-foundation/overview#a-shared-multi-purpose-source-connection) to that bucket backs every cost and business file in it. See [staging your data in storage you own](/cost-model/custom-and-internal#stage-your-data-in-storage-you-own).
   </Accordion>
 </AccordionGroup>
 
