@@ -8,7 +8,7 @@ description: "Run your cost model as a standard, debug, or scheduled run, watch 
 Executing a pipeline runs your cost model through its stages — **Connect, Model, Build, Engage** — connecting to your sources, normalizing and attributing the data, building artifacts, evaluating governance, and delivering output. A **standard run** does this end to end, in full; **debug** and **scheduled** runs use the same stages with a narrower scope or a different cadence. See [Running & monitoring](/operating/running-and-monitoring) for the full concept; this guide is the hands-on companion — running one, watching it, and fixing a failure.
 
 <Note>
-  This assumes your pipeline is already configured — Connect, Model, Build, and Engage (see [How a pipeline is composed](/pipeline/overview)). You'll also need access to trigger and watch runs in the web app (an environment-scoped role — see [Access & administration](/security/access-and-administration)).
+  This assumes your pipeline is already configured — Connect, Model, Build, and Engage (see [How a pipeline is composed](/pipeline/overview)). You'll also need access to trigger and watch runs in the Stitcher Console (an environment-scoped role — see [Access & administration](/security/access-and-administration)).
 </Note>
 
 ## Choose a run type
@@ -49,7 +49,7 @@ Executing a pipeline runs your cost model through its stages — **Connect, Mode
 
 <Steps>
   <Step title="Open the pipeline and choose Run">
-    From the pipeline's page in the web app, start a run and pick the run type. For a standard run, set the month range; for a debug run, set the day range, Scope, branch, and start/end stages as above.
+    From the pipeline's page in the Stitcher Console, start a run and pick the run type. For a standard run, set the month range; for a debug run, set the day range, Scope, branch, and start/end stages as above.
   </Step>
   <Step title="Name it (optional)">
     Give a standard or debug run a name so a backfill is easy to find later in the run list. Scheduled runs are named for you.

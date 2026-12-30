@@ -1,18 +1,18 @@
 ---
 title: "How to Access Stitcher"
-description: "Get access to the web app and the authoring environment — the one-time setup that unlocks Stitcher end to end."
+description: "Get access to the Stitcher Console and the authoring environment — the one-time setup that unlocks Stitcher end to end."
 ---
 
-Stitcher has two surfaces: the **web app**, where you manage connections, runs, and schedules, and the **authoring environment**, where you build the cost model itself. Each has its own one-time setup, covered below.
+Stitcher has two surfaces: the **Stitcher Console**, where you manage connections, runs, and schedules, and the **authoring environment**, where you build the cost model itself. Each has its own one-time setup, covered below.
 
 ## Prerequisites
 
 - Access to the relevant [environment](/security/access-and-administration) — provisioned by Stitcher and based on your organization's identity provider
 - GitHub access to your pipeline configuration repo — see [Access & administration](/security/access-and-administration)
 
-## The web app
+## The Stitcher Console
 
-The web app at **[app.stitcher.ai](https://app.stitcher.ai)** is where you operate Stitcher day to day. From it, you can:
+The **Stitcher Console** at **[app.stitcher.ai](https://app.stitcher.ai)** is Stitcher's management console: where you operate Stitcher day to day. You build the cost model in a separate application, the [Stitcher Editor](/authoring/overview). From it, you can:
 
 - Manage **environments** and switch between the ones you have access to
 - Configure **data connections** — sources and destinations
@@ -23,8 +23,8 @@ The web app at **[app.stitcher.ai](https://app.stitcher.ai)** is where you opera
   <Step title="Sign in">
     Stitcher provisions your account — your email and password. Organizations can optionally connect their own identity provider via SAML for single sign-on with a corporate identity.
 
-    <Frame caption="Signing in to the web app with a work email.">
-      <img src="/images/quickstart-webapp-login.png" alt="Signing in to the web app with a work email" />
+    <Frame caption="Signing in to the Stitcher Console with a work email.">
+      <img src="/images/quickstart-webapp-login.png" alt="Signing in to the Stitcher Console with a work email" />
     </Frame>
   </Step>
   <Step title="Confirm your environment">
@@ -43,11 +43,11 @@ The authoring environment is where you build the cost model, in a VS Code editor
   AI chat, the schema browser, and autocomplete are available only once you're logged in to the Stitcher extension with your Stitcher account — logging in is what turns the editor from a text view into the full authoring environment.
 </Note>
 
-### The easiest way — edit a pipeline from the web app
+### The easiest way — edit a pipeline from the Stitcher Console
 
-From the web app, open **Pipelines**, find your pipeline, and click the **GitHub icon** in the Actions column. From the menu that opens, choose **Edit pipeline configuration** (the same menu also offers **Visit repository**, for browsing the repo on GitHub directly). This opens a new browser tab running VS Code for the Web, already pointed at your pipeline configuration repo — no local install required.
+From the Stitcher Console, open **Pipelines**, find your pipeline, and click the **GitHub icon** in the Actions column. From the menu that opens, choose **Edit pipeline configuration** (the same menu also offers **Visit repository**, for browsing the repo on GitHub directly). This opens a new browser tab running VS Code for the Web, already pointed at your pipeline configuration repo — no local install required.
 
-<Frame caption="The Pipelines list in the web app: opening a pipeline's Actions-column GitHub-icon menu, with Visit repository and Edit pipeline configuration.">
+<Frame caption="The Pipelines list in the Stitcher Console: opening a pipeline's Actions-column GitHub-icon menu, with Visit repository and Edit pipeline configuration.">
   <img src="/images/quickstart-edit-pipeline-button.png" alt="Opening a pipeline's Actions-column GitHub-icon menu, with Visit repository and Edit pipeline configuration" />
 </Frame>
 
@@ -67,7 +67,7 @@ From the web app, open **Pipelines**, find your pipeline, and click the **GitHub
     The first time, VS Code asks you to **trust the extension's publisher** and to **trust the workspace** — confirm both. These are one-time prompts per browser.
   </Step>
   <Step title="Sign in to the Stitcher extension">
-    Open the **Stitcher** view in the activity bar and click **Sign in**; a browser tab opens to sign in with the same identity you use for the web app. You're also asked to **trust the domain** — confirm it (another one-time prompt). Confirming completes the sign-in and hands control back to VS Code.
+    Open the **Stitcher** view in the activity bar and click **Sign in**; a browser tab opens to sign in with the same identity you use for the Stitcher Console. You're also asked to **trust the domain** — confirm it (another one-time prompt). Confirming completes the sign-in and hands control back to VS Code.
 
   </Step>
 </Steps>
@@ -90,10 +90,10 @@ If you'd rather work in a local, desktop copy of VS Code, you can set it up by h
     Turn on **Auto Update** for the extension so you always stay on the latest version — the same Extensions view as above.
   </Step>
   <Step title="Clone your pipeline configuration repo">
-    Find the repository URL in the web app: **Pipelines → your pipeline → Visit repository**.
+    Find the repository URL in the Stitcher Console: **Pipelines → your pipeline → Visit repository**.
 
-    <Frame caption="Finding a pipeline's repository URL in the web app: Pipelines → your pipeline → Visit repository.">
-      <img src="/images/quickstart-visit-repository.png" alt="Finding a pipeline's repository URL in the web app" />
+    <Frame caption="Finding a pipeline's repository URL in the Stitcher Console: Pipelines → your pipeline → Visit repository.">
+      <img src="/images/quickstart-visit-repository.png" alt="Finding a pipeline's repository URL in the Stitcher Console" />
     </Frame>
 
     Then use VS Code's built-in Git support: open the Command Palette (**Ctrl+Shift+P** on Windows/Linux, **Cmd+Shift+P** on Mac), run **Git: Clone**, paste the repo URL when prompted, then choose a folder on your machine to clone it into.
@@ -108,7 +108,7 @@ If you'd rather work in a local, desktop copy of VS Code, you can set it up by h
     If you used **Git: Clone** above, VS Code offers to open the cloned folder right away — accept that. Otherwise, use **File → Open Folder...** (Windows/Linux) or **File → Open...** (Mac) and select the folder you cloned.
   </Step>
   <Step title="Sign in to the Stitcher extension">
-    With the repo open, click **Sign in** in the Stitcher sidebar. A new browser tab opens — sign in with the same identity you use for the web app. You're also asked to **trust the domain** — confirm it (another one-time prompt). Confirming completes the login and hands control back to VS Code.
+    With the repo open, click **Sign in** in the Stitcher sidebar. A new browser tab opens — sign in with the same identity you use for the Stitcher Console. You're also asked to **trust the domain** — confirm it (another one-time prompt). Confirming completes the login and hands control back to VS Code.
   </Step>
 </Steps>
 

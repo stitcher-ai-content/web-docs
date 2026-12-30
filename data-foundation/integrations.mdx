@@ -3,7 +3,7 @@ title: "Supported integrations"
 description: "The providers Stitcher connects to today — cloud billing, data clouds, SaaS and usage APIs, AI vendors, vendor invoices, business data, and destinations — how each is retrieved, and how to set up access."
 ---
 
-Stitcher ships connectors for the major cloud billing exports, data clouds, SaaS and usage APIs, and AI vendors, and ingests anything else as a vendor invoice or custom file. Every entry below is the same thing under the hood: a **dataset** (what the data is) paired with a **connector** (how it's retrieved) — see [Datasets, connectors & data connections](/data-foundation/overview).
+Stitcher ships connectors for the major cloud billing exports, data clouds, SaaS and usage APIs, and AI vendors, and ingests anything else as a vendor invoice or custom file. Every entry below is the same thing under the hood: a **dataset** (what the data is) paired with a **connector** (how it's retrieved) — see [Data connections & data sources](/data-foundation/overview).
 
 <Info>
 This list is **representative, not exhaustive**. New providers are added without changing the model, and any provider not listed here can be brought in as a PDF invoice or custom cost file through [AI-powered ingestion](/data-foundation/ai-ingestion). For what you can do with the data once it's connected, see [the cost model](/cost-model/overview).
@@ -91,24 +91,24 @@ Connectors in progress. Each is named here so you know it's on the way; none is 
 
 ## Setting up access
 
-Credentials are always entered in the **web app** — never in your configuration repository — and every connection is validated before use. Least-privilege access is provisioned with Stitcher's public Terraform modules wherever they apply; the per-provider IAM detail lives there rather than on this page.
+Credentials are always entered in the **Stitcher Console** — never in your configuration repository — and every connection is validated before use. Least-privilege access is provisioned with Stitcher's public Terraform modules wherever they apply; the per-provider IAM detail lives there rather than on this page.
 
 <Card title="Stitcher Terraform modules" icon="github" href="https://github.com/StitcherAI/tf-modules">
-  Per-provider setup modules — provision the access, then create the connection in the web app.
+  Per-provider setup modules — provision the access, then create the connection in the Stitcher Console.
 </Card>
 
 <AccordionGroup>
   <Accordion title="AWS, Azure, Google Cloud" icon="cloud">
-    Run the provider's module to provision read access to the export bucket, storage path, or BigQuery dataset — a cross-account role with an external id (AWS), an app identity with path-scoped storage roles and no stored secret (Azure), or a service account with BigQuery and storage read roles (Google Cloud). Then create the connection in the web app with the identity the module produced.
+    Run the provider's module to provision read access to the export bucket, storage path, or BigQuery dataset — a cross-account role with an external id (AWS), an app identity with path-scoped storage roles and no stored secret (Azure), or a service account with BigQuery and storage read roles (Google Cloud). Then create the connection in the Stitcher Console with the identity the module produced.
   </Accordion>
   <Accordion title="Snowflake" icon="snowflake">
     Access is granted with least-privilege SQL — a user, role, and warehouse with read access to the organization usage views. Terraform cannot grant inside Snowflake, so this is a SQL template rather than a module. Authenticate with a password or a key pair.
   </Accordion>
   <Accordion title="Databricks" icon="database">
-    An OAuth (machine-to-machine) service principal and a SQL warehouse with read access to the billing system tables. The Databricks module creates both; then enter the client id and secret, account id, host URL, and warehouse id in the web app.
+    An OAuth (machine-to-machine) service principal and a SQL warehouse with read access to the billing system tables. The Databricks module creates both; then enter the client id and secret, account id, host URL, and warehouse id in the Stitcher Console.
   </Accordion>
   <Accordion title="SaaS & usage APIs · AI vendors" icon="key">
-    Create an API key in the provider's console with permission to read usage and cost and enter it directly in the web app, along with any ids the provider requires:
+    Create an API key in the provider's console with permission to read usage and cost and enter it directly in the Stitcher Console, along with any ids the provider requires:
 
     | Provider | Credential | Also enter |
     |---|---|---|

@@ -1,19 +1,11 @@
 ---
 title: "Schedules"
-description: "Run the full cost model unattended on a schedule: what a scheduled run does, which configuration and period it uses, and how retry, execution rules, and notifications apply."
+description: "Run the full cost model unattended, once a day at a UTC time you set: what a scheduled run does, which configuration and period it uses, and how retry, execution rules, and notifications apply."
 ---
-
-{/* OPEN QUESTIONS — confirm against the product before publishing, then delete this comment:
-  1. Cadence options: the client schema confirms a daily schedule (hour and minute). Are weekly and monthly schedules available, as running-and-monitoring states?
-  2. Time zone: is the schedule time UTC, or the organization's or user's time zone?
-  3. Pausing: the schedule has a status. Can it be paused and resumed, and does pausing cancel a run in Retry scheduled?
-  4. Can a pipeline have more than one schedule?
-  5. Where in the web app: the exact navigation path to create and edit a schedule.
-*/}
 
 A **schedule** runs your cost model on its own, at a time you set, so production data stays current without anyone starting a run. Each scheduled run is a full [standard run](/operating/running-and-monitoring#the-three-run-types): every stage, every configured source, with governance evaluated, notifications sent, and output written to every destination.
 
-Schedules are created and managed in the **web app**, per pipeline. Most organizations run daily.
+A schedule runs once a day at a time you set, in **UTC**. You create and manage schedules on the **Schedules** page in the left navigation of the Stitcher Console.
 
 ## What a scheduled run does
 
@@ -25,7 +17,7 @@ Schedules are created and managed in the **web app**, per pipeline. Most organiz
 | **Output** | Written to every configured destination; governance evaluated; notifications sent. |
 | **Inputs** | None. A scheduled run can't be named, scoped to a date range, or run in debug mode: it runs the same full model every time. |
 
-Only one run can be running on a pipeline at a time.
+Only one run can be running on a pipeline at a time. Schedules can't be paused today: to stop scheduled runs, remove the schedule.
 
 ## Set up a schedule
 
@@ -34,7 +26,7 @@ Only one run can be running on a pipeline at a time.
     A schedule belongs to one pipeline in an environment.
   </Step>
   <Step title="Name it and set the time">
-    Give the schedule a name and the time it should run each day.
+    Give the schedule a name and the time of day it should run, in UTC. Convert from your local time when you set it: 06:00 UTC is 22:00 the previous evening in San Francisco (PST) and 07:00 in Madrid (CET).
   </Step>
   <Step title="Turn on automatic retry">
     Because no one is watching, set up [automatic retry](/operating/retry-and-notifications#automatic-retry) so a run waits and tries again when a provider's export hasn't landed yet, instead of failing for the day.

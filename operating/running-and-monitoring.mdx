@@ -18,7 +18,7 @@ They differ only in **scope**, **where output goes**, and **whether governance a
     The full model — all stages, all sources, whole-month periods. Governance and notifications fire; output goes to **all** destinations.
   </Card>
   <Card title="Scheduled run" icon="clock">
-    A hands-off standard run on a schedule you define (for example, daily). Normal production.
+    A hands-off standard run once a day, at a UTC time you set. Normal production.
   </Card>
   <Card title="Debug run" icon="flask">
     A scoped, low-cost run to validate a change. Writes to a **debug** destination; notifications suppressed.
@@ -34,7 +34,7 @@ They differ only in **scope**, **where output goes**, and **whether governance a
     </Warning>
   </Tab>
   <Tab title="Scheduled run">
-    A standard run on a schedule you define — daily, weekly, or monthly at a time you choose — left to run unattended. This is normal production operation. It runs the full scope at each interval and takes no extra inputs; a scheduled run can't be named or put into debug mode, because the point is that it runs the same full model every time without anyone starting it.
+    A standard run that starts once a day at a time you set (in UTC) and runs unattended. This is normal production operation. It runs the full scope at each interval and takes no extra inputs; a scheduled run can't be named or put into debug mode, because the point is that it runs the same full model every time without anyone starting it.
 
     Set one up in [Schedules](/operating/schedules). Because it runs unattended, scheduled runs are where [automatic retry](/operating/retry-and-notifications#automatic-retry) matters most: when a provider's export hasn't landed yet, the run waits and tries again rather than failing for the day.
   </Tab>

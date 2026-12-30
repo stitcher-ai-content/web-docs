@@ -38,9 +38,6 @@ A custom cost source also accepts **PDF**. Through chat in the editor, Stitcher 
   ![Bring a PDF invoice into chat; Stitcher proposes a FOCUS mapping to preview and refine](/images/fig-08-chat-ingest-pdf-to-focus.png)
 </Frame>
 
-<Tip>
-If you hold contract and invoice PDFs for many vendors, the **doc-organizer** utility files them into a vendor/year/month folder layout and gives you the sync command for your landing bucket. See [Contract Intelligence](/cost-model/contract-intelligence#the-doc-organizer-on-ramp).
-</Tip>
 
 ## Business data
 
@@ -52,7 +49,7 @@ Business data is not cost itself — it is the context the rest of the model run
 | Headcount, seats, usage drivers | The same | Drive [allocation](/pipeline/model/allocate) of shared cost |
 | Revenue, budgets, customer counts | The same | Give [KPIs](/pipeline/build/generate-artifacts) a denominator and [forecasts](/pipeline/build/events) a business driver |
 
-Datasets, connectors, and the shared connection you craft sources from are described on [Datasets, connectors & data connections](/data-foundation/overview).
+Datasets, connectors, and the shared connection you craft sources from are described on [Data connections & data sources](/data-foundation/overview).
 
 ## How custom cost lands in FOCUS
 
@@ -77,7 +74,7 @@ You don't have to open your network or give Stitcher broad access to your system
     Export or sync from your own systems on your side, with your own credentials — for example, a job that writes an AI platform's usage, your contract and invoice PDFs, or a headcount file to a folder in your bucket. Nothing in this step involves Stitcher.
   </Step>
   <Step title="Grant read access to that location">
-    Provision read access to the bucket or path, using the storage module for your cloud from the [Stitcher Terraform modules](https://github.com/StitcherAI/tf-modules), and create one shared connection to it in the web app. See [Connections & credentials](/data-foundation/connections-and-credentials).
+    Provision read access to the bucket or path, using the storage module for your cloud from the [Stitcher Terraform modules](https://github.com/StitcherAI/tf-modules), and create one shared connection to it in the Stitcher Console. See [Connections & credentials](/data-foundation/connections-and-credentials).
   </Step>
   <Step title="Add a source per dataset">
     In the editor, add a cost or business source for each folder or file set, all pointing at the same shared connection.

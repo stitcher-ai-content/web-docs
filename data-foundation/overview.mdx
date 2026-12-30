@@ -1,25 +1,37 @@
 ---
-title: "Datasets, connectors & data connections"
-description: "The building blocks for getting data in and out of Stitcher — datasets, connectors, and data connections — plus a shared, multi-purpose source connection you craft cost or business sources from, and what Stitcher can connect to."
+title: "Data connections & data sources"
+description: "How a data connection in the Stitcher Console becomes a data source in the Stitcher Editor: single-purpose and shared, multi-purpose connections, the kinds of dataset, and what Stitcher can connect to."
 ---
 
-Everything Stitcher does starts with getting data in and ends with sending curated output back out. Both directions are built from the same three concepts, and once you know them you can read every connection in your model.
+Everything Stitcher does starts with getting data in and ends with sending curated output back out. Both directions start from a data connection.
 
-## Three concepts that combine
+## From data connection to data source
 
-<CardGroup cols={3}>
-  <Card title="Dataset" icon="table">
-    *What* the data is and what it means — an AWS cost & usage export, an OpenAI usage dataset, a vendor invoice, a business-data file.
-  </Card>
-  <Card title="Connector" icon="plug">
-    *How* Stitcher reaches the data. Three families: file / blob storage, database, and provider API.
-  </Card>
-  <Card title="Data connector" icon="arrow-right-arrow-left">
-    A dataset **+** a connector, set up as a **data source** (data in) or a **destination** (curated output out).
-  </Card>
-</CardGroup>
+Bringing data in takes two steps, in two places:
 
-So a "data connector" is always a dataset paired with a connector, pointed either inward as a source or outward as a destination. That one pattern covers everything you connect.
+<Steps>
+  <Step title="Create a data connection, in the Stitcher Console">
+    A **data connection** records where data lives and the credentials to reach it. Stitcher validates it when you save it, and stores the credentials so they never enter your configuration repository.
+  </Step>
+  <Step title="Build a data source from it, in the Stitcher Editor">
+    Under **Connect**, add a source on the **Cost data** or **Business data** page and pick the connection by name. The source is what your pipeline reads on each run.
+  </Step>
+</Steps>
+
+A connection comes in one of two kinds, and the source's side panel has a switch for each:
+
+| | **Single-purpose connection** | **Shared, multi-purpose connection** |
+|---|---|---|
+| What it holds | Location, credentials, **and** the dataset: one specific export, table, or API | Location and credentials only, with no dataset attached |
+| Typical use | A provider-managed feed: AWS CUR, Snowflake organization usage, a SaaS or AI provider's usage API | A storage bucket or warehouse where you keep several files or tables: vendor invoices, custom cost files, business data |
+| Sources built from it | One. It already knows its data's shape, so picking it by name is all the source needs | As many as you need. Each source adds what's specific to it: for files, the format, folder, date in the path, and file name ending; for a table, the table and date column. A cost source also names its provider and schema (FOCUS or custom) |
+| Cost or business | Usually cost; a Snowflake connection can also serve business data | Either, chosen per source |
+
+A **destination**, where Engage delivers output, is always a single-purpose connection with its dataset attached.
+
+<Note>
+Under the hood, every connection pairs a **dataset** (what the data is: an AWS cost and usage export, an OpenAI usage dataset, a vendor invoice, a headcount file) with a **connector** (how Stitcher reaches it: file or blob storage, a database, or a provider API). You choose these when you create a connection; the [integrations catalog](/data-foundation/integrations) lists every pairing available.
+</Note>
 
 ## Kinds of dataset
 
@@ -41,11 +53,11 @@ Most data is **structured** — Parquet, CSV, or database tables. Stitcher also 
 
 **Set up access once, use it for many datasets.** Grant Stitcher access to a storage bucket or warehouse one time, then read as many cost and business datasets from it as you need, each from its own folder or table, without new credentials or new access grants for each one.
 
-You don't re-enter connection details every time you add a source. A **shared, multi-purpose source connection** holds only the reusable parts of an integration — the credentials and the location of a system — with no dataset attached. You define it once in the web app, then craft as many data sources from it as you need in the Stitcher Editor — each one a **cost** or a **business** source.
+You don't re-enter connection details every time you add a source. A **shared, multi-purpose source connection** holds only the reusable parts of an integration — the credentials and the location of a system — with no dataset attached. You define it once in the Stitcher Console, then craft as many data sources from it as you need in the Stitcher Editor — each one a **cost** or a **business** source.
 
 <Steps>
   <Step title="Define the shared connection once">
-    Enter the location and credentials for a system — a storage bucket or account, a warehouse — in the web app. No dataset is attached; Stitcher validates the credentials and location. See [Connections & credentials](/data-foundation/connections-and-credentials).
+    Enter the location and credentials for a system — a storage bucket or account, a warehouse — in the Stitcher Console. No dataset is attached; Stitcher validates the credentials and location. See [Connections & credentials](/data-foundation/connections-and-credentials).
   </Step>
   <Step title="Add a cost or business source">
     In the editor, add the source on the **Cost data** or **Business data** page. A **cost** source is spend that Stitcher normalizes to FOCUS. A **business** source is context — ownership, teams, budgets — joined to cost later. The shared connection is the same either way.

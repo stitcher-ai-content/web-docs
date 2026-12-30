@@ -100,31 +100,6 @@ You can also start from the PDF in chat: attach a contract, review the extracted
 <Frame caption="The contracts report, inline in chat.">
   ![The contracts report, inline in chat.](/images/fig-22-contracts-dashboard-chat.png)
 </Frame>
-## The doc-organizer on-ramp
-
-Getting contract and invoice PDFs into a file-based source is a filing job. The **doc-organizer** is a small local utility, delivered as a desktop extension for MCP-supported AI desktop apps, that does the filing for you and hands you the sync command.
-
-<Steps>
-  <Step title="Check status">
-    Confirm the source folder and the destination root the organizer will file into.
-  </Step>
-  <Step title="Scan">
-    The organizer reads each PDF and identifies the **vendor and period from the content**, not the filename.
-  </Step>
-  <Step title="Plan">
-    It proposes a filing plan: `contracts/<vendor>/<year>/<month>/` and `invoices/<vendor>/<year>/<month>/`.
-  </Step>
-  <Step title="Apply">
-    Copies are filed into the plan's folders. The originals are left in place, and the last apply can be undone.
-  </Step>
-  <Step title="Sync">
-    It prints the sync command (for example an S3 sync) that copies the organized folders to the landing bucket your file-based Stitcher connection reads.
-  </Step>
-</Steps>
-
-<Info>
-The doc-organizer works on copies, handles PDFs only, and sends nothing over the network. Once the folders are in your bucket, a Contract intelligence source or a custom cost (PDF) source picks them up on the next run.
-</Info>
 
 ## Next
 

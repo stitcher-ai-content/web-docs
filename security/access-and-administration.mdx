@@ -28,7 +28,7 @@ Stitcher is organized in three levels you work with directly:
 
 <CardGroup cols={2}>
   <Card title="Account & sign-in" icon="key">
-    Stitcher provisions your account — an email and password. Organizations can optionally connect their own identity provider via SAML for single sign-on with a corporate identity. Either way, the same identity is used for the web app and the VS Code editor.
+    Stitcher provisions your account — an email and password. Organizations can optionally connect their own identity provider via SAML for single sign-on with a corporate identity. Either way, the same identity is used for the Stitcher Console and the VS Code editor.
   </Card>
   <Card title="Environment-scoped roles" icon="user-lock">
     Role-based access granted per environment, least-privilege by default. (Full security model in [Security &amp; AI guardrails](/security/tenancy-and-guardrails).)
@@ -42,7 +42,7 @@ Each pipeline's configuration lives in a **GitHub repository you control.** Repo
 ## Where you interact with Stitcher
 
 <CardGroup cols={2}>
-  <Card title="Web app" icon="browser" href="https://app.stitcher.ai">
+  <Card title="Stitcher Console" icon="browser" href="https://app.stitcher.ai">
     Environments, data connections, runs, schedules, tags, and assistant sessions — at app.stitcher.ai.
   </Card>
   <Card title="VS Code editor" icon="code">
@@ -62,5 +62,5 @@ Each pipeline's configuration lives in a **GitHub repository you control.** Repo
 ## Connections and credentials
 
 <Warning>
-Data-source credentials are entered and managed in the web app — **never** in your configuration repository — and are validated before use. Setting up a specific connection is covered per provider in the data-foundation documentation.
+Data-source credentials are entered and managed in the Stitcher Console — **never** in your configuration repository — and are validated before use. Setting up a specific connection is covered per provider in the data-foundation documentation.
 </Warning>
