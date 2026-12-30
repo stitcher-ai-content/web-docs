@@ -1,9 +1,9 @@
 ---
 title: "Common use cases"
-description: "What teams use Stitcher for: one trusted model of technology spend, and AI workflows that act on it."
+description: "What teams use Stitcher for: one trusted model of technology spend, and the human and AI workflows that act on it."
 ---
 
-Teams use Stitcher wherever a technology-spend decision needs to be grounded in complete, business-aligned cost: in the model the [Semantic Engine](/pipeline/overview) builds, and in the AI tools where the [Reasoning Engine](/reasoning-engine/overview) acts on it.
+Teams use Stitcher wherever a technology-spend decision needs complete, business-aligned cost: first in the model the [Semantic Engine](/pipeline/overview) builds, then in the human and AI workflows that act on it through the [Reasoning Engine](/reasoning-engine/overview).
 
 ## Build one trusted cost model
 
@@ -11,11 +11,17 @@ Teams use Stitcher wherever a technology-spend decision needs to be grounded in 
   <Card title="One view of all technology spend" icon="layer-group">
     Cloud, SaaS, AI, and internal IT in a single model, attributed to teams, products, and owners.
   </Card>
-  <Card title="Unit economics & ROI for AI" icon="chart-line">
-    Cost per inference, per feature, and per customer or tenant, and margin by feature.
+  <Card title="Onboard a new cost source in chat" icon="file-import" href="/data-foundation/ai-ingestion">
+    Bring in a PDF invoice or an unfamiliar dataset and get a FOCUS mapping to review, instead of building it by hand.
+  </Card>
+  <Card title="Bring contracts into the model" icon="file-contract" href="/cost-model/contract-intelligence">
+    Parse a signed contract into committed spend, term, and rates, track consumption against it, and count nothing twice.
   </Card>
   <Card title="Shared-cost allocation" icon="diagram-project">
     Distribute Kubernetes, platform, and enterprise-contract cost to the teams that consumed it.
+  </Card>
+  <Card title="Unit economics & ROI for AI" icon="chart-line">
+    Cost per inference, per feature, and per customer or tenant, and margin by feature.
   </Card>
   <Card title="Forecasts on real business drivers" icon="wave-square">
     Projections tied to launches, migrations, and headcount, not trend lines.
@@ -28,28 +34,49 @@ Teams use Stitcher wherever a technology-spend decision needs to be grounded in 
   </Card>
 </CardGroup>
 
-## Act on it in your AI tools
+## Act on it
 
-The Reasoning Engine works inside Claude, OpenAI tools, Cursor, and Codex as the **IT Finance Agent**, grounded in your model and running under your own credentials.
+The same model reaches the people who make spend decisions and the AI systems that increasingly make them. In AI tools, the Reasoning Engine works as the **IT Finance Agent** in Claude, OpenAI tools, Cursor, and Codex, grounded in your model and running under your own credentials.
+
+### Human workflows
 
 <CardGroup cols={2}>
   <Card title="Ask cost questions where you work" icon="comments" href="/getting-started/connect-via-mcp">
     Engineers and analysts get live cost, feature, and margin context in their own AI tool, without opening another portal.
   </Card>
-  <Card title="Simulate a change before you commit" icon="flask" href="/reasoning-engine/what-if-simulation">
-    Grow a service, add an AI workload, or swap a model: see a baseline, the scenario's trajectory, and a critic's review first.
-  </Card>
-  <Card title="Chargeback straight to your ERP" icon="file-invoice-dollar" href="/reasoning-engine/chargeback-and-erp">
-    Report chargeback by cost center, draft an invoice per cost center, and submit them to your ERP. In preview.
+  <Card title="Dashboards in your BI tool" icon="chart-column" href="/pipeline/engage">
+    Engage writes curated datasets to your warehouse or storage, so the BI tool you already use reports on the trusted model.
   </Card>
   <Card title="Reconcile invoices" icon="scale-balanced" href="/reasoning-engine/overview#orchestrating-across-your-systems">
     Pull, match, and reconcile vendor invoices against the cost model, with discrepancies surfaced for you.
   </Card>
-  <Card title="Onboard a new cost source in chat" icon="file-import" href="/data-foundation/ai-ingestion">
-    Bring in a PDF invoice or an unfamiliar dataset and get a FOCUS mapping to review, instead of building it by hand.
+  <Card title="Chargeback straight to your ERP" icon="file-invoice-dollar" href="/reasoning-engine/chargeback-and-erp">
+    Report chargeback by cost center, draft an invoice per cost center, and submit them to your ERP. In preview.
+  </Card>
+  <Card title="Simulate a change before you commit" icon="flask" href="/reasoning-engine/what-if-simulation">
+    Grow a service, add an AI workload, or swap a model: see a baseline, the scenario's trajectory, and a critic's review first.
   </Card>
   <Card title="Plan with approval at each step" icon="list-check" href="/reasoning-engine/overview#the-agents">
     Turn a planning or forecasting goal into an ordered plan the agent carries out step by step, with your approval.
+  </Card>
+</CardGroup>
+
+### AI workflows
+
+AI agents make spend decisions too: which model to call, whether to take an action, what to build. Give them the same cost intelligence so those decisions account for cost.
+
+<CardGroup cols={2}>
+  <Card title="Cost-aware model routing" icon="route" href="/cost-model/ai-cost-management">
+    Give a routing agent cost by model and token type from your own usage, so it weighs cost alongside quality and latency.
+  </Card>
+  <Card title="Agentic workflow decisions" icon="robot" href="/reasoning-engine/overview#under-the-hood-mcp">
+    An agent checks cost, budget, and ownership through MCP before it scales a service, launches a workload, or picks an option.
+  </Card>
+  <Card title="Coding workflows" icon="code" href="/getting-started/connect-via-mcp">
+    Coding agents in Claude, Cursor, and Codex see the cost of the services and models a change touches while the code is written.
+  </Card>
+  <Card title="Your own agents and automation" icon="gears" href="/pipeline/engage">
+    The model's datasets land in storage you own, ready for the agents and automation you build yourself.
   </Card>
 </CardGroup>
 
