@@ -42,7 +42,7 @@ Cloud commitment-discount instruments — **Reserved Instances**, **Savings Plan
 | What you get | Where |
 |---|---|
 | Commitment-discount detail on each cost row (`CommitmentDiscountId`, `CommitmentDiscountType`, `CommitmentDiscountStatus`, and related columns) | The normalized cost model, after [Normalize](/pipeline/model/normalize) |
-| Coverage and utilization against usage | The **Commitment-coverage report** indicator in [Generate](/pipeline/build/generate-artifacts) |
+| Coverage and utilization against usage | A [time series indicator](/reference/artifact-types#time-series-indicator) or [cost and usage table](/reference/artifact-types#cost-and-usage-table) over the FOCUS `CommitmentDiscount*` columns |
 
 
 ## Container cost — AWS EKS/ECS split cost

@@ -1,16 +1,15 @@
 ---
 title: "Artifact types"
-description: "Every artifact a pipeline can produce: time series indicators and forecasts, derived datasets, commitment coverage, anomaly detection, contract consumption and renewal, invoice and usage statement reconciliation and audit, and budget variance."
+description: "Every artifact a pipeline can produce: time series indicators and forecasts, derived datasets, cost and usage tables, anomaly detection, contract consumption and renewal, statement reconciliation and audit, and budget variance."
 ---
 
 [Generate](/pipeline/build/generate-artifacts) builds artifacts from the primary cost dataset and from other artifacts. Each artifact has a **name** and a **group**, which you use to [select it](/reference/building-blocks#artifact-selection-by-group-and-name) later. In the Stitcher Editor, the artifact-type picker groups the types into the categories below.
 
 | Category | Artifact types |
 |---|---|
-| General purpose | [Time series indicator](#time-series-indicator), [Derived dataset](#derived-dataset), [Commitment coverage report](#commitment-coverage-report), [Anomaly detection](#anomaly-detection) |
+| General purpose | [Time series indicator](#time-series-indicator), [Derived dataset](#derived-dataset), [Cost and usage table](#cost-and-usage-table), [Anomaly detection](#anomaly-detection) |
 | Contract intelligence | [Contract consumption](#contract-consumption), [Renewal & expiry tracker](#renewal-and-expiry-tracker) |
-| Invoice intelligence | [Invoice reconciliation](#invoice-reconciliation), [Invoice audit](#invoice-audit) |
-| Usage statement intelligence | [Usage statement reconciliation and audit](#usage-statement-reconciliation-and-audit) |
+| Statement intelligence | [Statement reconciliation](#statement-reconciliation), [Statement audit](#statement-audit) |
 | Budget intelligence | [Budget variance](#budget-variance) |
 
 Every artifact type can be delivered to a destination in [Engage](/pipeline/engage) and evaluated in [Govern](/reference/controls).
@@ -30,6 +29,8 @@ A single cost metric tracked over time: effective cost by team per month, or a u
 | Budget | Optional: link a budget dataset to compare budget against actual, with variance as an amount, a percentage, or custom SQL |
 | Preconditions | Skip the artifact when its input isn't ready |
 
+Metric and group-by names must be unique, can't repeat a group-by column, and can't use a name the artifact writes itself, such as `ChargePeriodStart` or `x_IndicatorDataStatus`. The Editor flags these as you type.
+
 #### Forecast
 
 A forecast is an option on a time series indicator, not a separate artifact type. It uses regression over a look-back period (all history, three months, six months, or one year) and leaves out the current, incomplete month by default. Select **event banks** to apply named business events; see [Events](/pipeline/build/events).
@@ -38,9 +39,34 @@ A forecast is an option on a time series indicator, not a separate artifact type
 
 A custom dataset built with a SQL query over the primary cost dataset, business datasets, and other artifacts, such as a chargeback report, margin by feature, or cost per tenant. The SQL is validated when the configuration loads. A partition date column is added automatically.
 
-### Commitment coverage report
+### Cost and usage table
 
-A pre-built indicator of how much eligible cloud usage is covered by commitment discounts (Reserved Instances, Savings Plans, committed-use discounts) and how well those commitments are used. It reads the FOCUS `CommitmentDiscount*` columns in your cost feed.
+Several metrics broken down by the dimensions you choose, in one table, and forecast together: one row per period and combination of dimensions, with a column per metric. Use it for side-by-side views such as list, contracted, billed, and effective cost, or effective cost by service forecast to the end of the year.
+
+| Setting | Options |
+|---|---|
+| Preset | Fills the filters, dimensions, and metrics from a ready-made table (below), which you can then edit. **Custom** starts empty. |
+| Filters | [Conditions](/reference/building-blocks#conditions) that select the cost rows. They apply before the forecast, so it learns only from the selected rows. |
+| Dimensions | Columns to break each period down by, or named expressions such as `CONCAT_WS('/', ProviderName, ServiceName)`. Leave empty for one total row per period. |
+| Metrics | A numeric column and an operation: Sum, Average, Max, Min, Variance, Median, Percentage of total, p50, p75, or p90. Metric presets fill common ones: effective, billed, list, and contracted cost; consumed and pricing quantity. Optionally renamed. |
+| Additional transformations | Columns computed from the finished table, after the forecast, for example `ListCost / NULLIF(PricingQuantity, 0)` for a list unit price |
+| Date range and granularity | The same options as a time series indicator, including the [forecast](#forecast) |
+| Preconditions | Skip the artifact when its input isn't ready |
+
+| Preset | What it shows |
+|---|---|
+| **Total effective cost** | Total effective cost per period |
+| **Cost by service** | Effective cost per provider and service |
+| **Cost by service category** | Effective cost per service category and subcategory |
+| **Cost by location** | Effective cost per region and availability zone |
+| **Cost by billing account** | Effective cost per billing account and sub account |
+| **Resource usage** | Consumed quantity per resource and unit |
+| **Cost comparison** | List, contracted, billed, and effective cost side by side, to show negotiated and commitment savings |
+| **Unit price tracking** | List unit price, pricing quantity, and list cost per SKU price |
+| **Billed cost by invoice** | Billed cost per invoice, billing period, and currency |
+| **Cost by charge category** | Billed cost per charge category and class, to split usage from purchases, taxes, credits, and adjustments |
+
+With the forecast on, every metric is forecast with the same settings: each gets a column with `ForecastedAmount` appended to its name (for example `EffectiveCostForecastedAmount`), and the metric column holds actuals plus forecast. Every row also gets `x_IndicatorDataStatus`. Dimension, metric, and transformation names must be unique, ignoring case.
 
 ### Anomaly detection
 
@@ -72,21 +98,36 @@ One row per contract-month from the start of the term: the committed plan, consu
 
 One row per contract: the expiry date, the as-of date, and the days until expiry. Set expiry thresholds as a control, with the **Contract renewal** preset.
 
-## Invoice intelligence
+## Statement intelligence
 
-### Invoice reconciliation
+Statement artifacts check a vendor's invoices and prepaid usage statements against the usage feeds [linked](/connect-your-data/contract-intelligence#linking-usage-and-invoices-so-nothing-double-counts) to them. The link type decides what is compared: an **invoice** is compared on `BilledCost`, a **usage statement** on `EffectiveCost`. Run either artifact for **All statement-linked data sources** or for **Specific data sources**.
 
-Compares each invoice with the summed cost of every usage feed linked to it for the billing month: billed cost and tax on each side, the variance (invoice minus usage) as an amount and a percentage, and `x_ReconciliationStatus`: **Matched**, **Overbilled**, **Underbilled**, **Awaiting**, or **Overdue**. Overdue means no invoice arrived by your organization's financial close day in the following month.
+### Statement reconciliation
 
-### Invoice audit
+One row per statement per month. It compares the statement with the summed cost of every usage feed linked to it, measured before allocation, so allocation rules don't change the result.
 
-Breaks each invoice's reconciliation down by charge category and the cost columns you choose, such as service or region. Values are matched loosely across the two sides; lines on only one side show as **Not invoiced** or **Not in usage**. Tax gets its own row.
+| Column | Holds |
+|---|---|
+| `x_StatementType` | `Invoice` or `Usage statement` |
+| `x_StatementDataSource`, `x_CostDataSource` | The statement's source and the usage sources compared with it |
+| `InvoiceIssuerName`, `ServiceProviderName`, `BillingPeriodStart`, `BillingPeriodEnd`, `BillingCurrency` | Who issued the statement and for which period |
+| `BilledCost`, `EffectiveCost` | The usage side |
+| `x_StatementCost`, `x_StatementTax` | The statement side, with tax separate |
+| `x_Variance`, `x_VariancePercentage` | Statement minus usage, as an amount and a percentage |
+| `x_ReconciliationStatus` | One of the statuses below |
 
-## Usage statement intelligence
+| Status | Meaning |
+|---|---|
+| **Matched** | The variance is within rounding tolerance |
+| **Over statement** | The statement is higher than the usage cost |
+| **Under statement** | The statement is lower than the usage cost |
+| **Awaiting** | The statement isn't due yet |
+| **Overdue** | No statement arrived by your organization's financial close day in the following month (the 7th unless your administrator has changed it) |
+| **Not in usage** | A statement with no usage data for the month |
 
-### Usage statement reconciliation and audit
+### Statement audit
 
-The prepaid counterpart of the invoice artifacts. It compares a usage statement with its linked usage feeds on effective cost, with the statuses **Matched**, **Overstated**, **Understated**, **Awaiting**, or **Overdue**. The audit breakdown marks lines missing from the statement as **Not in statement**.
+Breaks each statement's reconciliation down to show which lines drive a variance. It always breaks down by `ServiceName`, `ServiceCategory`, and `ChargeCategory`, plus any columns you add, such as region. A column the statement doesn't report is left out. Values that are equal match directly; values named differently on each side (for example "Blob Storage" and "Storage Accounts") are matched by AI, and the matches are kept for later runs. `ChargeCategory` matches only on equal values. Lines on only one side show as **Not in statement** or **Not in usage**.
 
 ## Budget intelligence
 

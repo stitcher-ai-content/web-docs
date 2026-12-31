@@ -11,7 +11,7 @@ Autocomplete is available once you're signed in — see [Set up the editor](/aut
 
 ## Forms per configuration
 
-Open any item in the **Stages** tree and it opens as a form. Complex configurations are split into tabs — an allocation rule, for example:
+Open a stage from the sidebar and choose an item on its page; it opens as a form. In **Build**, Generate and Govern list their items as cards, and **Events** has **Default banks** and **Custom banks** tabs. Complex configurations are split into tabs — an allocation rule, for example:
 
 | Tab | What you set |
 |---|---|
@@ -26,7 +26,7 @@ Open any item in the **Stages** tree and it opens as a form. Complex configurati
 
 - Required fields are marked with an asterisk; field help explains each option.
 - Lists offer valid values only — a strategy list holds the strategies that exist, a column field holds the columns that exist.
-- To add a configuration, right-click a stage in the tree and choose **Add new configuration**.
+- To add a configuration, use the add button on the stage's page.
 - Within **Enrich** and **Allocate**, rules run in list order. Each is numbered (100, 200, 300…) so you can insert a rule between two existing ones.
 
 ## Validation per stage
@@ -40,7 +40,7 @@ Each stage has its own rules, applied as you edit:
 | **Build** | An indicator names the artifact it builds from; a control names the indicator it evaluates and a threshold |
 | **Engage** | A delivery names a destination and the artifacts it sends |
 
-Problems appear **inline in the form** and as a **marker on the item** in the tree. **Validate Configuration** in the left sidebar checks the whole model at once, without running it — see [Validate without running](/authoring/ai/overview#validate-without-running).
+Problems appear **inline in the form** and as a **marker on the item**. **Validate Configuration** in the left sidebar checks the whole model at once, without running it — see [Validate without running](/authoring/ai/overview#validate-without-running).
 
 ## What autocomplete draws on
 
@@ -72,7 +72,7 @@ Autocomplete is designed to suggest only what fits. When it has nothing to offer
 
 - **Signed out, or before metadata has refreshed** — nothing to suggest yet. Sign in, or wait for **Pipeline metadata** to update.
 - **A cost-only field never offers a business source**, and vice versa. A provider-bound field offers only that provider's connections.
-- **It suggests only columns that exist in the metadata** — plus columns that earlier operations in the same file create (in Prepare and Enrich). It won't propose a column because the name looks plausible. If a column you expect is missing, the step that should create it hasn't been run yet — run a scoped [debug run](/operating/running-and-monitoring) against your branch and refresh.
+- **It suggests only columns that exist in the metadata** — plus columns that earlier operations in the same file create (in Prepare and Enrich). It won't propose a column because the name looks plausible. If a column you expect is missing, either the step that should create it hasn't been run yet — run a scoped [debug run](/operating/running-and-monitoring) against your branch and refresh — or your checkout is behind the branch the pipeline ran: click **Pull** when the Editor offers it.
 - **Column-name collisions are flagged, not resolved silently.** When two sources or steps would produce the same column name, autocomplete warns you so you can rename or disambiguate.
 
 ## Direct configuration gets the same help

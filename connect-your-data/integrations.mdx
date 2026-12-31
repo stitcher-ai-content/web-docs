@@ -32,7 +32,7 @@ This list is **representative, not exhaustive**. New providers are added without
 | **Confluent Cloud** | Usage & cost | Provider API | Converted; optional prepaid balance |
 | **Elastic Cloud** | Usage & cost (billed in ECU) | Provider API | Converted; you supply the ECU rate |
 | **MongoDB Atlas** | Invoices & usage | Provider API | Converted; optional discount % and prepaid balance |
-| **Temporal Cloud** | FOCUS billing report, hourly, daily, or monthly | Provider API (API key) | Native FOCUS |
+| **Temporal Cloud** | FOCUS billing report, hourly, daily, or monthly | Provider API (API key) | Native FOCUS; raw columns use FOCUS column ids |
 | **Clumio** | Consumption report | Provider API (API token) | Converted; optional prepaid balance |
 | **GitHub Enterprise** | Enterprise usage report, including AI credits and premium requests | Provider API (Stitcher GitHub App) | Converted; optional prepaid balance and commitment discount % |
 
@@ -93,9 +93,11 @@ Credentials are always entered in the **Stitcher Console** — never in your con
   </Accordion>
   <Accordion title="Snowflake" icon="snowflake">
     Access is granted with least-privilege SQL — a user, role, and warehouse with read access to the organization usage views. Terraform cannot grant inside Snowflake, so this is a SQL template rather than a module. Authenticate with a password or a key pair.
+
+    The setup script creates the views Stitcher reads under default names (database `stitcherai`, schema `source_data`, role `stitcherai_reader`). If you renamed them, enter your names in the view fields on the dataset; leave a field blank to keep the default. Three views are required: usage in currency, rate sheet, and balance remaining. The history views (warehouse metering, pipe usage, clustering, replication, and others) are optional: without one, that service's cost comes from the usage summary, without resource detail.
   </Accordion>
   <Accordion title="Databricks" icon="database">
-    An OAuth (machine-to-machine) service principal and a SQL warehouse with read access to the billing system tables. The Databricks module creates both; then enter the client id and secret, account id, host URL, and warehouse id in the Stitcher Console.
+    An OAuth (machine-to-machine) service principal and a SQL warehouse with read access to the billing system tables. The Databricks module creates both; then enter the client id and secret, account id, host URL, and warehouse id in the Stitcher Console. In [Prepare](/pipeline/model/prepare), raw Databricks columns carry the `x_databricks_` prefix.
   </Accordion>
   <Accordion title="SaaS & usage APIs · AI vendors" icon="key">
     Create an API key in the provider's console with permission to read usage and cost and enter it directly in the Stitcher Console, along with any ids the provider requires:
@@ -109,10 +111,12 @@ Credentials are always entered in the **Stitcher Console** — never in your con
     | Temporal Cloud | API key | — |
     | Clumio | API token | Regional API base URL and company id |
 
+    API base URLs must be publicly reachable HTTPS endpoints; an address inside a private network is refused. Clumio cost lands with `ProviderName` = `Clumio`, and the cloud its data plane runs on in `HostProviderName`.
+
     For OpenAI and the Claude Platform you can instead stage the provider's exported files in S3 or GCS and read them through a storage connection — you set the file format (CSV or Parquet), the date-path pattern, and the file paths.
   </Accordion>
   <Accordion title="GitHub Enterprise" icon="github">
-    While creating the connection, choose **Install GitHub App** to install the Stitcher GitHub App on your enterprise. It needs only Enterprise billing read permission — no repository access — and fills in your enterprise slug. A personal access token is still accepted for GitHub Enterprise Server but is deprecated.
+    While creating the connection, choose **Install GitHub App** to install the Stitcher GitHub App on your enterprise. It needs only Enterprise billing read permission — no repository access — and fills in your enterprise slug. The app works with `api.github.com` and GitHub Enterprise Cloud with data residency (`api.<tenant>.ghe.com`). A personal access token is still accepted for GitHub Enterprise Server but is deprecated.
   </Accordion>
   <Accordion title="Vendor invoices, custom files & business-data files" icon="file-invoice">
     Read access to the bucket where the files land, provisioned with the module for that cloud's storage. Set up access once: one [shared, multi-purpose source connection](/connect-your-data/connections-and-sources#a-shared-multi-purpose-source-connection) to that bucket backs every cost and business file in it. See [staging your data in storage you own](/connect-your-data/staging).

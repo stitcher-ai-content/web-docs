@@ -40,15 +40,14 @@ Each condition has a name, a description, one or more **tags**, and the test its
 
 ## Presets
 
-For the contract, invoice, usage statement, and budget artifacts, pick a **Preset** to fill in the control's name, conditions, and tags. Everything stays editable; choose **Custom** to start from scratch.
+For the contract, statement reconciliation, and budget artifacts, pick a **Preset** to fill in the control's name, conditions, and tags. Everything stays editable; choose **Custom** to start from scratch.
 
 | Source artifact | Preset | What it flags |
 |---|---|---|
 | Contract consumption | **Commitment consumption by percentage** / **by amount** | Over-run; approaching the limit; under-use |
 | Contract consumption | **Commitment use at term end** | A contract that ends over-committed or more than 10% under, one verdict per contract |
 | Renewal & expiry tracker | **Contract renewal** | Expired, within 30 days, within 90 days; each contract reports only its closest tier |
-| Invoice reconciliation | **Invoice amount variance by percentage** / **by amount**, **Invoice overdue** | Overbilled or underbilled beyond a tolerance; no invoice by close |
-| Usage statement reconciliation | **Usage statement amount variance by percentage** / **by amount**, **Usage statement overdue** | Overstated or understated beyond a tolerance; no statement by close |
+| Statement reconciliation | **Statement amount variance by percentage** / **by amount**, **Statement overdue** | Over or under statement beyond a tolerance (±5% by default); a statement not received by close |
 | Budget variance | **Budget variance by percentage** / **by amount** | Over budget, more than 10% over, or under |
 
 ## Example custom controls
@@ -61,7 +60,7 @@ Anomaly detection and the audit artifacts have no presets. Write a custom contro
 | Catch a broken ingestion | Anomaly detection | Row-level: `x_AnomalyType = 'Lower than usual'` |
 | Total anomaly impact by service | Anomaly detection | Aggregate-level, grouped by `ServiceName`: `SUM(x_Impact) < 2000` |
 | Projected budget overrun | Budget variance | Row-level: periods where `BudgetDataStatus` is `forecast` and the variance is above zero |
-| Invoice lines with no match | Invoice audit | Row-level: lines marked **Not invoiced** or **Not in usage** |
+| Statement lines with no match | Statement audit | Row-level: lines marked **Not in statement** or **Not in usage** |
 | Contracts expiring with unspent commitment | A derived dataset joining the renewal tracker and contract consumption | Row-level: expires within 90 days and more than 10% unspent |
 
 Guard each control group with a precondition, so a late feed doesn't look like a breach.

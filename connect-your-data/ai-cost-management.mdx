@@ -72,6 +72,24 @@ Provider data carries the **model, workspace, and API key**, and enrichment adds
 
 Once these measures exist, you can govern them like any other KPI — for example, alerting when cost per tenant or margin by feature crosses a threshold. See [Govern](/pipeline/build/govern).
 
+## AI cost columns
+
+Beyond the core FOCUS columns, AI sources carry their detail in a few places.
+
+| Detail | Where it lands |
+|---|---|
+| Tokens by type (input, output, cached) | `SkuPriceDetails` token keys |
+| Model | `ModelId` |
+| Fast mode and inference geography (Claude) | `SkuPriceDetails` keys `Speed` and `InferenceGeo`; the geography also sets `RegionId` / `RegionName` |
+| API key | `CredentialId` |
+| User | `PrincipalId` and a `Principal` entry in `RequesterDetails` |
+| Groups (Claude Enterprise) | `RequesterDetails.Principal.x_anthropic_Groups` |
+| Managed agents (Claude Enterprise) | `x_anthropic_AgentId`, `x_anthropic_SessionId`, `x_anthropic_EnvironmentId`, `x_anthropic_DeploymentId` |
+
+When a provider's usage detail can't be matched to its cost, for example an OpenAI usage group that can't be split by API key and user, the billed cost is kept without that split rather than dropped. Model variants such as `-healthcare` models are priced as their base model.
+
+**Claude Code** usage is attributed to the person who owns the login key: their id goes in `PrincipalId`. List prices for Claude follow the provider's price sheet, including regional and long-context rates; a model that isn't on the sheet yet keeps its billed cost as list cost.
+
 ## What the data can and can't carry
 
 <Warning>

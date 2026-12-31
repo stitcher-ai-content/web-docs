@@ -28,6 +28,17 @@ A Stitcher forecast reflects what the business is about to do, not just where th
 Events are organized into named **event banks** — a collection of events you can switch on or off as a set. Each event is **authored in plain, natural language**: you describe the change in words, and Stitcher accounts for it in the forecast.
 </Note>
 
+## Default and custom banks
+
+Event banks come in two kinds, and they reach forecasts differently.
+
+| Bank | Applies to |
+|---|---|
+| **Default** | Every forecast, with no setup: time series indicators, cost and usage tables, budget variance, and anomaly detection. Use it for events that are true for the whole business, such as a known price change. |
+| **Custom** | Only the forecasts that list it in **Event banks to apply**. Use it for scenarios you want to switch on per forecast. |
+
+Only **Active** events apply. Because default-bank events reach anomaly detection and budget variance too, a known event there also shifts expected ranges and the forecast part of a budget comparison.
+
 ## Explainable
 
 Because the inputs are named, described business events, a forecast explains itself. When you simulate an event in the editor's chat, the forecast is shown **with vs without the event** — two lines, so you can see exactly what it moved — with an **80% prediction interval** around the projection and a plain-language **impact summary** of what changed and why. A pipeline run publishes the forecast with its active events applied.

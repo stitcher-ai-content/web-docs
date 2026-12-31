@@ -116,7 +116,7 @@ A precondition is a cheap, deterministic check, with no AI involved, that stops 
 | Where | Precondition | Effect when it fails |
 |---|---|---|
 | A data source in Connect | **Data exists**, **Daily coverage**, **SQL aggregate**. See [Connect options](/reference/connect-options#preconditions). | The run stops before it produces partial output |
-| An artifact in Generate, or a control group in Govern | **Provider has data**, **Data connection has data** | The artifact or control group is skipped, so a late feed doesn't raise a false alert |
+| An artifact in Generate, or a control group in Govern | **Provider has data**, **Data source has data** | The artifact or control group is skipped, so a late feed doesn't raise a false alert |
 
 ## Execution rules
 

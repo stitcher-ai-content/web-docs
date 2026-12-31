@@ -15,7 +15,7 @@ Every artifact has a **group** and a **name** you assign when you create it. You
 
 ## Artifact types
 
-The main types are below. The full list, including anomaly detection, budget variance, and the contract, invoice, and usage statement artifacts, with every setting, is in [Artifact types](/reference/artifact-types).
+The main types are below. The full list, including anomaly detection, budget variance, and the contract and statement artifacts, with every setting, is in [Artifact types](/reference/artifact-types).
 
 <CardGroup cols={2}>
   <Card title="Indicator / KPI" icon="chart-line">
@@ -24,8 +24,8 @@ The main types are below. The full list, including anomaly detection, budget var
   <Card title="Derived dataset" icon="table">
     A custom view or report built with SQL over the cost model and other artifacts — a chargeback report, margin by feature, or cost per tenant.
   </Card>
-  <Card title="Commitment Discounts coverage" icon="percent">
-    An indicator of how much eligible usage is covered by cloud **commitment discounts** — Reserved Instances, Savings Plans, committed-use discounts — and how well they are utilized. Read from the FOCUS `CommitmentDiscount*` columns already in your cost feed.
+  <Card title="Cost and usage table" icon="table-cells" href="/reference/artifact-types#cost-and-usage-table">
+    Several metrics side by side, broken down by the dimensions you choose and forecast together — list, contracted, billed, and effective cost, or cost by service. Starts from ready-made presets.
   </Card>
   <Card title="Forecast" icon="wand-magic-sparkles" href="/pipeline/build/events">
     A projection added to an Indicator, driven by named business events. See Events.
@@ -41,10 +41,6 @@ An Indicator rolls detailed cost up with an **aggregation** — sum, average, a 
 </Tip>
 
 Optionally link an Indicator to a **budget** to combine it with budget figures and track **budget versus actual** and the variance between them.
-
-### Commitment discount coverage
-
-The **Commitment-coverage report** indicator shows how much of your eligible cloud usage is covered by commitment discounts (Reserved Instances, Savings Plans, committed-use discounts) and how well those commitments are used, over time. It reads the FOCUS `CommitmentDiscount*` columns in your cost feed. See [Cloud & SaaS](/connect-your-data/cloud-and-saas#commitment-discounts).
 
 Signed vendor contracts are a separate feature with their own artifacts: see [Contract Intelligence](/connect-your-data/contract-intelligence).
 

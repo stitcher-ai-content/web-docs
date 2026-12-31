@@ -26,7 +26,7 @@ Adds a column, or updates its values, from an **ordered list of conditions**. Ea
 | Setting | What it does |
 |---|---|
 | Column | The column to write: a FOCUS column or a custom `x_` column |
-| Conditions | Ordered [conditions](/reference/building-blocks#conditions), each with the value to set |
+| Conditions | Ordered [conditions](/reference/building-blocks#conditions), each with the value to set. At least one is required. |
 | Default value | The value for rows that match no condition |
 
 Use it to derive `x_team` or `x_cost_center` from rules on values already in the data.
@@ -39,15 +39,15 @@ Merges columns from a **business dataset** into the cost data by matching values
 |---|---|
 | Business dataset | The [business data](/connect-your-data/business-data) source to join |
 | Join columns | The columns to match on |
-| Import columns | The columns to bring in, optionally renamed |
+| Import columns | The values to bring in (at least one). Each is a business-data column (optionally renamed) or an expression over the business dataset's columns, such as `TRIM(team)`, which needs a name. |
+| Default value when there's no match | Set per import column: no value, text, a column, or an expression. Applies only to rows with no match; a matched row keeps the business value, even when it's empty. |
 | Duplicate matches | **Error**, use the **First** match, or use the **Last** match |
-| Default value | The value for rows with no match |
 
 Use it to attribute resources to owners from an ownership table. See [How to: Attribute cost](/authoring/recipes/attribute-cost).
 
 ## Unpack object value
 
-Extracts keys from an object or map field into new columns, **By key** (one named key), **By keys** (a list of named keys), or **By pattern** (every key matching a regular expression). Use it to flatten provider tags or labels.
+Extracts keys from an object or map field into new columns: **One key**, **Several keys** (a list of named keys, at least one), or **Keys matching a pattern** (every key matching a regular expression). Use it to flatten provider tags or labels.
 
 ## Unpack JSON value
 
@@ -59,7 +59,7 @@ Sets a column to a **static value**, a **column reference**, or an **expression*
 
 ## Filter rows
 
-**Include** or **Exclude** rows that match one or more conditions. Conditions combine with OR: a row matching any of them is kept or removed. Use it to drop test namespaces or rows that aren't billable.
+**Include** or **Exclude** rows that match one or more conditions. Conditions combine with AND: a row must match all of them to be kept or removed. To match any of several values, put `OR` inside one condition. Include and Exclude are exact opposites: a row whose condition can't be evaluated (an empty value) is dropped by Include and kept by Exclude. Use it to drop test namespaces or rows that aren't billable.
 
 ## Remove columns
 
@@ -72,8 +72,9 @@ Drops columns you don't need. Only non-FOCUS columns can be removed; FOCUS colum
 | Setting | What it does |
 |---|---|
 | Filters | Select the rows of the periodic charge |
-| Simulation source | **Previous month** |
-| Projection | **Fixed**, with a factor |
+| Factor | Scales the simulated charge |
+
+The simulation always starts from the previous month's actuals and projects them as a fixed amount; these aren't settings you choose.
 
 When the month has no actual rows for the charge yet, the operator adds a simulated row based on the previous month's actuals, scaled to the run day and the factor. Once the actual charge lands, it replaces the simulation automatically. One simulation applies per data source.
 

@@ -58,7 +58,7 @@ Cancel a run in **Retry scheduled** from the run details page to stop the retry 
 
 ## Run notifications
 
-Run notifications send a message to your environment's **notification groups** when the run events you choose occur. Notification groups are defined once per environment and hold **email addresses, Slack channels, and webhooks**; the same groups also receive [Engage](/pipeline/engage) delivery notifications.
+Run notifications send a message to your environment's **notification groups** when the run events you choose occur. Notification groups are defined once per environment and hold **email addresses, Slack channels, and webhooks**; the same groups also receive [Engage](/pipeline/engage) delivery notifications. A webhook must be a publicly reachable HTTPS endpoint; Stitcher won't deliver to an address inside a private network.
 
 ### Settings
 

@@ -20,6 +20,17 @@ Stitcher normalizes every cost source — a cloud bill, a SaaS invoice, a Kubern
 FOCUS is an open standard, not a Stitcher format. Stitcher's founder co-created it. Building your finance practice on FOCUS means your data stays portable and isn't locked to any one tool.
 </Note>
 
+## Provider columns
+
+Every source fills the two FOCUS 1.3 provider columns, so you can find all of a provider's cost whichever way you bought it.
+
+| Column | Holds |
+|---|---|
+| `ServiceProviderName` | The company that sells the service, for example `Snowflake`, or the seller of an AWS Marketplace or Google Cloud Marketplace listing |
+| `HostProviderName` | The cloud the service runs on, when you chose it, for example `AWS` for Snowflake or Databricks running in your AWS region |
+
+Provider names are written one way everywhere, for example `AWS`, `Google Cloud`, `Microsoft`, `Anthropic`, `OpenAI`, `Snowflake`, and `Databricks`, whatever spelling the source uses. Contract-derived cost carries the vendor in both columns. The IT Finance Agent can break spend down by service provider or host provider.
+
 ## Guaranteed vs best-effort columns
 
 Stitcher is precise about what normalization delivers. Some columns are always populated; others depend on what the source actually contains.

@@ -47,7 +47,7 @@ A precondition declares the shape data must have before the pipeline spends mone
 |---|---|---|
 | **Data exists** | The number of rows, optionally after a filter, against a threshold | A comparison (`=`, `>`, `<`) and a threshold, which defaults to 0 |
 | **Daily coverage** | Every day in the run period has data | The date column; optional group-by columns |
-| **SQL aggregate** | A SQL query that returns one number, compared against a threshold | The query and a comparison. Use the run-period placeholders, such as `{run_period_start}`, to make it period-aware. |
+| **SQL aggregate** | A SQL query that returns one number, compared against a threshold | The query and a comparison (more than, by default). Use the run-period placeholders, such as `{run_period_start}`, to make it period-aware. |
 
 Today, **Daily coverage** counts a day as covered when any row carries it, so it doesn't catch one group, such as a region, going missing while others report.
 
