@@ -27,13 +27,17 @@ Using external business series such as headcount, customer count, or transaction
 | A warehouse table | Snowflake or BigQuery | Ownership or cost-center tables you already maintain |
 | A table stored with your configuration | Your configuration repository | Small, static, non-sensitive mappings |
 
-Files and tables usually come through a [shared, multi-purpose connection](/connect-your-data/connections-and-sources#a-shared-multi-purpose-source-connection): the same bucket or warehouse connection can back cost files and business files side by side. To keep your source systems closed, [stage the files in storage you own](/connect-your-data/staging).
+<Tip>
+**One connection, many sources.** Business files and tables usually come through a [shared, multi-purpose source connection](/connect-your-data/connections-and-sources#a-shared-multi-purpose-source-connection). Set it up once, then add as many business sources from it as you need, one per folder, file, or table. The same connection can also back your [custom cost files](/connect-your-data/custom-and-internal), with no new credentials or access grants.
+</Tip>
+
+To keep your source systems closed, [stage the files in storage you own](/connect-your-data/staging).
 
 ## Add a business source
 
 <Steps>
   <Step title="Create or reuse a connection">
-    In the Stitcher Console, create a connection to the storage or warehouse that holds the data, or reuse a shared connection you already have. See [Connections & credentials](/connect-your-data/connections-and-credentials).
+    In the Stitcher Console, create a connection to the storage or warehouse that holds the data, or reuse a shared connection you already have, such as the one behind your custom cost files. See [Connections & credentials](/connect-your-data/connections-and-credentials).
   </Step>
   <Step title="Add the source under Connect">
     In the Stitcher Editor, open **Connect** → **Business data** and choose **+ Add source**. Pick the connection by name and point it at the file path or table. Unlike a cost source, a business source needs no provider or schema.

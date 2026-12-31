@@ -18,7 +18,13 @@ Anything that costs money can be a cost dataset in the [cost model](/connect-you
 
 ## Custom cost files
 
-You bring a custom cost file in through a **shared, multi-purpose source connection** to your storage account, then craft a cost source from it in the Stitcher Editor. At the point of use you name the **provider** the spend belongs to and choose the **schema**:
+You bring a custom cost file in through a [shared, multi-purpose source connection](/connect-your-data/connections-and-sources#a-shared-multi-purpose-source-connection) to your storage account, then craft a cost source from it in the Stitcher Editor.
+
+<Tip>
+**One connection, many sources.** Set up the connection to your bucket or warehouse once, then add as many cost sources from it as you need, one per folder, file set, or table. The same connection can also back your [business data](/connect-your-data/business-data) files, with no new credentials or access grants.
+</Tip>
+
+At the point of use you name the **provider** the spend belongs to and choose the **schema**:
 
 | Schema | When to use it | What happens |
 |---|---|---|
