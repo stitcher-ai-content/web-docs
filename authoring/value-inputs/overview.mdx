@@ -108,7 +108,7 @@ Type a SQL expression. It's evaluated for each row and can use any of the row's 
 | Lookup join on a cleaned-up key (Enrich) | `UPPER(TRIM(x_cost_center))` | Matched regardless of case and spaces |
 | A derived business dataset's date column (Connect) | `DATE(x_usage_date, '%Y%m%d')` | A date |
 
-The column holds whatever the expression returns. To control the type, end with `CAST`, for example `CAST(x_val AS DOUBLE)`. See [Expressions](/authoring/value-inputs/expressions) and the [function reference](/authoring/value-inputs/function-reference).
+The column holds whatever the expression returns. To control the type, end with `CAST`, for example `CAST(x_val AS DOUBLE)`. See [Expressions](/authoring/value-inputs/expressions) and the [function reference](/reference/function-reference).
 
 ## Fields that offer fewer types
 
@@ -123,7 +123,7 @@ Some fields offer only the types that make sense for them:
   <Card title="Expressions" icon="function" href="/authoring/value-inputs/expressions">
     How to write an expression, what it returns, and the behaviour to know about.
   </Card>
-  <Card title="Function reference" icon="book" href="/authoring/value-inputs/function-reference">
+  <Card title="Function reference" icon="book" href="/reference/function-reference">
     Every operator and function by category, with an example and its result.
   </Card>
 </CardGroup>

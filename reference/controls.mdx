@@ -10,7 +10,7 @@ description: "Every part of a Govern configuration: control groups, source artif
 | Setting | What it does |
 |---|---|
 | **Name** and **artifact group** | Identify the control group and the control artifact it produces |
-| **Source artifact** | The artifact to evaluate: the **Primary dataset**, a **Time series indicator**, a **Derived dataset**, or any other [artifact type](/reference/artifact-types), selected by group and name |
+| **Source artifact** | The artifact to evaluate: the **Primary dataset**, a **Time series indicator**, a **Derived dataset**, or any other [artifact type](/reference/artifact-types), selected by type and name |
 | **Scope**, **conditions**, **column overrides** | Narrow or adjust the source rows before evaluation. See [Building blocks](/reference/building-blocks). |
 | **Preconditions** | Skip the group when its input isn't ready, for example when the provider has no data yet this month. A skipped group raises no alert. |
 | **Controls** | One or more controls (below) |

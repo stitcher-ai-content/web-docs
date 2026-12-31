@@ -3,7 +3,7 @@ title: "Allocation options"
 description: "Every setting on an allocation rule: the three levels, granularity, cost selection, the eight distribution strategies, the predefined AWS EKS/ECS split cost method, negation types, overrides, and missing-data handling."
 ---
 
-[Allocate](/pipeline/model/allocate) distributes shared cost to the teams, products, or departments that consumed it. Every rule is double-entry: a **negation** row cancels the source cost and **allocation** rows distribute it, so the net change is zero and the total reconciles.
+[Allocate](/pipeline/model/allocate) distributes shared cost to the teams, products, or departments that consumed it. Every rule is double-entry: a **negation** row cancels the source cost and **allocation** rows distribute it, so the net change is zero and the total reconciles. Because the original rows stay in the dataset, reports need to treat the three kinds of row together; see [What double entry means for reporting](/pipeline/model/allocate#what-double-entry-means-for-reporting).
 
 ## Levels
 
@@ -11,9 +11,9 @@ Each rule runs at one level. The level decides which rows are pooled when ratios
 
 | Level | Ratios are calculated | Notes |
 |---|---|---|
-| **Billing account** | Separately within each billing account | The only level for the predefined split-cost method |
-| **Provider** | Across all of one provider's billing accounts together | |
-| **Cross-provider** | Across the whole cost dataset, all providers together | The most expensive level to run |
+| **Billing account** | Separately within each billing account | Scope by provider and data sources. The only level for the predefined split-cost method. |
+| **Provider** | Across all of one provider's billing accounts together | Scope by provider only |
+| **Cross-provider** | Across the whole cost dataset, all providers together | No scope: select rows with the cost-selection filters. The most expensive level to run. |
 
 ## Rule settings
 
@@ -55,5 +55,16 @@ Every rule posts a negation against the source, so the move nets to zero. The fo
 | **User defined negation** | Every column of the negation row |
 
 Negation granularity can be **Same as source**, **Daily**, or **Monthly**.
+
+## Allocation status columns
+
+Every rule writes these columns, so each amount can be traced from origin to final owner:
+
+| Column | What it records |
+|---|---|
+| `x_AllocationStatusDestination` | `Allocated` on an original row whose cost a rule moved; `Negation` on the row that cancels it |
+| `x_AllocationStatusSource` | `Allocations` on a row a rule produced for a recipient |
+| `x_AllocationSourceRule`, `x_AllocationDestinationRule` | The rule that produced the row, and the rule that moved it on |
+| `x_AllocationRatio` | The ratio applied |
 
 See [How to: Build an allocation](/authoring/recipes/build-an-allocation) for a worked rule.

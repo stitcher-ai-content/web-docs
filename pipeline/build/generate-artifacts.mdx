@@ -10,7 +10,7 @@ Looking for the hands-on version instead? [How to: Generate an artifact](/author
 </Note>
 
 <Note>
-Every artifact has a **group** and a **name** you assign when you create it. That group and name are the handle you use everywhere afterward — to build another artifact from it, to [govern](/pipeline/build/govern) it, or to [deliver](/pipeline/engage) it.
+Every artifact has a **group** and a **name** you assign when you create it. You use the name to build another artifact from it or [govern](/pipeline/build/govern) it, and the group or name to [deliver](/pipeline/engage) it.
 </Note>
 
 ## Artifact types
@@ -50,7 +50,7 @@ Signed vendor contracts are a separate feature with their own artifacts: see [Co
 
 ## Artifacts can be chained
 
-An artifact's input can be the primary cost dataset, or another artifact you already generated. You **select that input by its artifact group and name** — the same selection model used by governance and delivery.
+An artifact's input can be the primary cost dataset, or another artifact you already generated, selected **by its name**. See [artifact selection](/reference/building-blocks#artifact-selection-by-group-and-name).
 
 <Frame caption="Artifacts can be chained: primary cost → aggregated view → KPI → forecast">
   ![Artifacts can be chained: primary cost → aggregated view → KPI → forecast](/images/fig-11-artifact-chain.png)

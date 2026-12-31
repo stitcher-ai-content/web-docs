@@ -116,8 +116,7 @@
               {
                 "group": "Value inputs",
                 "pages": [
-                  "authoring/value-inputs/expressions",
-                  "authoring/value-inputs/function-reference"
+                  "authoring/value-inputs/expressions"
                 ],
                 "root": "authoring/value-inputs/overview"
               },
@@ -162,14 +161,13 @@
           {
             "group": "Reference",
             "pages": [
-              "reference/overview",
               "reference/building-blocks",
               "reference/connect-options",
               "reference/model-operators",
-              "reference/normalize-functions",
               "reference/allocation-options",
               "reference/artifact-types",
-              "reference/controls"
+              "reference/controls",
+              "reference/function-reference"
             ]
           }
         ]
