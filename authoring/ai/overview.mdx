@@ -1,6 +1,7 @@
 ---
-title: "Author with AI chat"
-description: "Build the cost model conversationally — start from ready-made prompts, work side by side with an assistant that shows its plan as it works, sees your uncommitted edits, returns charts and forecasts, writes configurations, and validates without a run."
+title: "AI authoring"
+sidebarTitle: "How it works"
+description: "Build the cost model conversationally in the Stitcher Editor: what the assistant can do today, how it plans and shows its work, what it sees, what it returns, and how it validates without a run."
 ---
 
 The Stitcher Editor's AI chat sits **beside the configuration you're editing**. You describe the outcome; the assistant proposes the change, shows its plan, and carries it out across as many stages as the change needs. It is the same [Reasoning Engine](/reasoning-engine/overview) you meet as the IT Finance Agent in your AI tools — here its job is authoring, and it can see your configuration and your data metadata.
@@ -9,45 +10,21 @@ The Stitcher Editor's AI chat sits **beside the configuration you're editing**. 
 AI chat is available once you're signed in — see [Set up the editor](/authoring/set-up-the-editor).
 </Note>
 
-## Start from the start page
+## What it can do today
 
-A new chat opens on **What should we work on?** — type a message, pick one of the stages (Connect, Model, Build, Engage) to frame it, or choose from **Or start from a use case**: ready-made prompts that open a chat already framed for a goal — get started with what's configured in your pipeline, model TCO for your organization, connect a new cost or business data source, ingest a software contract, and more.
+| Ask it to | What happens |
+|---|---|
+| **Explain your pipeline** | Summarizes each stage, drills into a stage or operation, and says which configuration a run for a given month uses |
+| **Build sources and model rules** | Adds a Connect source for a data connection you already have, and proposes Prepare, Enrich, and Allocate rules, for example a Lookup that attributes cost by account ID or a proportionate allocation of AI cost. Each comes back as a file for you to create. |
+| **Bring in a cost source** | Maps a vendor invoice or CSV into FOCUS; see [AI-powered ingestion](/connect-your-data/ai-ingestion) |
+| **Parse a software contract** | Reads a contract PDF into a contract source you review; see [Contract Intelligence](/connect-your-data/contract-intelligence) |
+| **Forecast and simulate** | Runs a forecast with a future event or a cost change applied, and updates an event bank when you accept it |
+| **Answer cost questions** | Queries your FOCUS data and returns a table or chart |
+| **Validate** | Checks the whole configuration against each stage's rules without a run |
 
-A real selection of starter prompts, grouped by goal:
-
-<AccordionGroup>
-  <Accordion title="Get started" icon="compass">
-    - "What is this pipeline configured to do"
-    - "Deep-dive into a stage or operation"
-    - "What can I build in this environment"
-  </Accordion>
-  <Accordion title="Model TCO" icon="sitemap">
-    - "Attribute cloud spend to the teams and cost centers utilizing it"
-    - "Allocate AI cost based on telemetry data"
-    - "Simulate an end-of-month charge during the month"
-  </Accordion>
-  <Accordion title="Bring data in" icon="file-import">
-    - "Ingest a cloud cost dataset into your cost model"
-    - "Incorporate a PDF or custom CSV dataset into your cost model"
-    - "Add a budget dataset for governance"
-    - "Ingest a software contract"
-  </Accordion>
-  <Accordion title="Forecast & simulate" icon="chart-line">
-    - "Build a forecast for a configured KPI"
-    - "Simulate a forecast based on a future event"
-    - "Explain a past anomaly to improve my forecast"
-  </Accordion>
-  <Accordion title="Build artifacts" icon="cubes">
-    - "Build a chargeback report"
-    - "Build a unit economics KPI"
-    - "Track how application-level costs have shifted over time"
-  </Accordion>
-  <Accordion title="Govern & alert" icon="shield-check">
-    - "Alert when costs for a team exceed a threshold"
-    - "Alert on forecasted spend above budget"
-    - "Alert when disallowed services and SKUs are used"
-  </Accordion>
-</AccordionGroup>
+<Note>
+Creating KPIs, forecasts, controls, and Engage exports from chat isn't available today. Ask for one and the assistant says so, and you build it with the [forms](/authoring/forms-and-autocomplete) instead. It can still read the KPIs you have and tell you which already forecast.
+</Note>
 
 ## Side by side, with a plan you can see
 
@@ -84,17 +61,11 @@ Beyond prose, the assistant answers with typed artifacts rendered inline in the 
 
 ## Configuration generation
 
-Ask for a source, an allocation rule, an indicator, or a control, and the assistant writes the configuration into the **right stage of the tree**, named and ordered correctly. You review it in the form or the text. It's an ordinary edit on your branch until you check it in — see [Version control](/authoring/version-control).
+Ask for a Connect source, or a Prepare, Enrich, or Allocate rule, and the assistant writes the configuration into the **right stage**, named and ordered correctly. You review it in the form or the text. It's an ordinary edit on your branch until you check it in — see [Version control](/authoring/version-control).
 
 <Tip>
 Autocomplete and the assistant share the same refreshed metadata, so a column the assistant references is one the [schema browser](/authoring/explore-your-data) shows. If the assistant can't find a column you expect, the step that produces it hasn't run yet.
 </Tip>
-
-## Saved prompts
-
-Prompts you reuse — a monthly chargeback question, a standard anomaly explanation, a validation pass — live in the **Saved prompts** section of the Stitcher sidebar: your own prompts first, then a **Built-in** group. Select one to start a chat with it, use **New prompt** to write one, or hover over a message you sent and choose **Save as prompt**.
-
-Your past conversations are in the sidebar's **Chats** section — chats for the current branch, grouped by day — where you can reopen, rename, or delete them, or start a **New chat**.
 
 ## Validate without running
 
@@ -108,6 +79,12 @@ Pair it with a scoped [debug run](/operating/running-and-monitoring) on your bra
 ## Next
 
 <CardGroup cols={2}>
+  <Card title="Start a chat" icon="comments" href="/authoring/ai/start-a-chat">
+    Open a new chat, frame it by stage, and pick up past conversations.
+  </Card>
+  <Card title="Chat use cases" icon="list-check" href="/authoring/ai/use-cases">
+    Every ready-made use case and the prompt behind it.
+  </Card>
   <Card title="Version control" icon="code-branch" href="/authoring/version-control">
     Check in what the assistant built and open a pull request.
   </Card>

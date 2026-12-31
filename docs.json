@@ -120,7 +120,15 @@
                 ],
                 "root": "authoring/value-inputs/overview"
               },
-              "authoring/ai-chat",
+              {
+                "group": "AI authoring",
+                "root": "authoring/ai/overview",
+                "pages": [
+                  "authoring/ai/start-a-chat",
+                  "authoring/ai/use-cases",
+                  "authoring/ai/saved-prompts"
+                ]
+              },
               "authoring/version-control",
               {
                 "group": "Recipes",

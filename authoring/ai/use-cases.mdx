@@ -1,0 +1,71 @@
+---
+title: "Chat use cases"
+description: "The ready-made use cases on the chat's start page, the prompt each one sends, and what the assistant does with it today."
+---
+
+The chat's start page offers six use cases under **Or start from a use case**. Each has example prompts: pick one and its text goes into the message box, ready to edit before you send it.
+
+The **Today** column says what to expect. *Builds* means the assistant proposes a configuration for you to create. *Answers* means it explains, queries, or simulates without writing configuration. *Forms* means the chat can't build it today: the assistant says so, and you build it with the forms.
+
+## Get started
+
+See what this pipeline is set up to do.
+
+| Prompt | Sends | Today |
+|---|---|---|
+| What is this pipeline configured to do | *Summarize what each stage of this pipeline is configured to do* | Answers |
+| Deep-dive into a stage or operation | *Explain what allocations are being performed at the Billing Account level* | Answers |
+| What can I build in this environment | *What modeling and artifact capabilities are available in this pipeline* | Answers |
+
+## Model your TCO
+
+Map costs to the teams that own them.
+
+| Prompt | Sends | Today |
+|---|---|---|
+| Attribute cloud spend to the teams and cost centers utilizing it | *Build a lookup based on a business dataset to attribute cost by account IDs* | Builds an Enrich Lookup |
+| Allocate AI cost based on telemetry data | *Proportionately allocate my AI cost based on telemetry data to the teams using AI* | Builds an allocation rule |
+| Simulate an end-of-month charge during the month | *Simulate an end-of-month charge during the month until the actual charge arrives* | Builds a Simulate periodic cost rule |
+
+## Connect a source
+
+CSVs, tables, invoices, or contracts.
+
+| Prompt | Sends | Today |
+|---|---|---|
+| Ingest a cloud cost dataset into your cost model | *Ingest a cloud cost dataset into my cost model* | Builds a cost source |
+| Incorporate a PDF or custom CSV dataset into your cost model | *Incorporate a PDF-based cost data source and normalize it to FOCUS* | Builds a FOCUS mapping; see [AI-powered ingestion](/connect-your-data/ai-ingestion) |
+| Add a budget dataset for governance | *Ingest a budget dataset for governance* | Builds a business source |
+| Ingest a software contract | *Ingest a software contract* | Builds a contract source; see [Contract Intelligence](/connect-your-data/contract-intelligence) |
+
+## Forecast spend
+
+From events, seasons, and launches.
+
+| Prompt | Sends | Today |
+|---|---|---|
+| Build a forecast for a configured KPI | *Add the ability to forecast a KPI configured in the pipeline* | Answers with the KPIs that already forecast; add a forecast with the forms |
+| Simulate a forecast based on a future event | *Simulate the forecast based on a future event* | Answers with a forecast; can update an event bank |
+| Explain a past anomaly to improve my forecast | *Explain a past anomaly event to improve my forecast* | Answers; can update an event bank |
+
+## Build a report
+
+Chargebacks, unit costs, and trends.
+
+| Prompt | Sends | Today |
+|---|---|---|
+| Build a chargeback report | *Build a chargeback report using EffectiveCost, broken down by team and cost center* | Answers with a chargeback view |
+| Build a unit economics KPI | *Create a unit economics KPI for cost per transaction, and forecast it for the next 6 months* | Forms |
+| Track how application-level costs have shifted over time | *Build a report that shows how application-level costs have changed over the past 12 months* | Answers with a table or chart |
+
+## Set a cost control
+
+Get alerted when spend breaks a rule.
+
+| Prompt | Sends | Today |
+|---|---|---|
+| Alert when costs for a team exceed a threshold | *Alert when database costs exceed 12% of total IT spend* | Forms |
+| Alert on forecasted spend above budget | *Alert when a team is forecasted to spend more than the allocated budget* | Forms |
+| Alert when disallowed services and SKUs are used | *Alert when disallowed services and SKUs are used* | Forms |
+
+To build a control, use the forms; see [How to: Build a cost control](/authoring/recipes/build-a-cost-control) and the [Controls reference](/reference/controls).
