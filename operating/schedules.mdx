@@ -1,0 +1,63 @@
+---
+title: "Schedules"
+description: "Run the full cost model unattended, once a day at a UTC time you set: what a scheduled run does, which configuration and period it uses, and how retry, execution rules, and notifications apply."
+---
+
+A **schedule** runs your cost model on its own, at a time you set, so production data stays current without anyone starting a run. Each scheduled run is a full [standard run](/operating/running-and-monitoring#the-three-run-types): every stage, every configured source, with governance evaluated, notifications sent, and output written to every destination.
+
+A schedule runs once a day at a time you set, in **UTC**. You create and manage schedules on the **Schedules** page in the left navigation of the Stitcher Console.
+
+## What a scheduled run does
+
+| | Scheduled run |
+|---|---|
+| **Scope** | The full model: all stages and all configured sources. Execution rules can narrow it (see below). |
+| **Period** | The default period of a standard run: whole months, with the current month month-to-date. |
+| **Configuration** | The version on `main` that applies to each month, selected by date-based tags. See [Version control](/authoring/version-control). |
+| **Output** | Written to every configured destination; governance evaluated; notifications sent. |
+| **Inputs** | None. A scheduled run can't be named, scoped to a date range, or run in debug mode: it runs the same full model every time. |
+
+Only one run can be running on a pipeline at a time. Schedules can't be paused today: to stop scheduled runs, remove the schedule.
+
+## Set up a schedule
+
+<Steps>
+  <Step title="Choose the pipeline">
+    A schedule belongs to one pipeline in an environment.
+  </Step>
+  <Step title="Name it and set the time">
+    Give the schedule a name and the time of day it should run, in UTC. Convert from your local time when you set it: 06:00 UTC is 22:00 the previous evening in San Francisco (PST) and 07:00 in Madrid (CET).
+  </Step>
+  <Step title="Turn on automatic retry">
+    Because no one is watching, set up [automatic retry](/operating/retry-and-notifications#automatic-retry) so a run waits and tries again when a provider's export hasn't landed yet, instead of failing for the day.
+  </Step>
+  <Step title="Choose who hears about it">
+    Set [run notifications](/operating/retry-and-notifications#run-notifications) for scheduled runs, for example a message when a run fails or a daily "data is ready" signal.
+  </Step>
+</Steps>
+
+## How scheduled runs interact with other settings
+
+| Setting | Effect on scheduled runs |
+|---|---|
+| [Automatic retry](/operating/retry-and-notifications#automatic-retry) | When expected data isn't available yet, the run shows **Retry scheduled** and tries again later with the same scope. It keeps the schedule's name and records which run it retried. |
+| [Execution rules](/operating/execution-rules) | Apply to every run in the rule's window, scheduled runs included. Use one to skip a provider whose export is broken while everything else keeps running. |
+| [Run notifications](/operating/retry-and-notifications#run-notifications) | Can be limited to scheduled runs, so routine production runs alert the right channel. |
+| [Version control](/authoring/version-control) | Merge and tag a configuration change before the next scheduled run picks it up. Test it first with a [debug run](/operating/running-and-monitoring#the-three-run-types) on your branch. |
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Running & monitoring" icon="play" href="/operating/running-and-monitoring">
+    The three run types, run statuses, and diagnosing a failure.
+  </Card>
+  <Card title="Retry & notification settings" icon="sliders" href="/operating/retry-and-notifications">
+    Wait for late data, and route run alerts.
+  </Card>
+  <Card title="Execution rules" icon="filter" href="/operating/execution-rules">
+    Skip a provider or source over a bounded window.
+  </Card>
+  <Card title="Version control" icon="code-branch" href="/authoring/version-control">
+    Branches, pull requests, and the tags that pin a configuration to a period.
+  </Card>
+</CardGroup>

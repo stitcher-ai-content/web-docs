@@ -10,10 +10,12 @@ Looking for the hands-on version instead? [How to: Generate an artifact](/author
 </Note>
 
 <Note>
-Every artifact has a **group** and a **name** you assign when you create it. That group and name are the handle you use everywhere afterward — to build another artifact from it, to [govern](/pipeline/build/govern) it, or to [deliver](/pipeline/engage) it.
+Every artifact has a **group** and a **name** you assign when you create it. You use the name to build another artifact from it or [govern](/pipeline/build/govern) it, and the group or name to [deliver](/pipeline/engage) it.
 </Note>
 
 ## Artifact types
+
+The main types are below. The full list, including anomaly detection, budget variance, and the contract, invoice, and usage statement artifacts, with every setting, is in [Artifact types](/reference/artifact-types).
 
 <CardGroup cols={2}>
   <Card title="Indicator / KPI" icon="chart-line">
@@ -26,7 +28,7 @@ Every artifact has a **group** and a **name** you assign when you create it. Tha
     An indicator of how much eligible usage is covered by cloud **commitment discounts** — Reserved Instances, Savings Plans, committed-use discounts — and how well they are utilized. Read from the FOCUS `CommitmentDiscount*` columns already in your cost feed.
   </Card>
   <Card title="Forecast" icon="wand-magic-sparkles" href="/pipeline/build/events">
-    A projection built on an Indicator, driven by named business events. A forecast is itself a generated artifact — see Events.
+    A projection added to an Indicator, driven by named business events. See Events.
   </Card>
 </CardGroup>
 
@@ -35,28 +37,20 @@ Every artifact has a **group** and a **name** you assign when you create it. Tha
 An Indicator rolls detailed cost up with an **aggregation** — sum, average, a percentile, distinct count, and so on — at the **granularity** you choose (daily, weekly, monthly, quarterly, yearly) and the **grouping** you choose (by team, by service, by tenant).
 
 <Tip>
-**Unit economics are just Indicators** whose metric is cost divided by a business quantity — cost per inference, per feature, per tenant. That's what lets you [govern a unit-economics KPI against a threshold](/pipeline/build/govern) and what makes [AI unit economics](/cost-model/ai-cost-management) possible.
+**Unit economics are just Indicators** whose metric is cost divided by a business quantity — cost per inference, per feature, per tenant. That's what lets you [govern a unit-economics KPI against a threshold](/pipeline/build/govern) and what makes [AI unit economics](/connect-your-data/ai-cost-management) possible.
 </Tip>
 
 Optionally link an Indicator to a **budget** to combine it with budget figures and track **budget versus actual** and the variance between them.
 
-### Commitment Discounts vs Contract Intelligence
+### Commitment discount coverage
 
-"Commitment" means two different things, and Stitcher keeps them apart:
+The **Commitment-coverage report** indicator shows how much of your eligible cloud usage is covered by commitment discounts (Reserved Instances, Savings Plans, committed-use discounts) and how well those commitments are used, over time. It reads the FOCUS `CommitmentDiscount*` columns in your cost feed. See [Cloud & SaaS](/connect-your-data/cloud-and-saas#commitment-discounts).
 
-| | **Commitment Discounts coverage** | **Contract Intelligence artifacts** |
-|---|---|---|
-| **About** | Cloud-provider discount instruments — Reserved Instances, Savings Plans, committed-use discounts. | Signed vendor agreements (a data-warehouse or messaging contract, say) parsed from PDF into committed spend, term, and rates. |
-| **Data** | The FOCUS `CommitmentDiscount*` columns in your cost feed. | The contract document itself, brought in as a Contract Intelligence source. |
-| **You get** | Coverage and utilization of eligible usage, over time. | **Contract consumption** (committed plan, Consumption, remaining commitment, projection), a **renewal/expiry tracker**, and **invoice** and **usage statement** reconciliation and audit. |
-
-<Info>
-The Contract Intelligence artifacts are described on [Contract Intelligence](/cost-model/contract-intelligence).
-</Info>
+Signed vendor contracts are a separate feature with their own artifacts: see [Contract Intelligence](/connect-your-data/contract-intelligence).
 
 ## Artifacts can be chained
 
-An artifact's input can be the primary cost dataset, or another artifact you already generated. You **select that input by its artifact group and name** — the same selection model used by governance and delivery.
+An artifact's input can be the primary cost dataset, or another artifact you already generated, selected **by its name**. See [artifact selection](/reference/building-blocks#artifact-selection-by-group-and-name).
 
 <Frame caption="Artifacts can be chained: primary cost → aggregated view → KPI → forecast">
   ![Artifacts can be chained: primary cost → aggregated view → KPI → forecast](/images/fig-11-artifact-chain.png)

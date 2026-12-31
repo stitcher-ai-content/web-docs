@@ -51,11 +51,11 @@ For a Custom rule, the editor walks six tabs: **General configuration → Define
   </Step>
 
   <Step title="Define the scope">
-    Turn on **Enable scope for this allocation rule**, then set **Scope type** (Include or Exclude) and **Scope entries** (providers and data sources) — the same [scope model](/pipeline/overview#building-blocks-shared-across-stages) the operators use.
+    Turn on **Enable scope for this allocation rule**, then add **Scope entries** (a provider, and optionally data sources under it) — the same [scope model](/reference/building-blocks#scope) the operators use.
   </Step>
 
   <Step title="What cost to allocate">
-    **Cost selection filters** are [conditions](/pipeline/overview#building-blocks-shared-across-stages) that ring-fence the rows this rule allocates — for example `ServiceName` equals `Shared Kubernetes`. A row a previous rule already allocated is automatically excluded, but the allocation rows a rule *produces* can be selected and re-allocated by a later rule — this is what makes multi-level chains work.
+    **Cost selection filters** are [conditions](/reference/building-blocks#conditions) that ring-fence the rows this rule allocates — for example `ServiceName` equals `Shared Kubernetes`. A row a previous rule already allocated is automatically excluded, but the allocation rows a rule *produces* can be selected and re-allocated by a later rule — this is what makes multi-level chains work.
 
     **Grouping columns** (optional) keep only the listed columns plus cost metrics on the allocation rows, aggregating the source rows first so each recipient sees one summary row instead of every source record. Leave empty to carry all source rows at full detail.
   </Step>

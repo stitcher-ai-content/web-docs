@@ -1,0 +1,61 @@
+---
+title: "Business data"
+description: "Ownership, teams, cost centers, headcount, revenue, and budgets: the context that attributes spend, drives allocation, and gives KPIs and forecasts a business meaning."
+---
+
+Business data is the context the cost model runs on. It isn't spend, so Stitcher never converts it to FOCUS. Instead, it's joined to cost to say who owns each row, how shared cost should be split, and what a cost means per customer, feature, or employee. Cost data alone can't answer those questions.
+
+## What to bring
+
+| You bring | It's used to | Where |
+|---|---|---|
+| Ownership, teams, cost centers | Attach an owner to each cost row | [Enrich](/pipeline/model/enrich), with a **Lookup** that joins your ownership table by a key |
+| Headcount, seats, usage drivers | Split shared cost in proportion to a driver | [Allocate](/pipeline/model/allocate), as a proportionate driver or as the list of recipients |
+| Revenue, customer counts, other business quantities | Turn cost into unit economics, such as cost per customer | [Generate artifacts](/pipeline/build/generate-artifacts), as the denominator of an Indicator |
+| Budgets | Track budget against actual, and alert on variance | [Generate artifacts](/pipeline/build/generate-artifacts) and [Govern](/pipeline/build/govern) |
+| Business series over time, such as headcount or customer count | Inform forecasts beyond historical cost | [Events](/pipeline/build/events) |
+
+<Note>
+Using external business series such as headcount, customer count, or transaction volume as forecast inputs is still maturing. See [Events](/pipeline/build/events).
+</Note>
+
+## How it arrives
+
+| Form | Retrieved from | Good for |
+|---|---|---|
+| A file (CSV or Parquet) | File or blob storage: S3, GCS, or Azure Blob | Exports from HR, finance, or a CMDB, refreshed each period |
+| A warehouse table | Snowflake or BigQuery | Ownership or cost-center tables you already maintain |
+| A table stored with your configuration | Your configuration repository | Small, static, non-sensitive mappings |
+
+<Tip>
+**One connection, many sources.** Business files and tables usually come through a [shared, multi-purpose source connection](/connect-your-data/connections-and-sources#a-shared-multi-purpose-source-connection). Set it up once, then add as many business sources from it as you need, one per folder, file, or table. The same connection can also back your [custom cost files](/connect-your-data/custom-and-internal), with no new credentials or access grants.
+</Tip>
+
+To keep your source systems closed, [stage the files in storage you own](/connect-your-data/staging).
+
+## Add a business source
+
+<Steps>
+  <Step title="Create or reuse a connection">
+    In the Stitcher Console, create a connection to the storage or warehouse that holds the data, or reuse a shared connection you already have, such as the one behind your custom cost files. See [Connections & credentials](/connect-your-data/connections-and-credentials).
+  </Step>
+  <Step title="Add the source under Connect">
+    In the Stitcher Editor, open **Connect** → **Business data** and choose **+ Add source**. Pick the connection by name and point it at the file path or table. Unlike a cost source, a business source needs no provider or schema.
+  </Step>
+  <Step title="Use it in the model">
+    Reference the source by name in a Lookup, an allocation, or an Indicator.
+  </Step>
+</Steps>
+
+Files read from storage use **date-partitioned paths**, so each period reads its own file. If the current period's file is missing, you choose whether the run stops with an error or uses the last available period. See [Connect](/pipeline/connect#business-and-reference-data-sources) for the pipeline settings.
+
+## Next
+
+<CardGroup cols={2}>
+  <Card title="Attribute cost" icon="tags" href="/authoring/recipes/attribute-cost">
+    Join an ownership table to cost with a Lookup or a Mapping.
+  </Card>
+  <Card title="Build an allocation" icon="diagram-project" href="/authoring/recipes/build-an-allocation">
+    Split shared cost by a business driver.
+  </Card>
+</CardGroup>

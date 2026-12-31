@@ -36,11 +36,11 @@ Each stage has its own rules, applied as you edit:
 | Stage | Examples of what's checked |
 |---|---|
 | **Connect** | A source names a connection; a cost source names a provider and a schema |
-| **Model** | A Normalize step produces the guaranteed [FOCUS](/data-foundation/focus) columns; an allocation rule names a strategy and a metric column |
+| **Model** | A Normalize step produces the guaranteed [FOCUS](/connect-your-data/focus) columns; an allocation rule names a strategy and a metric column |
 | **Build** | An indicator names the artifact it builds from; a control names the indicator it evaluates and a threshold |
 | **Engage** | A delivery names a destination and the artifacts it sends |
 
-Problems appear **inline in the form** and as a **marker on the item** in the tree. **Validate Configuration** in the left sidebar checks the whole model at once, without running it — see [Validate without running](/authoring/ai-chat#validate-without-running).
+Problems appear **inline in the form** and as a **marker on the item** in the tree. **Validate Configuration** in the left sidebar checks the whole model at once, without running it — see [Validate without running](/authoring/ai/overview#validate-without-running).
 
 ## What autocomplete draws on
 
@@ -63,7 +63,7 @@ It refreshes when you sign in, switch environment or branch, or click **Refresh*
 | An **artifact** reference — in a downstream artifact or in Engage | Artifacts by group and name |
 
 <Tip>
-Add a source on the **Cost data** or **Business data** page — that choice is what tells the pipeline how to treat the data. In the source's side panel, a switch chooses **Single-purpose connection** or **Shared, multi-purpose connection**, and the picker lists only that kind. A new source is offered its connection's columns before it has ever run. See [Datasets, connectors & data connections](/data-foundation/overview).
+Add a source on the **Cost data** or **Business data** page — that choice is what tells the pipeline how to treat the data. In the source's side panel, a switch chooses **Single-purpose connection** or **Shared, multi-purpose connection**, and the picker lists only that kind. A new source is offered its connection's columns before it has ever run. See [Data connections & data sources](/connect-your-data/connections-and-sources).
 </Tip>
 
 ## Where it deliberately stays quiet
@@ -82,7 +82,7 @@ Prefer to edit the configuration text? The same suggestions appear as you type, 
 ## Next
 
 <CardGroup cols={2}>
-  <Card title="AI chat" icon="comments" href="/authoring/ai-chat">
+  <Card title="AI chat" icon="comments" href="/authoring/ai/overview">
     Describe the outcome and let the assistant write the configuration into the right stage.
   </Card>
   <Card title="Build an allocation" icon="scale-balanced" href="/authoring/recipes/build-an-allocation">

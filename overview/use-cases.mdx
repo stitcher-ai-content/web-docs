@@ -1,36 +1,123 @@
 ---
 title: "Common use cases"
-description: "What teams use Stitcher for — from one view of technology spend to AI unit economics and continuous governance."
+description: "What teams use Stitcher for: one trusted model of technology spend, and the human and AI workflows that act on it."
 ---
 
-Teams use Stitcher wherever a technology-spend decision needs to be grounded in complete, business-aligned cost — and, increasingly, wherever an AI agent makes or informs that decision.
+Stitcher builds one unified cost model and embeds IT Finance intelligence from it into the workflows your organization already runs: the AI tools, coding environments, BI tools, and ERP your teams use today. There is no separate portal to adopt. The [Semantic Engine](/pipeline/overview) builds the model; the [Reasoning Engine](/reasoning-engine/overview) delivers it to people and AI agents at the moment they make a spend decision.
+
+## Build one trusted cost model
 
 <CardGroup cols={2}>
   <Card title="One view of all technology spend" icon="layer-group">
     Cloud, SaaS, AI, and internal IT in a single model, attributed to teams, products, and owners.
   </Card>
-  <Card title="Cost intelligence in AI workflows" icon="robot" href="/overview/two-engines">
-    Agents and copilots act with live cost, feature, and margin context instead of approximations.
+  <Card title="Onboard a new cost source in chat" icon="file-import" href="/connect-your-data/ai-ingestion">
+    Bring in a PDF invoice or an unfamiliar dataset and get a FOCUS mapping to review, instead of building it by hand.
   </Card>
-  <Card title="Unit economics & ROI for AI" icon="chart-line">
-    Cost per inference, per feature, and per customer or tenant — and margin by feature.
-  </Card>
-  <Card title="Auditable, version-controlled model" icon="code-branch" href="/overview/what-makes-stitcherai-different">
-    Every rule, mapping, and change reviewed and traceable.
-  </Card>
-  <Card title="Forecasts on real business drivers" icon="wave-square">
-    Projections tied to launches, migrations, and headcount — not trend lines.
-  </Card>
-  <Card title="Automate manual IT-Finance work" icon="wand-magic-sparkles">
-    Invoice reconciliation, chargeback, and planning — with a human in the loop.
-  </Card>
-  <Card title="Continuous, proactive governance" icon="shield-check">
-    Controls that flag a breach before the bill-shock and route it to the right owner.
+  <Card title="Bring contracts into the model" icon="file-contract" href="/connect-your-data/contract-intelligence">
+    Parse a signed contract into committed spend, term, and rates, track consumption against it, and count nothing twice.
   </Card>
   <Card title="Shared-cost allocation" icon="diagram-project">
     Distribute Kubernetes, platform, and enterprise-contract cost to the teams that consumed it.
   </Card>
+  <Card title="Unit economics & ROI for AI" icon="chart-line">
+    Cost per inference, per feature, and per customer or tenant, and margin by feature.
+  </Card>
+  <Card title="Forecasts on real business drivers" icon="wave-square">
+    Projections tied to launches, migrations, and headcount, not trend lines.
+  </Card>
+  <Card title="Continuous, proactive governance" icon="shield-check">
+    Controls that flag a breach before the bill arrives and route it to the right owner.
+  </Card>
+  <Card title="Auditable, version-controlled model" icon="code-branch" href="/overview/what-makes-stitcherai-different">
+    Every rule, mapping, and change reviewed and traceable.
+  </Card>
 </CardGroup>
+
+### Build it in conversation
+
+You don't have to configure the model by hand. In the Stitcher Editor, the AI chat starts from ready-made use cases: pick one, and the chat opens framed for that goal. It proposes the configuration, shows its plan, and saves nothing until you approve it. KPIs and controls are still built with the forms; [Chat use cases](/authoring/ai/use-cases) shows what each one does today.
+
+<CardGroup cols={3}>
+  <Card title="Get started" icon="flag-checkered" href="/authoring/ai/use-cases">
+    See what this pipeline is set up to do. *"Summarize what each stage of this pipeline is configured to do."*
+  </Card>
+  <Card title="Model your TCO" icon="sitemap" href="/authoring/ai/use-cases">
+    Map costs to the teams that own them. *"Proportionately allocate my AI cost based on telemetry data to the teams using AI."*
+  </Card>
+  <Card title="Connect a source" icon="plug" href="/authoring/ai/use-cases">
+    CSVs, tables, invoices, or contracts. *"Incorporate a PDF-based cost data source and normalize it to FOCUS."*
+  </Card>
+  <Card title="Forecast spend" icon="chart-line" href="/authoring/ai/use-cases">
+    From events, seasons, and launches. *"Simulate the forecast based on a future event."*
+  </Card>
+  <Card title="Build a report" icon="chart-column" href="/authoring/ai/use-cases">
+    Chargebacks, unit costs, and trends. *"Build a chargeback report using EffectiveCost, broken down by team and cost center."*
+  </Card>
+  <Card title="Set a cost control" icon="bell" href="/authoring/ai/use-cases">
+    Get alerted when spend breaks a rule. *"Alert when a team is forecasted to spend more than the allocated budget."*
+  </Card>
+</CardGroup>
+
+## Act on it where you already work
+
+Stitcher doesn't ask your teams to come to a fixed interface. It feeds the same source of truth into the places they already operate, at the point a decision is made:
+
+| Instead of | Stitcher |
+|---|---|
+| A third-party portal people must remember to open | Intelligence inside the tools they already use |
+| A report reviewed after the money is spent | Cost context at the moment of the decision |
+| A different number in every tool | One unified cost model behind every answer |
+
+In AI tools, the Reasoning Engine works as the **IT Finance Agent** in Claude, OpenAI tools, Cursor, and Codex, grounded in your model and running under your own credentials. See [how it plugs into your workflows](/overview/what-makes-stitcherai-different#2-intelligence-embedded-in-the-workflows-you-already-run).
+
+### Human workflows
+
+Finance, FinOps, and engineering teams get answers and actions in the tools they already use.
+
+<CardGroup cols={2}>
+  <Card title="Ask cost questions where you work" icon="comments" href="/getting-started/connect-via-mcp">
+    Engineers and analysts get live cost, feature, and margin context in their own AI tool, without opening another portal.
+  </Card>
+  <Card title="Dashboards in your BI tool" icon="chart-column" href="/pipeline/engage">
+    Engage writes curated datasets to your warehouse or storage, so the BI tool you already use reports on the trusted model.
+  </Card>
+  <Card title="Reconcile invoices" icon="scale-balanced" href="/reasoning-engine/overview#orchestrating-across-your-systems">
+    Pull, match, and reconcile vendor invoices against the cost model, with discrepancies surfaced for you.
+  </Card>
+  <Card title="Chargeback straight to your ERP" icon="file-invoice-dollar" href="/reasoning-engine/chargeback-and-erp">
+    Report chargeback by cost center, draft an invoice per cost center, and submit them to your ERP. In preview.
+  </Card>
+  <Card title="Simulate a change before you commit" icon="flask" href="/reasoning-engine/what-if-simulation">
+    Grow a service, add an AI workload, or swap a model: see a baseline, the scenario's trajectory, and a critic's review first.
+  </Card>
+  <Card title="Plan with approval at each step" icon="list-check" href="/reasoning-engine/overview#the-agents">
+    Turn a planning or forecasting goal into an ordered plan the agent carries out step by step, with your approval.
+  </Card>
+</CardGroup>
+
+### AI workflows
+
+AI agents make spend decisions too: which model to call, whether to take an action, what to build. Stitcher embeds the same cost intelligence in those workflows, so agents weigh cost as they decide rather than after the bill arrives.
+
+<CardGroup cols={2}>
+  <Card title="Cost-aware model routing" icon="route" href="/connect-your-data/ai-cost-management">
+    Give a routing agent cost by model and token type from your own usage, so it weighs cost alongside quality and latency.
+  </Card>
+  <Card title="Agentic workflow decisions" icon="robot" href="/reasoning-engine/overview#under-the-hood-mcp">
+    An agent checks cost, budget, and ownership through MCP before it scales a service, launches a workload, or picks an option.
+  </Card>
+  <Card title="Coding workflows" icon="code" href="/getting-started/connect-via-mcp">
+    Coding agents in Claude, Cursor, and Codex see the cost of the services and models a change touches while the code is written.
+  </Card>
+  <Card title="Your own agents and automation" icon="gears" href="/pipeline/engage">
+    The model's datasets land in storage you own, ready for the agents and automation you build yourself.
+  </Card>
+</CardGroup>
+
+<Note>
+MCP access is enabled per organization by your administrator and is being rolled out organization by organization.
+</Note>
 
 ## Who it's for
 

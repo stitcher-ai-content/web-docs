@@ -53,60 +53,57 @@
             ]
           },
           {
-            "group": "The cost model",
+            "group": "Connect your data",
             "pages": [
-              "cost-model/overview",
-              "cost-model/cloud-and-saas",
-              "cost-model/ai-cost-management",
-              "cost-model/custom-and-internal",
-              "cost-model/contract-intelligence"
-            ]
-          },
-          {
-            "group": "The data foundation",
-            "pages": [
-              "data-foundation/overview",
-              "data-foundation/integrations",
-              "data-foundation/connections-and-credentials",
-              "data-foundation/focus",
-              "data-foundation/ai-ingestion"
-            ]
-          },
-          {
-            "group": "The semantic pipeline",
-            "pages": [
-              "pipeline/overview",
+              "connect-your-data/overview",
               {
-                "group": "Connect",
+                "group": "How connections work",
                 "pages": [
-                  "pipeline/connect"
+                  "connect-your-data/connections-and-sources",
+                  "connect-your-data/connections-and-credentials",
+                  "connect-your-data/staging"
                 ]
               },
               {
+                "group": "Cost data",
+                "pages": [
+                  "connect-your-data/cloud-and-saas",
+                  "connect-your-data/ai-cost-management",
+                  "connect-your-data/contract-intelligence",
+                  "connect-your-data/custom-and-internal"
+                ]
+              },
+              "connect-your-data/business-data",
+              "connect-your-data/focus",
+              "connect-your-data/ai-ingestion",
+              "connect-your-data/integrations"
+            ]
+          },
+          {
+            "group": "The semantic engine",
+            "pages": [
+              "pipeline/overview",
+              "pipeline/connect",
+              {
                 "group": "Model",
                 "pages": [
-                  "pipeline/model/overview",
                   "pipeline/model/prepare",
                   "pipeline/model/normalize",
                   "pipeline/model/enrich",
                   "pipeline/model/allocate"
-                ]
+                ],
+                "root": "pipeline/model/overview"
               },
               {
                 "group": "Build",
                 "pages": [
-                  "pipeline/build/overview",
                   "pipeline/build/generate-artifacts",
                   "pipeline/build/govern",
                   "pipeline/build/events"
-                ]
+                ],
+                "root": "pipeline/build/overview"
               },
-              {
-                "group": "Engage",
-                "pages": [
-                  "pipeline/engage"
-                ]
-              }
+              "pipeline/engage"
             ]
           },
           {
@@ -119,12 +116,19 @@
               {
                 "group": "Value inputs",
                 "pages": [
-                  "authoring/value-inputs/overview",
-                  "authoring/value-inputs/expressions",
-                  "authoring/value-inputs/function-reference"
+                  "authoring/value-inputs/expressions"
+                ],
+                "root": "authoring/value-inputs/overview"
+              },
+              {
+                "group": "AI authoring",
+                "root": "authoring/ai/overview",
+                "pages": [
+                  "authoring/ai/start-a-chat",
+                  "authoring/ai/use-cases",
+                  "authoring/ai/saved-prompts"
                 ]
               },
-              "authoring/ai-chat",
               "authoring/version-control",
               {
                 "group": "Recipes",
@@ -147,9 +151,10 @@
             ]
           },
           {
-            "group": "Operating StitcherAI",
+            "group": "Operating Stitcher",
             "pages": [
               "operating/running-and-monitoring",
+              "operating/schedules",
               "operating/execution-rules",
               "operating/retry-and-notifications"
             ]
@@ -159,6 +164,18 @@
             "pages": [
               "security/access-and-administration",
               "security/tenancy-and-guardrails"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "reference/building-blocks",
+              "reference/connect-options",
+              "reference/model-operators",
+              "reference/allocation-options",
+              "reference/artifact-types",
+              "reference/controls",
+              "reference/function-reference"
             ]
           }
         ]
@@ -233,27 +250,27 @@
     },
     {
       "source": "/data-foundation",
-      "destination": "/data-foundation/overview",
+      "destination": "/connect-your-data/connections-and-sources",
       "permanent": true
     },
     {
       "source": "/integrations",
-      "destination": "/data-foundation/integrations",
+      "destination": "/connect-your-data/integrations",
       "permanent": true
     },
     {
       "source": "/connections-and-credentials",
-      "destination": "/data-foundation/connections-and-credentials",
+      "destination": "/connect-your-data/connections-and-credentials",
       "permanent": true
     },
     {
       "source": "/focus",
-      "destination": "/data-foundation/focus",
+      "destination": "/connect-your-data/focus",
       "permanent": true
     },
     {
       "source": "/ai-ingestion",
-      "destination": "/data-foundation/ai-ingestion",
+      "destination": "/connect-your-data/ai-ingestion",
       "permanent": true
     },
     {
@@ -373,7 +390,7 @@
     },
     {
       "source": "/managing-ai-spend",
-      "destination": "/cost-model/ai-cost-management",
+      "destination": "/connect-your-data/ai-cost-management",
       "permanent": true
     },
     {

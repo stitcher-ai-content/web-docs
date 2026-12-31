@@ -1,12 +1,12 @@
 ---
 title: "Supported integrations"
-description: "The providers Stitcher connects to today — cloud billing, warehouses and data platforms, SaaS and usage APIs, AI vendors, vendor invoices, business data, and destinations — how each is retrieved, and how to set up access."
+description: "The providers Stitcher connects to today — cloud billing, data clouds, SaaS and usage APIs, AI vendors, vendor invoices, business data, and destinations — how each is retrieved, and how to set up access."
 ---
 
-Stitcher ships connectors for the major cloud billing exports, data platforms, SaaS and usage APIs, and AI vendors, and ingests anything else as a vendor invoice or custom file. Every entry below is the same thing under the hood: a **dataset** (what the data is) paired with a **connector** (how it's retrieved) — see [Datasets, connectors & data connections](/data-foundation/overview).
+Stitcher ships connectors for the major cloud billing exports, data clouds, SaaS and usage APIs, and AI vendors, and ingests anything else as a vendor invoice or custom file. Every entry below is the same thing under the hood: a **dataset** (what the data is) paired with a **connector** (how it's retrieved) — see [Data connections & data sources](/connect-your-data/connections-and-sources).
 
 <Info>
-This list is **representative, not exhaustive**. New providers are added without changing the model, and any provider not listed here can be brought in as a PDF invoice or custom cost file through [AI-powered ingestion](/data-foundation/ai-ingestion). For what you can do with the data once it's connected, see [the cost model](/cost-model/overview).
+This list is **representative, not exhaustive**. New providers are added without changing the model, and any provider not listed here can be brought in as a PDF invoice or custom cost file through [AI-powered ingestion](/connect-your-data/ai-ingestion). For what you can do with the data once it's connected, see [Connect your data](/connect-your-data/overview).
 </Info>
 
 ## Cloud billing
@@ -17,7 +17,7 @@ This list is **representative, not exhaustive**. New providers are added without
 | **Azure** | FOCUS billing export (1.0 and 1.2), MCA billing export | File / blob storage (Azure Storage) | FOCUS export native; MCA converted |
 | **Google Cloud** | Billing export, FOCUS billing export | Database (BigQuery) or blob (GCS) | Billing export converted; FOCUS export native |
 
-## Data warehouses & platforms
+## Data clouds
 
 | Provider | What's ingested | How it's retrieved | FOCUS |
 |---|---|---|---|
@@ -52,13 +52,13 @@ A few providers leave information out of their exports that FOCUS cost columns n
 
 Some providers keep billing detail only for a short time — OpenAI Enterprise cost logs, for example, are kept for about 30 days. Turn on **Enable billing data snapshot** on the connection (Temporal Cloud, OpenAI Enterprise) and Stitcher keeps each day's billing data after the provider's window passes.
 
-For how AI spend is enriched beyond the vendor bill — by feature, team, or customer — see [AI cost management](/cost-model/ai-cost-management).
+For how AI spend is enriched beyond the vendor bill — by feature, team, or customer — see [AI cost management](/connect-your-data/ai-cost-management).
 
 ## Vendor invoices & custom files
 
 | Source | What's ingested | How it's retrieved | FOCUS |
 |---|---|---|---|
-| **Any vendor — PDF invoice** | Invoice line items, from cloud, SaaS, or non-IT vendors | File / blob storage | Mapped by [AI-powered ingestion](/data-foundation/ai-ingestion); validated to FOCUS 1.2 |
+| **Any vendor — PDF invoice** | Invoice line items, from cloud, SaaS, or non-IT vendors | File / blob storage | Mapped by [AI-powered ingestion](/connect-your-data/ai-ingestion); validated to FOCUS 1.2 |
 | **Any vendor — custom cost file** | CSV or Parquet in your own shape | File / blob storage | Mapped by AI-powered ingestion or a custom schema |
 
 Long-tail providers — for example Cloudflare, DigitalOcean, or Atlassian — come in this way today: **as invoices, not dedicated connectors**. The result lands in the same FOCUS columns as every other source.
@@ -70,7 +70,7 @@ Long-tail providers — for example Cloudflare, DigitalOcean, or Atlassian — c
 | **Business-data file** | Ownership, teams, cost centers, headcount, budgets, revenue | File / blob storage, or stored alongside your configuration | Not normalized — joined to cost during enrichment and allocation |
 | **Business-data table** | The same, as a warehouse table | Database (Snowflake, BigQuery) | Not normalized |
 
-Business data is context, not spend, so it is never converted to FOCUS. You use it downstream to enrich cost, drive allocation, and measure KPIs — see [Connect → Business and reference data sources](/pipeline/connect#business-and-reference-data-sources).
+Business data is context, not spend, so it is never converted to FOCUS. You use it downstream to enrich cost, drive allocation, and measure KPIs — see [Business data](/connect-your-data/business-data).
 
 ## Destinations
 
@@ -79,36 +79,26 @@ Business data is context, not spend, so it is never converted to FOCUS. You use 
 | **File export** | Curated FOCUS output as Parquet / CSV | Your storage bucket (S3, GCS, Azure Storage) |
 | **Warehouse export** | Curated FOCUS output as tables | Your warehouse |
 
-## Coming soon
-
-Connectors in progress. Each is named here so you know it's on the way; none is available yet.
-
-- **Oracle Cloud (OCI)** and **IBM Cloud** — FOCUS conversion is ready; the connectors that retrieve the exports are coming.
-
-<Note>
-**OpenRouter is not a cost source.** Stitcher does not read OpenRouter billing. AI-vendor cost is ingested from each vendor directly, as listed above.
-</Note>
-
 ## Setting up access
 
-Credentials are always entered in the **web app** — never in your configuration repository — and every connection is validated before use. Least-privilege access is provisioned with Stitcher's public Terraform modules wherever they apply; the per-provider IAM detail lives there rather than on this page.
+Credentials are always entered in the **Stitcher Console** — never in your configuration repository — and every connection is validated before use. Least-privilege access is provisioned with Stitcher's public Terraform modules wherever they apply; the per-provider IAM detail lives there rather than on this page.
 
 <Card title="Stitcher Terraform modules" icon="github" href="https://github.com/StitcherAI/tf-modules">
-  Per-provider setup modules — provision the access, then create the connection in the web app.
+  Per-provider setup modules — provision the access, then create the connection in the Stitcher Console.
 </Card>
 
 <AccordionGroup>
   <Accordion title="AWS, Azure, Google Cloud" icon="cloud">
-    Run the provider's module to provision read access to the export bucket, storage path, or BigQuery dataset — a cross-account role with an external id (AWS), an app identity with path-scoped storage roles and no stored secret (Azure), or a service account with BigQuery and storage read roles (Google Cloud). Then create the connection in the web app with the identity the module produced.
+    Run the provider's module to provision read access to the export bucket, storage path, or BigQuery dataset — a cross-account role with an external id (AWS), an app identity with path-scoped storage roles and no stored secret (Azure), or a service account with BigQuery and storage read roles (Google Cloud). Then create the connection in the Stitcher Console with the identity the module produced.
   </Accordion>
   <Accordion title="Snowflake" icon="snowflake">
     Access is granted with least-privilege SQL — a user, role, and warehouse with read access to the organization usage views. Terraform cannot grant inside Snowflake, so this is a SQL template rather than a module. Authenticate with a password or a key pair.
   </Accordion>
   <Accordion title="Databricks" icon="database">
-    An OAuth (machine-to-machine) service principal and a SQL warehouse with read access to the billing system tables. The Databricks module creates both; then enter the client id and secret, account id, host URL, and warehouse id in the web app.
+    An OAuth (machine-to-machine) service principal and a SQL warehouse with read access to the billing system tables. The Databricks module creates both; then enter the client id and secret, account id, host URL, and warehouse id in the Stitcher Console.
   </Accordion>
   <Accordion title="SaaS & usage APIs · AI vendors" icon="key">
-    Create an API key in the provider's console with permission to read usage and cost and enter it directly in the web app, along with any ids the provider requires:
+    Create an API key in the provider's console with permission to read usage and cost and enter it directly in the Stitcher Console, along with any ids the provider requires:
 
     | Provider | Credential | Also enter |
     |---|---|---|
@@ -125,22 +115,22 @@ Credentials are always entered in the **web app** — never in your configuratio
     While creating the connection, choose **Install GitHub App** to install the Stitcher GitHub App on your enterprise. It needs only Enterprise billing read permission — no repository access — and fills in your enterprise slug. A personal access token is still accepted for GitHub Enterprise Server but is deprecated.
   </Accordion>
   <Accordion title="Vendor invoices, custom files & business-data files" icon="file-invoice">
-    Read access to the bucket where the files land, provisioned with the module for that cloud's storage. One [shared, multi-purpose source connection](/data-foundation/overview#a-shared-multi-purpose-source-connection) to that bucket can back both cost files and business files.
+    Read access to the bucket where the files land, provisioned with the module for that cloud's storage. Set up access once: one [shared, multi-purpose source connection](/connect-your-data/connections-and-sources#a-shared-multi-purpose-source-connection) to that bucket backs every cost and business file in it. See [staging your data in storage you own](/connect-your-data/staging).
   </Accordion>
 </AccordionGroup>
 
-The step-by-step — provision, create, validate, then craft sources — is in [Connections & credentials](/data-foundation/connections-and-credentials).
+The step-by-step — provision, create, validate, then craft sources — is in [Connections & credentials](/connect-your-data/connections-and-credentials).
 
 ## Next
 
 <CardGroup cols={3}>
-  <Card title="Connections & credentials" icon="key" href="/data-foundation/connections-and-credentials">
+  <Card title="Connections & credentials" icon="key" href="/connect-your-data/connections-and-credentials">
     Define a connection safely and validate it before use.
   </Card>
   <Card title="How to: Bring in a dataset" icon="database" href="/getting-started/bring-in-a-dataset">
     Connect a source end to end, from provider access to the editor.
   </Card>
-  <Card title="FOCUS" icon="layer-group" href="/data-foundation/focus">
+  <Card title="FOCUS" icon="layer-group" href="/connect-your-data/focus">
     The open cost language every source is normalized into.
   </Card>
 </CardGroup>

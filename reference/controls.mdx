@@ -1,0 +1,73 @@
+---
+title: "Controls"
+description: "Every part of a Govern configuration: control groups, source artifacts, row-level and aggregate-level controls, conditions and tags, failure handling, presets, outcomes, and example custom controls."
+---
+
+[Govern](/pipeline/build/govern) evaluates artifacts against policy on every run. A **control group** targets one artifact and holds one or more **controls**; each control runs **conditions** and records pass or fail; a failure raises an **alert**.
+
+## Control group
+
+| Setting | What it does |
+|---|---|
+| **Name** and **artifact group** | Identify the control group and the control artifact it produces |
+| **Source artifact** | The artifact to evaluate: the **Primary dataset**, a **Time series indicator**, a **Derived dataset**, or any other [artifact type](/reference/artifact-types), selected by type and name |
+| **Scope**, **conditions**, **column overrides** | Narrow or adjust the source rows before evaluation. See [Building blocks](/reference/building-blocks). |
+| **Preconditions** | Skip the group when its input isn't ready, for example when the provider has no data yet this month. A skipped group raises no alert. |
+| **Controls** | One or more controls (below) |
+
+## Control types
+
+| Type | Verdict | Use it for |
+|---|---|---|
+| **Row-level control** | Pass, Fail, or Did not evaluate for each row, added as a column per condition | Per-row rules: a missing tag, a single charge over a limit |
+| **Aggregate-level control** | One pass or fail per condition for the whole artifact, or one per group when you set **Group by columns** | Totals and ratios: total spend under a commitment, tag coverage above a threshold, each `ContractId` on its own |
+
+### Failure handling
+
+| Option | Behavior |
+|---|---|
+| **Evaluate until first failed condition** | Stops at the first failure, when one is enough to act on |
+| **Evaluate all conditions** | Records every failure in one pass |
+
+## Conditions
+
+Each condition has a name, a description, one or more **tags**, and the test itself. Tags decide where a breach's alert is routed: to the owning team, a channel, or an email group.
+
+| Control type | Condition forms |
+|---|---|
+| Row-level | A [simple or SQL condition](/reference/building-blocks#conditions) evaluated on each row |
+| Aggregate-level | A SQL aggregate expression that returns true or false, for example `SUM(EffectiveCost) < 50000` |
+
+## Presets
+
+For the contract, invoice, usage statement, and budget artifacts, pick a **Preset** to fill in the control's name, conditions, and tags. Everything stays editable; choose **Custom** to start from scratch.
+
+| Source artifact | Preset | What it flags |
+|---|---|---|
+| Contract consumption | **Commitment consumption by percentage** / **by amount** | Over-run; approaching the limit; under-use |
+| Contract consumption | **Commitment use at term end** | A contract that ends over-committed or more than 10% under, one verdict per contract |
+| Renewal & expiry tracker | **Contract renewal** | Expired, within 30 days, within 90 days; each contract reports only its closest tier |
+| Invoice reconciliation | **Invoice amount variance by percentage** / **by amount**, **Invoice overdue** | Overbilled or underbilled beyond a tolerance; no invoice by close |
+| Usage statement reconciliation | **Usage statement amount variance by percentage** / **by amount**, **Usage statement overdue** | Overstated or understated beyond a tolerance; no statement by close |
+| Budget variance | **Budget variance by percentage** / **by amount** | Over budget, more than 10% over, or under |
+
+## Example custom controls
+
+Anomaly detection and the audit artifacts have no presets. Write a custom control on them, or on any artifact, like these:
+
+| Goal | Source artifact | Control |
+|---|---|---|
+| Alert on a cost spike | Anomaly detection | Row-level: `x_AnomalyType = 'Higher than usual' AND x_Impact > 500` |
+| Catch a broken ingestion | Anomaly detection | Row-level: `x_AnomalyType = 'Lower than usual'` |
+| Total anomaly impact by service | Anomaly detection | Aggregate-level, grouped by `ServiceName`: `SUM(x_Impact) < 2000` |
+| Projected budget overrun | Budget variance | Row-level: periods where `BudgetDataStatus` is `forecast` and the variance is above zero |
+| Invoice lines with no match | Invoice audit | Row-level: lines marked **Not invoiced** or **Not in usage** |
+| Contracts expiring with unspent commitment | A derived dataset joining the renewal tracker and contract consumption | Row-level: expires within 90 days and more than 10% unspent |
+
+Guard each control group with a precondition, so a late feed doesn't look like a breach.
+
+## Outcomes
+
+A control group produces a **Control** artifact: the source rows with a result per condition (row-level), or a single result per condition or group (aggregate-level). Each failure raises an **Alert** artifact, which becomes a notification in Slack, Jira, or email, and can also be delivered in [Engage](/pipeline/engage).
+
+See [How to: Build a cost control](/authoring/recipes/build-a-cost-control) for a worked control group.

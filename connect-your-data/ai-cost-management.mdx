@@ -3,7 +3,7 @@ title: "AI cost management"
 description: "AI spend is part of the cost model, not a separate tool. Stitcher enriches it from each provider's APIs — breaking out input, output, and cached tokens and surfacing rates and cost per component — then joins telemetry to add the feature, team, and customer definition that makes AI unit economics real."
 ---
 
-AI spend is one family of spend in the [cost model](/cost-model/overview). It flows through the same pipeline as any other cost — connected, normalized to [FOCUS](/data-foundation/focus), attributed, allocated, and built into [artifacts](/pipeline/build/generate-artifacts) like a cloud bill or a SaaS invoice — so an AI provider's spend sits next to cloud and SaaS in the same chargeback, forecast, and KPIs.
+AI spend is one family of spend in the [cost model](/connect-your-data/overview). It flows through the same pipeline as any other cost — connected, normalized to [FOCUS](/connect-your-data/focus), attributed, allocated, and built into [artifacts](/pipeline/build/generate-artifacts) like a cloud bill or a SaaS invoice — so an AI provider's spend sits next to cloud and SaaS in the same chargeback, forecast, and KPIs.
 
 | Provider | What's ingested |
 |---|---|
@@ -13,7 +13,7 @@ AI spend is one family of spend in the [cost model](/cost-model/overview). It fl
 | **Claude Enterprise** | Per-seat usage |
 | **Cursor Enterprise** | Cost and usage, prorated across token types |
 
-See [Supported integrations](/data-foundation/integrations) for how each is retrieved.
+See [Supported integrations](/connect-your-data/integrations) for how each is retrieved.
 
 The **model**, **workspace**, and **API key** already arrive in the data. What's distinctive is reaching *what the spend was for*. Stitcher closes that gap in two steps.
 
@@ -50,7 +50,7 @@ The **model**, **workspace**, and **API key** are already in the provider's cost
 </CardGroup>
 
 <Note>
-This is enrichment **to the extent the provider's data supports it** — the same guaranteed-versus-best-effort principle as [FOCUS normalization](/data-foundation/focus). Provider data only carries so much definition.
+This is enrichment **to the extent the provider's data supports it** — the same guaranteed-versus-best-effort principle as [FOCUS normalization](/connect-your-data/focus). Provider data only carries so much definition.
 </Note>
 
 ## Step 2 — add definition with telemetry
@@ -75,16 +75,16 @@ Once these measures exist, you can govern them like any other KPI — for exampl
 ## What the data can and can't carry
 
 <Warning>
-Stitcher populates what the data supports and is explicit about what it can't manufacture. Provider data carries definition only so far; telemetry carries it further; definition that isn't present in the source is not invented. This is the same discipline applied to [FOCUS columns](/data-foundation/focus) elsewhere in the model.
+Stitcher populates what the data supports and is explicit about what it can't manufacture. Provider data carries definition only so far; telemetry carries it further; definition that isn't present in the source is not invented. This is the same discipline applied to [FOCUS columns](/connect-your-data/focus) elsewhere in the model.
 </Warning>
 
 ## Next
 
 <CardGroup cols={2}>
-  <Card title="The cost model" icon="layer-group" href="/cost-model/overview">
+  <Card title="The cost model" icon="layer-group" href="/connect-your-data/overview">
     How AI spend sits alongside cloud, SaaS, custom, and contract spend in one model.
   </Card>
-  <Card title="Supported integrations" icon="plug" href="/data-foundation/integrations">
+  <Card title="Supported integrations" icon="plug" href="/connect-your-data/integrations">
     The AI providers available today and how each is connected.
   </Card>
   <Card title="Enrich" icon="user-tag" href="/pipeline/model/enrich">

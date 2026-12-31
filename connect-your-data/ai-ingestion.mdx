@@ -3,7 +3,7 @@ title: "AI-powered ingestion"
 description: "Bring PDF invoices and arbitrary custom cost files into your FOCUS model through chat — Stitcher proposes a mapping you preview and refine, applies custom-trained models for fuzzy values, and can extract intelligence from unstructured data to enrich or even create a cost dataset."
 ---
 
-Not all cost data arrives as a clean export. Vendor invoices — including PDFs — and one-off internal cost files rarely match any standard schema. Stitcher brings them into the model with AI, so you don't wrangle them by hand, and the result lands in the same [FOCUS](/data-foundation/focus) columns as every other source.
+Not all cost data arrives as a clean export. Vendor invoices — including PDFs — and one-off internal cost files rarely match any standard schema. Stitcher brings them into the model with AI, so you don't wrangle them by hand, and the result lands in the same [FOCUS](/connect-your-data/focus) columns as every other source.
 
 ## Bring a file in through chat
 
@@ -76,18 +76,18 @@ The approach is general, not tied to a fixed provider list. It handles arbitrary
 </Info>
 
 <Warning>
-**Already have the vendor's usage feed?** Then the invoice shouldn't add cost on top of it. Mark the invoice's cost source **This cost source is an invoice** and link it from the usage feed: it's kept out of total cost and reconciled against the feed instead. See [Linking usage and invoices](/cost-model/contract-intelligence#linking-usage-and-invoices-so-nothing-double-counts).
+**Already have the vendor's usage feed?** Then the invoice shouldn't add cost on top of it. Mark the invoice's cost source **This cost source is an invoice** and link it from the usage feed: it's kept out of total cost and reconciled against the feed instead. See [Linking usage and invoices](/connect-your-data/contract-intelligence#linking-usage-and-invoices-so-nothing-double-counts).
 </Warning>
 
-Remember the guarantee from [FOCUS](/data-foundation/focus): Stitcher populates what the data supports and does not manufacture definition that isn't there. AI-powered ingestion gets *more* signal out of an unstructured file than a rules-only approach could — but it still maps what's present, rather than inventing what isn't.
+Remember the guarantee from [FOCUS](/connect-your-data/focus): Stitcher populates what the data supports and does not manufacture definition that isn't there. AI-powered ingestion gets *more* signal out of an unstructured file than a rules-only approach could — but it still maps what's present, rather than inventing what isn't.
 
 ## Next
 
 <CardGroup cols={2}>
-  <Card title="FOCUS" icon="layer-group" href="/data-foundation/focus">
+  <Card title="FOCUS" icon="layer-group" href="/connect-your-data/focus">
     The open cost language every ingested source lands in.
   </Card>
-  <Card title="Managing AI spend" icon="robot" href="/cost-model/ai-cost-management">
+  <Card title="Managing AI spend" icon="robot" href="/connect-your-data/ai-cost-management">
     How telemetry adds the feature, team, and customer definition cost data alone can't carry.
   </Card>
 </CardGroup>

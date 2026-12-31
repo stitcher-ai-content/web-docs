@@ -32,6 +32,32 @@ The bill total is fixed; allocation only redistributes it. **Nothing is invented
 <Frame caption="Double-entry allocation: a balancing negation plus recipient allocations net to zero">
   ![Double-entry allocation: a balancing negation plus recipient allocations net to zero](/images/fig-09-double-entry-allocation.png)
 </Frame>
+## What double entry means for reporting
+
+Allocation adds rows rather than editing the original ones. After a rule runs, the dataset holds three kinds of row for the cost it moved:
+
+| Row | Cost | Marked by |
+|---|---|---|
+| The **original** charge, as billed | Positive | `x_AllocationStatusDestination` = `Allocated` |
+| The **negation** that cancels it | The same amount, negative | `x_AllocationStatusDestination` = `Negation` |
+| The **allocations** to each recipient | Positive, summing to the original | `x_AllocationStatusSource` = `Allocations` |
+
+Each row also records the rule that moved it and the ratio applied. That's what keeps totals correct, and it's what reports have to account for:
+
+| If a report… | You see | Do this |
+|---|---|---|
+| Sums every row | The bill total, with shared cost shown on its recipients | Nothing: this is the allocated view |
+| Groups by the shared service | Original and negation net to zero | Expected: the cost now sits with its consumers |
+| Drops negation rows but keeps allocation rows | **Double counting**: the original and its allocations both count | Keep both, or drop both |
+| Wants the view before allocation | Original rows only | Drop rows where `x_AllocationStatusSource` = `Allocations` or `x_AllocationStatusDestination` = `Negation` |
+| Counts rows, or averages per row | Inflated counts and skewed averages, because one charge now spans several rows | Aggregate cost with sums; count resources from the original rows |
+
+<Tip>
+When a number looks doubled or a shared service shows a large negative line, check whether the report includes all three kinds of row together. Most surprises come from filtering one of them out.
+</Tip>
+
+A negation's granularity can differ from the source's (the same, daily, or monthly), and the negation type decides which columns it carries. See [negation types](/reference/allocation-options#negation-types).
+
 ## Multi-level allocations
 
 Real organizations are layered, and allocations chain to match. A shared-services cost is first **attributed** to the shared service (see [Enrich](/pipeline/model/enrich)), then **allocated** to its consumers — and those consumers may themselves be second-level shared services, allocated onward in turn.
@@ -67,6 +93,8 @@ A rule reads like a sentence. You author it in this order:
 </Steps>
 
 ### Distribution strategies
+
+Every rule setting, strategy, and negation type is listed in [Allocation options](/reference/allocation-options).
 
 | Strategy | What it does | When it's relevant |
 |---|---|---|

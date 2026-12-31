@@ -14,7 +14,7 @@ Looking for the hands-on version instead? [How to: Build a cost control](/author
 </Note>
 
 <Note>
-Governance composes on top of [generated artifacts](/pipeline/build/generate-artifacts). You select what to govern by its **artifact group and name** — the same way you select an input when chaining artifacts.
+Governance composes on top of [generated artifacts](/pipeline/build/generate-artifacts). You select what to govern by its **type and name** — the same way you select an input when chaining artifacts.
 </Note>
 
 ## How governance works
@@ -24,7 +24,7 @@ Governance composes on top of [generated artifacts](/pipeline/build/generate-art
     Govern evaluates a generated artifact — a KPI, a derived dataset, or the primary dataset. Build it first in [Generate](/pipeline/build/generate-artifacts).
   </Step>
   <Step title="Create a control group">
-    Point a control group at that artifact by its **artifact group and name**. The group is what you attach conditions to.
+    Point a control group at that artifact by its **type and name**. The control group is what you attach conditions to.
   </Step>
   <Step title="Add conditions">
     Add one or more conditions — the policy tests the artifact must satisfy.
@@ -43,7 +43,7 @@ Governance is clearest on a unit-economics KPI.
     In [Generate](/pipeline/build/generate-artifacts), build a KPI such as **cost per active user** — a unit-economics measure tracked over time.
   </Step>
   <Step title="Govern it with a condition">
-    Create a control group targeting that KPI by its artifact group and name, and add a condition.
+    Create a control group targeting that KPI by its name, and add a condition.
   </Step>
   <Step title="Check it against a threshold">
     The condition checks the KPI against a **defined threshold** — for example, it must stay below a target, or a ratio must hold such as *database cost must be no more than 12% of total IT spend*.
@@ -61,6 +61,8 @@ Generate produces the metric, Govern judges it against policy, and a breach reac
 </Tip>
 
 ## Control types
+
+Every setting, preset, and more example controls are in the [Controls reference](/reference/controls).
 
 Pick the control type by the shape of the question.
 
@@ -82,7 +84,7 @@ For the contract, invoice, usage statement, and budget artifacts, you don't have
 | Usage statement reconciliation | **Usage statement amount variance by percentage** / **by amount**, **Usage statement overdue** | Overstated or understated beyond a tolerance; a statement not received by close |
 | Budget variance | **Budget variance by percentage** / **by amount** | Over budget, more than 10% over, or under |
 
-Anomaly detection and the audit artifacts don't have presets yet. Write a custom control instead, for example to flag a *Higher than usual* anomaly above a set impact, or any line that is *Not invoiced*.
+Anomaly detection and the audit artifacts don't have presets. Write a custom control instead, for example to flag a *Higher than usual* anomaly above a set impact, or any line that is *Not invoiced*.
 
 <Tip>
 Add **preconditions** to a control group to skip it when, for example, the provider has no data yet this month. A skipped group raises no alert, so a late feed doesn't look like a breach.
@@ -119,7 +121,7 @@ Alerts can also trigger **[OpenOps](https://openops.com) hooks** to orchestrate 
   <Card title="Generate artifacts" icon="cubes" href="/pipeline/build/generate-artifacts">
     Build the KPIs and derived datasets that governance evaluates.
   </Card>
-  <Card title="Managing AI spend" icon="robot" href="/cost-model/ai-cost-management">
+  <Card title="Managing AI spend" icon="robot" href="/connect-your-data/ai-cost-management">
     Govern AI unit-economics KPIs the same way once telemetry gives them meaning.
   </Card>
   <Card title="How to: Build a cost control" icon="shield-check" href="/authoring/recipes/build-a-cost-control">

@@ -3,24 +3,13 @@ title: "Contract Intelligence"
 description: "Contract Intelligence treats a signed vendor contract as a first-class cost source: Stitcher parses the PDF into committed spend, term, rates, and discounts, tracks Consumption against the commitment, derives cost when there is no billing feed, and reconciles usage and invoices so nothing is counted twice."
 ---
 
-**Contract Intelligence** treats a signed vendor agreement — a contract PDF — as a first-class source in the [cost model](/cost-model/overview). Stitcher parses the contract into structured datasets (committed spend, term dates, rates, discounts) and models the vendor's **committed liability**: what was committed, how much has been consumed each month, the running balance, and a forward projection.
+**Contract Intelligence** treats a signed vendor agreement — a contract PDF — as a first-class source in the [cost model](/connect-your-data/overview). Stitcher parses the contract into structured datasets (committed spend, term dates, rates, discounts) and models the vendor's **committed liability**: what was committed, how much has been consumed each month, the running balance, and a forward projection.
 
 It answers three questions:
 
 - **How much of the committed spend have we consumed?**
 - **Are we on track to use it before expiry?**
 - **Does the vendor's invoice match what we actually consumed?**
-
-## Contract Intelligence vs Commitment Discounts
-
-"Commitment" is an overloaded word. Stitcher has two separate constructs and names them apart everywhere.
-
-| | **Contract Intelligence** | **Commitment Discounts** |
-|---|---|---|
-| What it is | A signed vendor agreement (a SaaS, data-platform, or API provider) parsed from PDF | Cloud provider discount instruments — Reserved Instances, Savings Plans, Committed Use Discounts |
-| Where the data comes from | The contract PDF, parsed into structured contract datasets | The FOCUS `CommitmentDiscount*` columns already in the billing feed |
-| What you get | Committed-liability curve, Consumption, invoice reconciliation, renewal/expiry | Coverage and utilization against usage |
-| Where it surfaces | The Contract intelligence source and the contract artifacts on this page | The Commitment-coverage report indicator in [Generate](/pipeline/build/generate-artifacts); see [Cloud & SaaS](/cost-model/cloud-and-saas#commitment-discounts) |
 
 ## How a contract becomes a source
 
@@ -100,7 +89,7 @@ Contract artifacts are built in [Generate](/pipeline/build/generate-artifacts) l
   </Accordion>
 </AccordionGroup>
 
-[Budget variance](/pipeline/build/generate-artifacts) and [anomaly detection](/pipeline/build/generate-artifacts) are available as artifact types alongside these.
+[Budget variance](/reference/artifact-types#budget-variance) and [anomaly detection](/reference/artifact-types#anomaly-detection) are available as artifact types alongside these. Every setting is in [Artifact types](/reference/artifact-types).
 
 ## The contracts report in chat
 
@@ -111,39 +100,14 @@ You can also start from the PDF in chat: attach a contract, review the extracted
 <Frame caption="The contracts report, inline in chat.">
   ![The contracts report, inline in chat.](/images/fig-22-contracts-dashboard-chat.png)
 </Frame>
-## The doc-organizer on-ramp
-
-Getting contract and invoice PDFs into a file-based source is a filing job. The **doc-organizer** is a small local utility, delivered as a desktop extension for MCP-supported AI desktop apps, that does the filing for you and hands you the sync command.
-
-<Steps>
-  <Step title="Check status">
-    Confirm the source folder and the destination root the organizer will file into.
-  </Step>
-  <Step title="Scan">
-    The organizer reads each PDF and identifies the **vendor and period from the content**, not the filename.
-  </Step>
-  <Step title="Plan">
-    It proposes a filing plan: `contracts/<vendor>/<year>/<month>/` and `invoices/<vendor>/<year>/<month>/`.
-  </Step>
-  <Step title="Apply">
-    Copies are filed into the plan's folders. The originals are left in place, and the last apply can be undone.
-  </Step>
-  <Step title="Sync">
-    It prints the sync command (for example an S3 sync) that copies the organized folders to the landing bucket your file-based Stitcher connection reads.
-  </Step>
-</Steps>
-
-<Info>
-The doc-organizer works on copies, handles PDFs only, and sends nothing over the network. Once the folders are in your bucket, a Contract intelligence source or a custom cost (PDF) source picks them up on the next run.
-</Info>
 
 ## Next
 
 <CardGroup cols={3}>
-  <Card title="Cloud & SaaS cost management" icon="cloud" href="/cost-model/cloud-and-saas">
-    Commitment Discounts and the usage feeds a contract links to.
+  <Card title="Cloud & SaaS cost management" icon="cloud" href="/connect-your-data/cloud-and-saas">
+    The cloud, data cloud, and SaaS usage feeds a contract links to.
   </Card>
-  <Card title="Custom & internal cost datasets" icon="file-import" href="/cost-model/custom-and-internal">
+  <Card title="Custom & internal cost datasets" icon="file-import" href="/connect-your-data/custom-and-internal">
     PDF invoices and custom cost files.
   </Card>
   <Card title="Generate artifacts" icon="cubes" href="/pipeline/build/generate-artifacts">

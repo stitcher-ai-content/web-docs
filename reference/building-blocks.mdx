@@ -1,0 +1,131 @@
+---
+title: "Building blocks"
+description: "The concepts every pipeline stage shares: scope, conditions, merge behavior, custom columns, column overrides, date ranges and granularity, artifact selection, preconditions, execution rules, configuration versions, and expressions."
+---
+
+The same building blocks recur across the pipeline. Learn them once and they work the same way in every stage that uses them.
+
+| Building block | What it does | Used in |
+|---|---|---|
+| [Sources by name](#sources-and-destinations-by-name) | Refers to a connection by name; credentials stay in the Stitcher Console | Connect, Engage |
+| [Scope](#scope) | Limits which providers or data sources a rule touches | Prepare, Normalize, Enrich, Allocate, Govern |
+| [Conditions](#conditions) | Selects rows with a column test or a SQL expression | Most operators, allocation filters, Generate, Govern |
+| [Merge behavior](#merge-behavior) | Decides how a new or existing column is written | Mapping, Lookup, Compute column, AI assisted mapping |
+| [Custom columns](#custom-columns) | Adds your own `x_` columns alongside FOCUS columns | Every stage that writes columns |
+| [Column overrides](#column-overrides) | Sets a column to a constant or an expression as data is read | Connect, Allocate, Govern |
+| [Date ranges & granularity](#date-ranges-and-granularity) | Sets the period an artifact covers and how it's bucketed | Generate |
+| [Artifact selection](#artifact-selection-by-group-and-name) | Picks an artifact by name, or a set of artifacts by group | Generate, Govern, Engage |
+| [Preconditions](#preconditions) | Skips work when its input isn't ready | Connect, Generate, Govern |
+| [Execution rules](#execution-rules) | Skips a source for a period, or tolerates its failure | Runs |
+| [Configuration versions](#configuration-versions-and-tags) | Ties each cost period to the configuration that produced it | Runs |
+| [Expressions](#expressions) | Derives a value from other columns with SQL-style functions | Every stage |
+
+## Sources and destinations by name
+
+Pipeline configuration refers to every data source and destination **by name**. The location and credentials behind the name live in the Stitcher Console, so no password or key is ever checked into your configuration repository. See [Connections & credentials](/connect-your-data/connections-and-credentials).
+
+## Scope
+
+Scope decides which data a rule runs on. A scope is a list of **entries**; each entry names a **provider** and, optionally, specific **data sources** under it. A row is in scope when it matches any entry. Data sources here are the cost data sources you configured in Connect; business data isn't scoped.
+
+### How the common cases behave
+
+| You set | The rule runs on | When a new data source is added to that provider |
+|---|---|---|
+| No scope, or no entries | Every provider and every data source | Included automatically |
+| A provider, with no data sources named | Every data source of that provider | Included automatically |
+| A provider and named data sources | Only the named data sources | **Not included** until you add it to the entry |
+| Several entries | The union of the entries, for example one named Google Cloud data source plus every AWS data source | Follows the rule for its own entry |
+
+<Tip>
+Name data sources only when a rule must not touch the provider's other sources. Scoping by provider keeps a rule working as you add sources.
+</Tip>
+
+Every entry must name a provider. Scopes include what they list; excluding a provider or data source isn't available.
+
+### How scope changes through the pipeline
+
+Data is combined as it moves through the pipeline, so the unit you can scope by gets coarser, and from Generate onward artifacts take its place.
+
+| Stage | Data is processed | You select by |
+|---|---|---|
+| Prepare, Normalize, Enrich | Per data source | Provider and data sources |
+| Allocate, billing-account level | Per data source, within one billing account | Provider and data sources |
+| Allocate, provider level | All of one provider's data sources together | Provider only |
+| Allocate, cross-provider level | The whole cost dataset | No scope: narrow the rows with the rule's cost-selection filters |
+| Generate | Per artifact | The input artifact's **name** |
+| Govern | Per artifact | The source artifact's type and **name**; a control group on the primary dataset can also take a scope |
+| Engage | Per artifact | An artifact **group**, or one artifact's **name** |
+
+The predefined AWS EKS/ECS split cost rule fixes its provider to AWS; you can still name AWS data sources.
+
+## Conditions
+
+A condition selects rows. There are two kinds:
+
+| Kind | How it's written | Example |
+|---|---|---|
+| **Simple** | A column, an operator, and a value. Operators: `=`, `!=`, `>`, `<`, `>=`, `<=`, `is null`, `is not null` | `ServiceCategory = Compute` |
+| **SQL** | A SQL predicate, validated when the configuration loads | `ServiceName LIKE 'Amazon%' AND x_team IS NULL` |
+
+Where an operator takes several conditions, it says whether they combine with AND, combine with OR, or are evaluated in order. A Mapping, for example, uses the first condition that matches.
+
+## Merge behavior
+
+When an operator writes a column, merge behavior decides what happens if the column already exists:
+
+| Option | Behavior |
+|---|---|
+| **Add** | Creates a new column. Fails if the column already exists. |
+| **Update if empty** | Creates the column, or fills only the values that are empty. |
+| **Overwrite** | Replaces every value in the column. |
+
+## Custom columns
+
+Your own columns sit alongside the FOCUS columns and must start with `x_`, as the FOCUS specification requires, for example `x_team` or `x_cost_center`. Once created, a custom column is available to every later stage. FOCUS columns are protected: you can update their values, but you can't remove them.
+
+## Column overrides
+
+A column override adds a column, or replaces one, with a constant or an expression as a dataset is read in. Cost sources use overrides in Connect. Allocation rules and Govern source artifacts use them to adjust rows before they're processed.
+
+## Date ranges and granularity
+
+Indicators and other artifacts that roll cost up over time take a date range and a granularity.
+
+| Setting | Options |
+|---|---|
+| **Date range** | All available past data, a specific range, the same month, the same quarter, or the same year as the run, each with an optional forecast horizon |
+| **Granularity** | Daily, Weekly, Monthly (with a start day from 1 to 28 for a business month), Quarterly (with a start date), or Yearly (with a fiscal start date) |
+
+## Artifact selection by group and name
+
+From Generate onward, artifacts play the role that providers and data sources play earlier. Every artifact has a **name** and belongs to a **group**, both assigned when you create it.
+
+| To | You give |
+|---|---|
+| Build one artifact from another in [Generate](/pipeline/build/generate-artifacts) | The input artifact's name |
+| Point a control group at an artifact in [Govern](/pipeline/build/govern) | The artifact's type and name |
+| Send output to a destination in [Engage](/pipeline/engage) | A group, to send every artifact in it, or one artifact's name |
+
+Use groups to collect artifacts that travel together, such as all of your KPIs or all of your chargeback tables, so a new artifact added to the group is delivered without changing the Engage configuration.
+
+## Preconditions
+
+A precondition is a cheap, deterministic check, with no AI involved, that stops work on input that isn't ready.
+
+| Where | Precondition | Effect when it fails |
+|---|---|---|
+| A data source in Connect | **Data exists**, **Daily coverage**, **SQL aggregate**. See [Connect options](/reference/connect-options#preconditions). | The run stops before it produces partial output |
+| An artifact in Generate, or a control group in Govern | **Provider has data**, **Data connection has data** | The artifact or control group is skipped, so a late feed doesn't raise a false alert |
+
+## Execution rules
+
+An execution rule tells runs to **Skip extraction** for a source (don't read it at all) or **Skip on error** (try it, and carry on if it fails) for a window of periods. See [Execution rules](/operating/execution-rules).
+
+## Configuration versions and tags
+
+Your configuration lives in a version-controlled repository. A **tag** assigns a configuration version to the cost periods it applies to, so a past month reruns with exactly the configuration that produced it. See [Version control](/authoring/version-control).
+
+## Expressions
+
+Wherever a value can be derived from other columns, the same expression language applies: a Compute column or Mapping in Enrich, a SQL function in Normalize, a calculation in Generate, a condition in Govern. See [Expressions](/authoring/value-inputs/expressions) and the [Function reference](/reference/function-reference).

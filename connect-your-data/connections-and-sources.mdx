@@ -1,0 +1,114 @@
+---
+title: "Data connections & data sources"
+description: "How a data connection in the Stitcher Console becomes a data source in the Stitcher Editor: single-purpose and shared, multi-purpose connections, the kinds of dataset, and what Stitcher can connect to."
+---
+
+Everything Stitcher does starts with getting data in and ends with sending curated output back out. Both directions start from a data connection.
+
+## From data connection to data source
+
+Bringing data in takes two steps, in two places:
+
+<Steps>
+  <Step title="Create a data connection, in the Stitcher Console">
+    A **data connection** records where data lives and the credentials to reach it. Stitcher validates it when you save it, and stores the credentials so they never enter your configuration repository.
+  </Step>
+  <Step title="Build a data source from it, in the Stitcher Editor">
+    Under **Connect**, add a source on the **Cost data** or **Business data** page and pick the connection by name. The source is what your pipeline reads on each run.
+  </Step>
+</Steps>
+
+A connection comes in one of two kinds, and the source's side panel has a switch for each:
+
+| | **Single-purpose connection** | **Shared, multi-purpose connection** |
+|---|---|---|
+| What it holds | Location, credentials, **and** the dataset: one specific export, table, or API | Location and credentials only, with no dataset attached |
+| Typical use | A provider-managed feed: AWS CUR, Snowflake organization usage, a SaaS or AI provider's usage API | A storage bucket or warehouse where you keep several files or tables: vendor invoices, custom cost files, business data |
+| Sources built from it | One. It already knows its data's shape, so picking it by name is all the source needs | As many as you need. Each source adds what's specific to it: for files, the format, folder, date in the path, and file name ending; for a table, the table and date column. A cost source also names its provider and schema (FOCUS or custom) |
+| Cost or business | Usually cost; a Snowflake connection can also serve business data | Either, chosen per source |
+
+A **destination**, where Engage delivers output, is always a single-purpose connection with its dataset attached.
+
+<Note>
+Under the hood, every connection pairs a **dataset** (what the data is: an AWS cost and usage export, an OpenAI usage dataset, a vendor invoice, a headcount file) with a **connector** (how Stitcher reaches it: file or blob storage, a database, or a provider API). You choose these when you create a connection; the [integrations catalog](/connect-your-data/integrations) lists every pairing available.
+</Note>
+
+## Kinds of dataset
+
+<AccordionGroup>
+  <Accordion title="Cost datasets" icon="file-invoice-dollar">
+    Spend itself — cloud, SaaS, AI, vendor invoices, and internal IT. These are normalized to [FOCUS](/connect-your-data/focus), the open cost language.
+  </Accordion>
+  <Accordion title="Business datasets" icon="sitemap">
+    The context that makes spend meaningful — ownership, teams, cost centers, headcount, revenue, budgets. You use them later to enrich cost, drive allocation, and measure KPIs. See [Business data](/connect-your-data/business-data).
+  </Accordion>
+  <Accordion title="Reference / feature data" icon="chart-line">
+    Business series such as headcount or customer count over time. Brought in to improve forecasts beyond historical cost alone.
+  </Accordion>
+</AccordionGroup>
+
+Most data is **structured** — Parquet, CSV, or database tables. Stitcher also ingests **unstructured** data, principally **PDF** invoices, which it maps into the cost model with AI. See [AI-powered ingestion](/connect-your-data/ai-ingestion). If you also have the vendor's usage feed, link the invoice to the feed so it's reconciled rather than counted twice — see [Linking usage and invoices](/connect-your-data/contract-intelligence#linking-usage-and-invoices-so-nothing-double-counts).
+
+## A shared, multi-purpose source connection
+
+**Set up access once, use it for many datasets.** Grant Stitcher access to a storage bucket or warehouse one time, then read as many cost and business datasets from it as you need, each from its own folder or table, without new credentials or new access grants for each one.
+
+You don't re-enter connection details every time you add a source. A **shared, multi-purpose source connection** holds only the reusable parts of an integration — the credentials and the location of a system — with no dataset attached. You define it once in the Stitcher Console, then craft as many data sources from it as you need in the Stitcher Editor — each one a **cost** or a **business** source.
+
+<Steps>
+  <Step title="Define the shared connection once">
+    Enter the location and credentials for a system — a storage bucket or account, a warehouse — in the Stitcher Console. No dataset is attached; Stitcher validates the credentials and location. See [Connections & credentials](/connect-your-data/connections-and-credentials).
+  </Step>
+  <Step title="Add a cost or business source">
+    In the editor, add the source on the **Cost data** or **Business data** page. A **cost** source is spend that Stitcher normalizes to FOCUS. A **business** source is context — ownership, teams, budgets — joined to cost later. The shared connection is the same either way.
+  </Step>
+  <Step title="Point it at the shared connection">
+    In the source's side panel, choose **Shared, multi-purpose connection** and pick the connection. You add only what is specific to this source — for files, the format, the folder, the date in the path, and the file name ending; for a database, the table and date column.
+  </Step>
+  <Step title="For a cost source, choose the provider">
+    A cost source also names its **provider** and its schema — FOCUS or custom — so Stitcher knows how to normalize it. A business source needs neither.
+  </Step>
+</Steps>
+
+**One connection, many purposes.** The same shared connection to a storage account can back vendor invoice files in one folder and a headcount file in another; the same warehouse connection can back a FOCUS-format cost table and a cost-center table. A shared connection reads FOCUS-format or custom cost files and tables — a provider-managed export such as AWS CUR, Snowflake organization usage, or a provider API needs a dedicated, single-purpose connection. Shared connections are for sources — a destination is always a dedicated connection with its dataset attached.
+
+<Frame caption="From one shared, multi-purpose source connection, craft as many cost or business data sources as you need">
+  ![From one shared, multi-purpose source connection, craft as many cost or business data sources as you need](/images/fig-06-base-connection-to-source.png)
+</Frame>
+
+<Tip>
+Credentials never live in your configuration repository — only the connection's *name* is referenced from the model. The full reasoning, and how validation works, is in [Connections & credentials](/connect-your-data/connections-and-credentials).
+</Tip>
+
+## What you can connect
+
+Stitcher is best understood by **retrieval family** rather than a connector-by-connector list. The table shows the breadth — which providers are covered, an example dataset for each, and how the data is retrieved. The named catalog, with what each provider ingests and how you set up access, is on [Supported integrations](/connect-your-data/integrations).
+
+| Provider(s) | Example dataset | How it's retrieved |
+|---|---|---|
+| AWS | Cost & Usage (CUR, CUR 2.0), FOCUS export | File / blob storage (S3) |
+| Azure | FOCUS export, MCA billing export | File / blob storage (Azure Storage) |
+| Google Cloud | Billing export, FOCUS billing export | Database (BigQuery) or blob (GCS) |
+| Snowflake | Organization usage & cost | Database |
+| Databricks | Usage report | Database |
+| OpenAI · Anthropic / Claude · Twilio · MongoDB Atlas · Elastic Cloud · Confluent Cloud | Usage & cost | Provider API |
+| Any vendor | Invoice / custom cost (including PDF) | File / blob storage |
+| Internal teams | Business data (ownership, headcount, budgets) | File / blob storage, database, or in-repo |
+
+<Note>
+New providers are added without changing the model — a source is always a dataset plus a connector in one of the three families above. For arbitrary vendors (cloud, SaaS, or non-IT) and for PDFs, see [AI-powered ingestion](/connect-your-data/ai-ingestion).
+</Note>
+
+## Next
+
+<CardGroup cols={3}>
+  <Card title="Supported integrations" icon="list-check" href="/connect-your-data/integrations">
+    The full provider catalog and how to set up access for each family.
+  </Card>
+  <Card title="Connections & credentials" icon="key" href="/connect-your-data/connections-and-credentials">
+    Define a connection safely and validate it before use.
+  </Card>
+  <Card title="FOCUS" icon="layer-group" href="/connect-your-data/focus">
+    The open cost language every source is normalized into.
+  </Card>
+</CardGroup>

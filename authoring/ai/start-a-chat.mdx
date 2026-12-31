@@ -1,0 +1,54 @@
+---
+title: "Start a chat"
+description: "Open a new chat in the Stitcher Editor, frame it by stage or start from a use case, and find past conversations for the branch you have open."
+---
+
+The chat lives in the Stitcher Editor, beside the configuration you're editing. You need to be signed in; see [Set up the editor](/authoring/set-up-the-editor).
+
+## Open a new chat
+
+<Steps>
+  <Step title="Choose New chat">
+    In the Stitcher sidebar, choose **New chat** in the **Chats** section. The chat opens on its start page, **What should we work on?**
+  </Step>
+  <Step title="Say what you want">
+    Start in one of three ways:
+
+    | Way to start | When to use it |
+    |---|---|
+    | **Type a message** | You know what you want: *"Build a lookup based on a business dataset to attribute cost by account IDs."* |
+    | **Pick a stage** (Connect, Model, Build, or Engage) | Frame the conversation around one part of the pipeline before you type |
+    | **Start from a use case** | Pick a ready-made prompt under **Or start from a use case**. See [Chat use cases](/authoring/ai/use-cases). |
+  </Step>
+  <Step title="Review the plan">
+    For anything beyond a question, the assistant proposes a plan and waits for your approval before it acts. Changed files come back with **Preview** and **Create file**, so nothing is written until you choose.
+  </Step>
+</Steps>
+
+## Write a good prompt
+
+| Include | Example |
+|---|---|
+| The outcome you want | *"Attribute cloud spend to the teams that use it"* |
+| The data to use, by name | *"…using the `account_owners` business dataset"* |
+| The column or measure | *"…based on EffectiveCost"* |
+| The breakdown | *"…by team and cost center"* |
+
+The assistant sees your configuration and your data's columns, so you can refer to sources, columns, and artifacts by name.
+
+## Past chats
+
+The sidebar's **Chats** section lists the conversations for the branch you have open, grouped by day. You can reopen, rename, or delete a chat there.
+
+Changing branch starts a fresh conversation, so the assistant never reasons about a branch you've left. Your edits that aren't committed yet are included by default; a setting turns this off. See [what it sees](/authoring/ai/overview#it-sees-your-work-in-progress).
+
+## Next
+
+<CardGroup cols={2}>
+  <Card title="Chat use cases" icon="list-check" href="/authoring/ai/use-cases">
+    Every ready-made use case and the prompt behind it.
+  </Card>
+  <Card title="Saved prompts" icon="bookmark" href="/authoring/ai/saved-prompts">
+    Keep prompts you reuse and run them in one click.
+  </Card>
+</CardGroup>

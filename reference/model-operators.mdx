@@ -1,0 +1,90 @@
+---
+title: "Prepare & Enrich operators"
+description: "Every operator available in Prepare and Enrich: Mapping, Lookup, Unpack object value, Unpack JSON value, Compute column, Filter rows, Remove columns, Simulate periodic cost, and AI assisted mapping."
+---
+
+[Prepare](/pipeline/model/prepare) and [Enrich](/pipeline/model/enrich) share one set of operators. Prepare runs them on the raw columns before normalization; Enrich runs them on FOCUS columns afterwards. Two operators depend on FOCUS columns and run only in Enrich.
+
+| Operator | Prepare | Enrich | In one line |
+|---|---|---|---|
+| [Mapping](#mapping) | ✓ | ✓ | Set a column from ordered conditions |
+| [Lookup](#lookup) | ✓ | ✓ | Join columns in from a business dataset |
+| [Unpack object value](#unpack-object-value) | ✓ | ✓ | Turn keys of a map field into columns |
+| [Unpack JSON value](#unpack-json-value) | ✓ | ✓ | Turn keys of a JSON text field into columns |
+| [Compute column](#compute-column) | ✓ | ✓ | Set a column to a value, a column, or an expression |
+| [Filter rows](#filter-rows) | ✓ | ✓ | Keep or remove matching rows |
+| [Remove columns](#remove-columns) | ✓ | ✓ | Drop non-FOCUS columns |
+| [Simulate periodic cost](#simulate-periodic-cost) | | ✓ | Accrue a late-billed charge during the month |
+| [AI assisted mapping](#ai-assisted-mapping) | | ✓ | Collapse messy values into canonical ones |
+
+Every operator takes a name and a [scope](/reference/building-blocks#scope). Operators that write a column also take a [merge behavior](/reference/building-blocks#merge-behavior).
+
+## Mapping
+
+Adds a column, or updates its values, from an **ordered list of conditions**. Each condition sets a value; the first one that matches a row wins. Rows that match none get the **default value**, so no row is left without one.
+
+| Setting | What it does |
+|---|---|
+| Column | The column to write: a FOCUS column or a custom `x_` column |
+| Conditions | Ordered [conditions](/reference/building-blocks#conditions), each with the value to set |
+| Default value | The value for rows that match no condition |
+
+Use it to derive `x_team` or `x_cost_center` from rules on values already in the data.
+
+## Lookup
+
+Merges columns from a **business dataset** into the cost data by matching values in one or more join columns.
+
+| Setting | What it does |
+|---|---|
+| Business dataset | The [business data](/connect-your-data/business-data) source to join |
+| Join columns | The columns to match on |
+| Import columns | The columns to bring in, optionally renamed |
+| Duplicate matches | **Error**, use the **First** match, or use the **Last** match |
+| Default value | The value for rows with no match |
+
+Use it to attribute resources to owners from an ownership table. See [How to: Attribute cost](/authoring/recipes/attribute-cost).
+
+## Unpack object value
+
+Extracts keys from an object or map field into new columns, **By key** (one named key), **By keys** (a list of named keys), or **By pattern** (every key matching a regular expression). Use it to flatten provider tags or labels.
+
+## Unpack JSON value
+
+The same as Unpack object value, for a JSON value stored as text.
+
+## Compute column
+
+Sets a column to a **static value**, a **column reference**, or an **expression** derived at run time with SQL-style functions. See [Expressions](/authoring/value-inputs/expressions) and the [Function reference](/reference/function-reference).
+
+## Filter rows
+
+**Include** or **Exclude** rows that match one or more conditions. Conditions combine with OR: a row matching any of them is kept or removed. Use it to drop test namespaces or rows that aren't billable.
+
+## Remove columns
+
+Drops columns you don't need. Only non-FOCUS columns can be removed; FOCUS columns are protected. Choose whether a column missing from the data is skipped or raises an error.
+
+## Simulate periodic cost
+
+*Enrich only.* Accrues a charge that is billed late or periodically, so it shows up during the month instead of as a surprise at the end.
+
+| Setting | What it does |
+|---|---|
+| Filters | Select the rows of the periodic charge |
+| Simulation source | **Previous month** |
+| Projection | **Fixed**, with a factor |
+
+When the month has no actual rows for the charge yet, the operator adds a simulated row based on the previous month's actuals, scaled to the run day and the factor. Once the actual charge lands, it replaces the simulation automatically. One simulation applies per data source.
+
+## AI assisted mapping
+
+*Enrich only.* Trains a small mapping model at run time from a Markdown instructions file and applies it to collapse inconsistent variants into one canonical value, for example vendor, region, or service names.
+
+| Setting | What it does |
+|---|---|
+| Model | A built-in model (**Vendor mapping**, **Region mapping**, or **Service mapping**), your own additions file, or both |
+| Source and target columns | The column to read and the column to write |
+| Constrained | Whether output is limited to the known canonical values |
+| Minimum accuracy | The accuracy the model must reach before it's applied (default 0.95) |
+| Fallback | What to write for values the model doesn't recognize |

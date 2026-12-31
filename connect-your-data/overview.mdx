@@ -1,0 +1,86 @@
+---
+title: "Connect your data"
+sidebarTitle: "The cost model"
+description: "Bring cost, business, and telemetry data into one FOCUS-normalized cost model: cloud, SaaS, AI, contracts, and internal spend, with the business context that attributes it."
+---
+
+Stitcher models the **total cost of technology**, and everything starts with connecting your data. Cloud bills, SaaS and API usage, AI-provider spend, internal and custom cost, and signed vendor contracts all land in **one cost model**, normalized to [FOCUS](/connect-your-data/focus). A team's cost is the sum of everything it consumes across every kind of spend — not one provider's bill in isolation.
+
+<Frame caption="One cost model: cloud, SaaS, AI, custom, and contract spend, built from cost, business, and telemetry data, normalized to FOCUS.">
+  ![One cost model: cloud, SaaS, AI, custom, and contract spend, built from cost, business, and telemetry data, normalized to FOCUS.](/images/fig-20-cost-model-overview.png)
+</Frame>
+## Three inputs build the model
+
+<CardGroup cols={3}>
+  <Card title="Cost data" icon="file-invoice-dollar">
+    Cloud billing exports, SaaS/API usage feeds, AI-provider cost and usage, custom cost files, PDF invoices, and parsed contracts. Every row is normalized to FOCUS.
+  </Card>
+  <Card title="Business data" icon="sitemap">
+    Ownership, teams, cost centers, headcount, revenue, budgets. The context that attributes spend, drives allocation, and gives KPIs a denominator. See [Business data](/connect-your-data/business-data).
+  </Card>
+  <Card title="Telemetry" icon="wave-square">
+    Usage emitted by your own applications — used primarily for [AI cost management](/connect-your-data/ai-cost-management): token- and trace-level AI usage that a bill cannot carry, revealing which feature, team, or customer drove the spend.
+  </Card>
+</CardGroup>
+
+Every input flows through the same [pipeline](/pipeline/overview): **Connect → Model → Build → Engage**. A source is normalized to FOCUS, [attributed and allocated](/pipeline/model/allocate), built into [artifacts](/pipeline/build/generate-artifacts), [governed](/pipeline/build/govern), and delivered. Nothing about the pipeline changes because a source is a contract rather than a cloud bill.
+
+## Why one model rather than five
+
+| Because spend shares one model… | …you get |
+|---|---|
+| Every row carries the same FOCUS columns | Costs that are **comparable across providers** |
+| Allocation rules see every kind of spend | A SaaS invoice and cloud compute both land on `team-platform` and reconcile to the same total |
+| Artifacts are built over the whole model | **One chargeback, one forecast base, one set of KPIs** spanning cloud, SaaS, AI, and contracts |
+
+<Note>
+Each source is populated to the extent its data supports — the guaranteed-versus-best-effort discipline described in [FOCUS](/connect-your-data/focus). Stitcher does not manufacture definition that isn't present in the source.
+</Note>
+
+## In this section
+
+<CardGroup cols={2}>
+  <Card title="Data connections & data sources" icon="table" href="/connect-your-data/connections-and-sources">
+    How a connection in the Stitcher Console becomes a source in the Stitcher Editor, single-purpose or shared.
+  </Card>
+  <Card title="Connections & credentials" icon="key" href="/connect-your-data/connections-and-credentials">
+    Define a connection safely and validate it before use.
+  </Card>
+  <Card title="Stage your data in storage you own" icon="shield-halved" href="/connect-your-data/staging">
+    One bucket, read-only access, and no network openings into your systems.
+  </Card>
+  <Card title="Business data" icon="sitemap" href="/connect-your-data/business-data">
+    Ownership, headcount, revenue, and budgets, and how each one feeds the model.
+  </Card>
+</CardGroup>
+
+### Cost data
+
+<CardGroup cols={2}>
+  <Card title="Cloud & SaaS cost management" icon="cloud" href="/connect-your-data/cloud-and-saas">
+    Cloud billing providers, data clouds, SaaS/API providers, Commitment Discounts, and EKS/ECS split cost.
+  </Card>
+  <Card title="AI cost management" icon="microchip" href="/connect-your-data/ai-cost-management">
+    AI-provider cost enriched from provider APIs, then joined to telemetry for feature, team, and customer definition.
+  </Card>
+  <Card title="Contract Intelligence" icon="file-contract" href="/connect-your-data/contract-intelligence">
+    Signed vendor contracts as a source of committed spend, Consumption tracking, and invoice reconciliation.
+  </Card>
+  <Card title="Custom & internal cost" icon="file-import" href="/connect-your-data/custom-and-internal">
+    Internal IT and vendors without a dedicated connector, as custom cost files or PDF invoices.
+  </Card>
+</CardGroup>
+
+### Standards and catalog
+
+<CardGroup cols={3}>
+  <Card title="FOCUS" icon="layer-group" href="/connect-your-data/focus">
+    The open cost language every source is normalized into.
+  </Card>
+  <Card title="AI-powered ingestion" icon="wand-magic-sparkles" href="/connect-your-data/ai-ingestion">
+    Map a PDF invoice or unfamiliar file into FOCUS with AI.
+  </Card>
+  <Card title="Supported integrations" icon="plug" href="/connect-your-data/integrations">
+    Every provider, dataset, and connector available today.
+  </Card>
+</CardGroup>

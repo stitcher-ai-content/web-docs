@@ -38,7 +38,7 @@ A pipeline is a set of **configurations** — one or more per stage. You author 
   </Card>
 </CardGroup>
 
-Configurations are kept in a version-controlled repository — see [Authoring & version control](/authoring/overview). Each one refers to its data **sources and destinations by name**; the credentials themselves live in the web app, never in the repository (see [Connections & credentials](/data-foundation/connections-and-credentials)).
+Configurations are kept in a version-controlled repository — see [Authoring & version control](/authoring/overview). Each one refers to its data **sources and destinations by name**; the credentials themselves live in the Stitcher Console, never in the repository (see [Connections & credentials](/connect-your-data/connections-and-credentials)).
 
 <Note>
 **Order is honored where it matters.** Within a stage, configurations run in a defined order you control. This matters most in **Enrich** — where a lookup may depend on a column an earlier mapping created — and in **Allocate**, where a multi-level chain must run from the top down.
@@ -46,16 +46,7 @@ Configurations are kept in a version-controlled repository — see [Authoring & 
 
 ## Building blocks shared across stages
 
-The same handful of concepts recurs across operators.
-
-| Building block | What it does |
-|---|---|
-| **Scope** | Limits which providers or data sources a rule touches — include or exclude. |
-| **Conditions** | Simple column tests (`=`, `!=`, `>`, `<`, `is null`, …) or a SQL expression. |
-| **Merge behavior** | How a new column is written: **add** (new column, fail if it exists), **update-if-empty** (fill only blank values), or **overwrite**. |
-| **Custom columns** | Your own fields, named with an `x_` prefix, available to every later stage. |
-| **Column overrides** | Set or override a column with a constant or an expression as a dataset is read in (used in Allocate and Govern). |
-| **Execution rules** | Operational guards such as **skip extraction** or **skip-on-error**. |
+The same concepts recur across every stage: **scope**, **conditions**, **merge behavior**, **custom columns**, **column overrides**, **date ranges and granularity**, **artifact selection by group and name**, **preconditions**, **execution rules**, and **configuration versions**. Each is described once in [Building blocks](/reference/building-blocks).
 
 <Info>
 **One expression and transformation language across stages.** Deriving a value from other columns looks the same everywhere — a **Compute column** or **Mapping** in [Enrich](/pipeline/model/enrich), value mapping in **Normalize**, calculations and aggregations in **Generate**, and conditions in **Govern**. The Build phase adds **aggregation** on top — sum, average, percentiles (p50/p75/p90), median, distinct count, and more — to roll detailed cost up into new artifacts.

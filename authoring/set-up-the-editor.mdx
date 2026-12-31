@@ -3,17 +3,17 @@ title: "Set up the Stitcher Editor"
 description: "Where the Stitcher Editor runs, how sign-in works, and how it chooses your environment from the open repository — including what happens when none or several are linked, and how to switch."
 ---
 
-The **Stitcher Editor** is a VS Code extension. It runs in VS Code for the Web — the tab the web app opens for you — or in desktop VS Code, and it signs you in with the same identity you use for the web app. This page goes deeper than the one-time setup on where it runs, how sign-in behaves, and how an environment is chosen.
+The **Stitcher Editor** is a VS Code extension. It runs in VS Code for the Web — the tab the Stitcher Console opens for you — or in desktop VS Code, and it signs you in with the same identity you use for the Stitcher Console. This page goes deeper than the one-time setup on where it runs, how sign-in behaves, and how an environment is chosen.
 
 <Info>
-Getting a Stitcher account, GitHub access to your configuration repository, and opening the editor from the web app are covered step by step — with screenshots — in [How to access Stitcher](/getting-started/access-stitcherai). Do that first if you haven't.
+Getting a Stitcher account, GitHub access to your configuration repository, and opening the editor from the Stitcher Console are covered step by step — with screenshots — in [How to access Stitcher](/getting-started/access-stitcherai). Do that first if you haven't.
 </Info>
 
 ## Where the editor runs
 
 <CardGroup cols={2}>
   <Card title="VS Code for the Web (default)" icon="globe">
-    In the web app, open **Pipelines**, click the **GitHub icon** for your pipeline, and choose **Edit pipeline configuration**. A browser tab opens VS Code already pointed at your repository. Install the editor there — nothing on your machine.
+    In the Stitcher Console, open **Pipelines**, click the **GitHub icon** for your pipeline, and choose **Edit pipeline configuration**. A browser tab opens VS Code already pointed at your repository. Install the editor there — nothing on your machine.
   </Card>
   <Card title="Desktop VS Code" icon="laptop-code">
     Install the [Stitcher Editor](https://marketplace.visualstudio.com/items?itemName=StitcherAIInc.stitcherai-editor) from the **VS Code Marketplace** — search **Stitcher** in the Extensions view — then open a clone of your configuration repository.
@@ -39,7 +39,7 @@ The editor checks for newer versions of itself and shows a banner when one is av
 
   </Step>
   <Step title="Sign in in the browser">
-    A browser tab opens the Stitcher sign-in page. Use **the same identity as the web app** — your Stitcher account, or your corporate identity if your organization uses single sign-on. The first time, confirm the prompt to **trust the domain**.
+    A browser tab opens the Stitcher sign-in page. Use **the same identity as the Stitcher Console** — your Stitcher account, or your corporate identity if your organization uses single sign-on. The first time, confirm the prompt to **trust the domain**.
   </Step>
   <Step title="Return to VS Code">
     The browser hands control back to VS Code. The account area shows you're signed in, and your pipeline metadata loads.
@@ -49,7 +49,7 @@ The editor checks for newer versions of itself and shows a banner when one is av
 To sign out, open the account menu at the bottom of the sidebar and choose **Sign out**. Signing out returns the editor to a plain text view of the repository — the schema browser, autocomplete, and AI chat need a signed-in session.
 
 <Info>
-Editor sessions last up to 12 hours, and end sooner after 12 hours idle; you're asked to sign in again after that. Signing out of the web app also signs out the editor sessions you started from that browser — the sidebar then reads *"Not authorized on this pipeline… Sign out, then sign in again."*
+Editor sessions last up to 12 hours, and end sooner after 12 hours idle; you're asked to sign in again after that. Signing out of the Stitcher Console also signs out the editor sessions you started from that browser — the sidebar then reads *"Not authorized on this pipeline… Sign out, then sign in again."*
 </Info>
 
 ## How the editor chooses your environment
@@ -66,7 +66,7 @@ The editor doesn't ask you to pick an environment when you sign in. It looks at 
 The reason also stays visible in the sidebar's account area until you resolve it.
 
 <Note>
-Not signed in? Confirm you opened the right repository, then check the environment's pipeline settings in the web app — an administrator links a repository to an environment there. See [Access & administration](/security/access-and-administration).
+Not signed in? Confirm you opened the right repository, then check the environment's pipeline settings in the Stitcher Console — an administrator links a repository to an environment there. See [Access & administration](/security/access-and-administration).
 </Note>
 
 ## Switch environment
@@ -89,7 +89,7 @@ If none of these appear, confirm the repository is still the open folder, then s
   <Card title="Explore your data" icon="sitemap" href="/authoring/explore-your-data">
     Open the schema browser and see what data you have at every stage.
   </Card>
-  <Card title="AI chat" icon="comments" href="/authoring/ai-chat">
+  <Card title="AI chat" icon="comments" href="/authoring/ai/overview">
     Start from a ready-made prompt on the start page.
   </Card>
 </CardGroup>

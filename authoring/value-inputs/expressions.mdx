@@ -3,7 +3,7 @@ title: "Expressions"
 description: "How to write an expression, what it returns, and the behaviour to know about."
 ---
 
-An **Expression** value computes a result for every row from that row's own columns. Choose **Expression** in any [value input](/authoring/value-inputs/overview) and type a SQL expression in the box beside it. Every operator and function in the [function reference](/authoring/value-inputs/function-reference) works anywhere the **Expression** option appears.
+An **Expression** value computes a result for every row from that row's own columns. Choose **Expression** in any [value input](/authoring/value-inputs/overview) and type a SQL expression in the box beside it. Every operator and function in the [function reference](/reference/function-reference) works anywhere the **Expression** option appears.
 
 <Tip>
 Autocomplete suggests the columns available at the stage you're editing, so you can pick column names instead of typing them. See [Forms and autocomplete](/authoring/forms-and-autocomplete).
@@ -22,7 +22,7 @@ Autocomplete suggests the columns available at the stage you're editing, so you 
 | An empty value | `NULL` | `NULLIF(x_env, 'n/a')` |
 | A date | `DATE '…'` | `DATE '2024-01-01'` |
 
-For operators such as `+`, `=`, `AND`, and `LIKE`, see [Operators](/authoring/value-inputs/function-reference#operators).
+For operators such as `+`, `=`, `AND`, and `LIKE`, see [Operators](/reference/function-reference#operators).
 
 ## What an expression returns
 
@@ -36,7 +36,7 @@ The column holds whatever the expression returns, so the last function decides i
 | `DATE(x_usage_date, '%Y%m%d')` | A date |
 | `CAST(ConsumedQuantity AS DOUBLE)` | A number, converted from text |
 
-To make sure a column gets the type you need, such as a whole-number join key or a number from a text field, finish with `CAST`. See [Changing types](/authoring/value-inputs/function-reference#changing-types).
+To make sure a column gets the type you need, such as a whole-number join key or a number from a text field, finish with `CAST`. See [Changing types](/reference/function-reference#changing-types).
 
 ## Row-level values, aggregation in Generate
 
@@ -45,7 +45,7 @@ Value inputs and expressions work at the **row level**: each row's value is comp
 | You want | Where it's done |
 | --- | --- |
 | A value computed from a row's columns, such as a net cost or a key built from tags | An **expression** in any value input |
-| To combine columns within a row, such as two cost columns or the larger of two | An expression with `+`, `GREATEST`, or `LEAST`. See [Combine columns on a row](/authoring/value-inputs/function-reference#numbers) |
+| To combine columns within a row, such as two cost columns or the larger of two | An expression with `+`, `GREATEST`, or `LEAST`. See [Combine columns on a row](/reference/function-reference#numbers) |
 | A metric aggregated over time, such as effective cost by team per month, or an average, percentile, or distinct count | An **Indicator** in [Generate](/pipeline/build/generate-artifacts) |
 | A custom rollup or report over the primary dataset or a subset, such as a chargeback or cost per tenant | A **derived dataset** in [Generate](/pipeline/build/generate-artifacts) |
 | To spread a shared cost across teams by their share of a metric | A distribution strategy in [Allocate](/pipeline/model/allocate) |
@@ -94,7 +94,7 @@ A few functions have a row-level equivalent that works in every value input:
 ## Next
 
 <CardGroup cols={2}>
-  <Card title="Function reference" icon="book" href="/authoring/value-inputs/function-reference">
+  <Card title="Function reference" icon="book" href="/reference/function-reference">
     Every operator and function by category, with an example and its result.
   </Card>
   <Card title="Value inputs" icon="sliders" href="/authoring/value-inputs/overview">
