@@ -1,0 +1,49 @@
+---
+title: "Normalize functions"
+description: "The transform functions Normalize uses to map a source column into each FOCUS column: rename, static value, date and time conversions, SQL query, SQL condition, and month boundaries."
+---
+
+[Normalize](/pipeline/model/normalize) converts each source's raw data into FOCUS. Built-in converters handle supported providers automatically. For a custom source, a **normalization plan** lists each FOCUS column and the ordered chain of functions that produces it from the raw data. Each plan also takes a [scope](/reference/building-blocks#scope).
+
+You don't usually write these by hand: [AI-powered ingestion](/connect-your-data/ai-ingestion) proposes the plan, and you refine it in the Stitcher Editor.
+
+## General
+
+| Function | What it does | Typical use |
+|---|---|---|
+| **Rename column** | Maps a source column to a FOCUS column by renaming it | `cost` → `BilledCost` |
+| **Set static value** | Assigns a fixed value to the FOCUS column for every row | `ProviderName`, `BillingCurrency` |
+
+## Date and time
+
+| Function | What it does |
+|---|---|
+| **Replace time zone** | Replaces the time zone on a timestamp |
+| **Assign time zone** | Assigns a time zone to a timestamp that has none |
+| **Date from timestamp** | Converts a Unix timestamp (seconds, milliseconds, microseconds, or nanoseconds) to a date |
+| **Time from timestamp** | Converts a Unix timestamp to a date and time |
+| **Datetime to date** | Drops the time part |
+| **Date to datetime** | Adds a time part to a date |
+
+## String
+
+| Function | What it does |
+|---|---|
+| **Date from string** | Parses a date from text using a format pattern |
+| **Datetime from string** | Parses a date and time from text using a format pattern |
+
+## SQL
+
+| Function | What it does | Typical use |
+|---|---|---|
+| **SQL query** | Runs a SQL expression against the source data | Arithmetic, string handling, combining columns |
+| **SQL condition** | Evaluates an ordered list of conditions and uses the first that matches, with a default when none do | Mapping provider values to FOCUS values, such as a provider's line item type to `ChargeCategory` |
+
+## Temporal
+
+| Function | What it does | Typical use |
+|---|---|---|
+| **Month start** | Returns the first day of the month | `BillingPeriodStart` |
+| **Month offset** | Returns the first day of the next month | `BillingPeriodEnd`, so the end falls after the start |
+
+Each normalized source is then checked against the FOCUS specification, for example that mandatory columns are present and that `ChargeCategory` holds an allowed value. See [FOCUS](/connect-your-data/focus).

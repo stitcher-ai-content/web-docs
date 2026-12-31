@@ -26,7 +26,7 @@ The hand-off is the point: attribution assigns cost to the shared service; alloc
 
 ## The operator catalog
 
-Each operator below also runs in [Prepare](/pipeline/model/prepare) unless it's marked Enrich-only. All of them use the [shared building blocks](/pipeline/overview#building-blocks-shared-across-stages) — scope, conditions, and merge behavior.
+Each operator below also runs in [Prepare](/pipeline/model/prepare) unless it's marked Enrich-only. All of them use the [shared building blocks](/reference/building-blocks) — scope, conditions, and merge behavior. Every setting for each operator is in [Prepare & Enrich operators](/reference/model-operators).
 
 | Operator | What it does | When it's useful |
 |---|---|---|
@@ -37,12 +37,8 @@ Each operator below also runs in [Prepare](/pipeline/model/prepare) unless it's 
 | **Compute column** | Sets a column to a **static value**, a **column reference**, or an **expression** derived at runtime with SQL-style functions. | Derived metrics, constants, calculated fields. |
 | **Filter rows** | **Keeps or removes** rows that match one or more conditions. | Drop test namespaces or non-billable rows. |
 | **Remove columns** | Drops **non-FOCUS columns**. FOCUS columns are protected and cannot be removed. | Shed sensitive or oversized raw fields. |
-| **Simulate periodic cost** *(Enrich only)* | Projects **recent or historical cost forward** so in-month spend isn't a surprise. Source the projection from the previous month or a historical average. | End-of-month, quarterly, or late-arriving invoices. |
+| **Simulate periodic cost** *(Enrich only)* | Accrues a late-billed or periodic charge during the month from the previous month's actuals, so in-month spend isn't a surprise. The actual charge replaces it when it lands. | End-of-month, quarterly, or late-arriving invoices. |
 | **AI assisted mapping** *(Enrich only)* | Applies a **custom-trained fuzzy-mapping model** at run time to collapse messy variants into one canonical value, with a minimum-accuracy guard and a fallback for unknowns. | Normalize inconsistent vendor, region, or service names. |
-
-<Info>
-**Amortize cost** — spreading a charge over time, for example recognizing an annual SaaS contract monthly — is **forthcoming**. It is not available yet.
-</Info>
 
 <Warning>
 **Unmatched rows are not dropped.** Both **Lookup** and **Mapping** support a **default value** for rows with no matching key, so those rows are attributed to a default owner instead of being left without one.

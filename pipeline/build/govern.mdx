@@ -62,6 +62,8 @@ Generate produces the metric, Govern judges it against policy, and a breach reac
 
 ## Control types
 
+Every setting, preset, and more example controls are in the [Controls reference](/reference/controls).
+
 Pick the control type by the shape of the question.
 
 | Control type | What it does | Example |
@@ -82,7 +84,7 @@ For the contract, invoice, usage statement, and budget artifacts, you don't have
 | Usage statement reconciliation | **Usage statement amount variance by percentage** / **by amount**, **Usage statement overdue** | Overstated or understated beyond a tolerance; a statement not received by close |
 | Budget variance | **Budget variance by percentage** / **by amount** | Over budget, more than 10% over, or under |
 
-Anomaly detection and the audit artifacts don't have presets yet. Write a custom control instead, for example to flag a *Higher than usual* anomaly above a set impact, or any line that is *Not invoiced*.
+Anomaly detection and the audit artifacts don't have presets. Write a custom control instead, for example to flag a *Higher than usual* anomaly above a set impact, or any line that is *Not invoiced*.
 
 <Tip>
 Add **preconditions** to a control group to skip it when, for example, the provider has no data yet this month. A skipped group raises no alert, so a late feed doesn't look like a breach.

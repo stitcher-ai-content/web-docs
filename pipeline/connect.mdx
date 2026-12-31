@@ -55,6 +55,8 @@ Business data brings the context that makes cost attributable — ownership, tea
 
 ## Preconditions — gate a run before it processes bad input
 
+Every source setting and precondition is listed in [Connect options](/reference/connect-options).
+
 A precondition is a **cheap, deterministic check** — no AI involved — that declares the shape data must have before the pipeline spends money working on it. When a precondition fails, the run **stops before it produces partial output**, and the run graph shows exactly which check failed and why — see [the precondition-failure report](/operating/running-and-monitoring#the-precondition-failure-report). With [automatic retry](/operating/retry-and-notifications) enabled, Stitcher tries again later. A source that simply has no data for the period is skipped, not failed.
 
 <AccordionGroup>

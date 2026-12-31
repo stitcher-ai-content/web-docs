@@ -1,0 +1,59 @@
+---
+title: "Allocation options"
+description: "Every setting on an allocation rule: the three levels, granularity, cost selection, the eight distribution strategies, the predefined AWS EKS/ECS split cost method, negation types, overrides, and missing-data handling."
+---
+
+[Allocate](/pipeline/model/allocate) distributes shared cost to the teams, products, or departments that consumed it. Every rule is double-entry: a **negation** row cancels the source cost and **allocation** rows distribute it, so the net change is zero and the total reconciles.
+
+## Levels
+
+Each rule runs at one level. The level decides which rows are pooled when ratios are calculated.
+
+| Level | Ratios are calculated | Notes |
+|---|---|---|
+| **Billing account** | Separately within each billing account | The only level for the predefined split-cost method |
+| **Provider** | Across all of one provider's billing accounts together | |
+| **Cross-provider** | Across the whole cost dataset, all providers together | The most expensive level to run |
+
+## Rule settings
+
+| Setting | What it does |
+|---|---|
+| **Name** | Identifies the rule; it appears in the allocation status columns of every row it moves |
+| **Granularity** | **Monthly** or **Daily**, with an option to spread a monthly allocation across days |
+| **Cost to allocate** | [Filters](/reference/building-blocks#conditions) that select the rows, and the grouping columns to keep on the allocation rows. Other columns are summarized away. |
+| **Distribution** | A [distribution strategy](#distribution-strategies) |
+| **Negation** | A [negation type](#negation-types) |
+| **Column overrides** | Adjust the resulting rows. See [Column overrides](/reference/building-blocks#column-overrides). |
+| **Missing distribution data** | **Error**, or **Leave at source** when the distribution data for the period is missing |
+
+## Distribution strategies
+
+| Strategy | Recipients from | How cost is split |
+|---|---|---|
+| **Fixed, inline table** | A table you type | Each recipient gets source cost × its ratio; ratios must sum to 1.0 |
+| **Fixed, business data** | A business dataset with a ratio column | The same, with ratios read from the dataset |
+| **N-way, inline table** | A table you type | Equally: 1 ÷ the number of recipients |
+| **N-way, cost data** | The cost data: each distinct combination of the grouping columns is a recipient | Equally |
+| **N-way, business data** | A business dataset | Equally |
+| **Proportionate, cost data** | The cost data | By a numeric metric column: each recipient's metric ÷ the total |
+| **Proportionate, business data** | A business dataset | By a metric in the dataset, such as API calls, active seats, or pod hours |
+| **Replace** | A second, finer-grained cost dataset for the same resources | Swaps the coarser rows for the finer ones, matched on the columns you choose, to avoid double counting. You set what happens when either side's total is larger. |
+
+### Predefined: AWS EKS/ECS split cost
+
+A billing-account rule can be **Predefined** instead of custom. **AWS EKS/ECS split cost** moves each EC2 instance's cost onto its EKS pod or ECS task rows using AWS's own usage shares, in place. It needs Split Cost Allocation Data enabled and a CUR 2.0 export, and it always runs first in its level. See [Allocate](/pipeline/model/allocate) for how it works.
+
+## Negation types
+
+Every rule posts a negation against the source, so the move nets to zero. The four cost metrics are managed automatically.
+
+| Type | What you control |
+|---|---|
+| **Standard FOCUS negation** | Nothing: the default dimensions and metrics |
+| **Customized FOCUS negation** | The default, plus additional columns |
+| **User defined negation** | Every column of the negation row |
+
+Negation granularity can be **Same as source**, **Daily**, or **Monthly**.
+
+See [How to: Build an allocation](/authoring/recipes/build-an-allocation) for a worked rule.

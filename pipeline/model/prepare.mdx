@@ -7,7 +7,7 @@ description: "Clean raw vendor data on its raw columns, before FOCUS exists — 
 
 ## Prepare — clean raw data before normalization
 
-Some vendor data needs fixing before it can be mapped into FOCUS — a malformed value, a field that needs splitting, rows that shouldn't be there. **Prepare** runs on the **raw columns, before FOCUS exists**, and uses the **same operator set as Enrich** (the [catalog on the Enrich page](/pipeline/model/enrich)) — minus the two operators that depend on the FOCUS columns (**Simulate periodic cost** and **AI assisted mapping**), which run only in Enrich. Use it to drop, filter, rename, split, unpack, remap, or compute on raw columns — anything that has to happen before normalization.
+Some vendor data needs fixing before it can be mapped into FOCUS — a malformed value, a field that needs splitting, rows that shouldn't be there. **Prepare** runs on the **raw columns, before FOCUS exists**, and uses the **same operator set as Enrich** (see [Prepare & Enrich operators](/reference/model-operators)) — minus the two operators that depend on the FOCUS columns (**Simulate periodic cost** and **AI assisted mapping**), which run only in Enrich. Use it to drop, filter, rename, split, unpack, remap, or compute on raw columns — anything that has to happen before normalization.
 
 ## Next
 
@@ -15,7 +15,7 @@ Some vendor data needs fixing before it can be mapped into FOCUS — a malformed
   <Card title="Normalize" icon="table" href="/pipeline/model/normalize">
     Map every source into the FOCUS schema.
   </Card>
-  <Card title="Shared building blocks" icon="cubes" href="/pipeline/overview#building-blocks-shared-across-stages">
+  <Card title="Shared building blocks" icon="cubes" href="/reference/building-blocks">
     Scope, conditions, and merge behavior — used by every operator in Prepare and Enrich alike.
   </Card>
 </CardGroup>

@@ -1,0 +1,54 @@
+---
+title: "Connect options"
+description: "Every setting on a cost or business data source in Connect: column overrides and removals, per-provider inputs, business-data storage and missing-period handling, and the three preconditions."
+---
+
+[Connect](/pipeline/connect) reads your cost and business data sources. A Connect configuration needs at least one cost or business source. Each source refers to a connection by name; see [Data connections & data sources](/connect-your-data/connections-and-sources).
+
+## Cost data source
+
+A cost data source retrieves billing data from object or file storage, a database, or a provider API.
+
+| Setting | What it does |
+|---|---|
+| **Name** | The data source, as defined in the Stitcher Console |
+| **Override columns** | Sets or replaces a column's value as the data is read. Custom columns take the `x_` prefix. |
+| **Remove columns** | Drops raw fields you don't need downstream, such as sensitive or oversized ones |
+| **Provider inputs** | Values the provider's export omits, needed to compute FOCUS cost columns (below) |
+
+### Per-provider inputs
+
+| Provider | Inputs | Why |
+|---|---|---|
+| **Snowflake** | Discount percentage, storage discount percentage, AI credits discount percentage | The billing export doesn't include your enterprise discount, so Stitcher can't otherwise compute accurate cost columns such as `ListCost` |
+| **MongoDB Atlas** | Discount percentage, prepaid balance | |
+| **Elastic Cloud** | ECU rate, prepaid balance | Elastic bills in ECU, which must be converted to a currency value |
+| **Confluent** | Prepaid balance | |
+
+A **prepaid balance** is a starting balance and currency. Spend within the balance is reflected as `EffectiveCost` with `BilledCost` at zero; overage beyond it becomes `BilledCost`.
+
+## Business data source
+
+A business data source brings in ownership, headcount, budgets, and other context. See [Business data](/connect-your-data/business-data).
+
+| Setting | External storage | Stored with the configuration |
+|---|---|---|
+| Where the data lives | S3, GCS, or Azure Blob | Your configuration repository, for small, static, non-sensitive data |
+| Path | A path suffix containing the period, optionally with a wildcard | A path that contains the period (`yyyy/MM/`) |
+| **Override columns** | Yes | Yes |
+| **Preconditions** | Yes | Yes |
+| **Missing business data** | **Error**, or **Use last available period** | **Error**, or **Use last available period** |
+
+## Preconditions
+
+A precondition declares the shape data must have before the pipeline spends money working on it. Preconditions are deterministic, with no AI involved. When one fails, the run stops before it produces partial output, and the run graph shows which check failed. A source with no data at all for the period is skipped, not failed.
+
+| Precondition | What it checks | You set |
+|---|---|---|
+| **Data exists** | The number of rows, optionally after a filter, against a threshold | A comparison (`=`, `>`, `<`) and a threshold, which defaults to 0 |
+| **Daily coverage** | Every day in the run period has data | The date column; optional group-by columns |
+| **SQL aggregate** | A SQL query that returns one number, compared against a threshold | The query and a comparison. Use the run-period placeholders, such as `{run_period_start}`, to make it period-aware. |
+
+Today, **Daily coverage** counts a day as covered when any row carries it, so it doesn't catch one group, such as a region, going missing while others report.
+
+For checks on artifacts rather than sources, see [Preconditions](/reference/building-blocks#preconditions) in Building blocks.

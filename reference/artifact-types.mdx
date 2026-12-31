@@ -1,0 +1,115 @@
+---
+title: "Artifact types"
+description: "Every artifact a pipeline can produce: time series indicators and forecasts, derived datasets, commitment coverage, anomaly detection, contract consumption and renewal, invoice and usage statement reconciliation and audit, and budget variance."
+---
+
+[Generate](/pipeline/build/generate-artifacts) builds artifacts from the primary cost dataset and from other artifacts. Each artifact has a **group** and a **name**, which you use to [select it](/reference/building-blocks#artifact-selection-by-group-and-name) later. In the Stitcher Editor, the artifact-type picker groups the types into the categories below.
+
+| Category | Artifact types |
+|---|---|
+| General purpose | [Time series indicator](#time-series-indicator), [Derived dataset](#derived-dataset), [Commitment coverage report](#commitment-coverage-report), [Anomaly detection](#anomaly-detection) |
+| Contract intelligence | [Contract consumption](#contract-consumption), [Renewal & expiry tracker](#renewal-and-expiry-tracker) |
+| Invoice intelligence | [Invoice reconciliation](#invoice-reconciliation), [Invoice audit](#invoice-audit) |
+| Usage statement intelligence | [Usage statement reconciliation and audit](#usage-statement-reconciliation-and-audit) |
+| Budget intelligence | [Budget variance](#budget-variance) |
+
+Every artifact type can be delivered to a destination in [Engage](/pipeline/engage) and evaluated in [Govern](/reference/controls).
+
+## General purpose
+
+### Time series indicator
+
+A single cost metric tracked over time: effective cost by team per month, or a unit-economics measure such as cost per active user.
+
+| Setting | Options |
+|---|---|
+| Metric | A cost column (for example `EffectiveCost`) and an aggregation: Sum, Average, Max, Min, Variance, Median, Percentage of total, p50, p75, p90, Count, or Distinct count |
+| Group by | The columns to break the metric down by |
+| Conditions | [Conditions](/reference/building-blocks#conditions) that select the rows |
+| Date range and granularity | See [Date ranges & granularity](/reference/building-blocks#date-ranges-and-granularity) |
+| Budget | Optional: link a budget dataset to compare budget against actual, with variance as an amount, a percentage, or custom SQL |
+| Preconditions | Skip the artifact when its input isn't ready |
+
+#### Forecast
+
+A forecast is an option on a time series indicator, not a separate artifact type. It uses regression over a look-back period (all history, three months, six months, or one year) and leaves out the current, incomplete month by default. Select **event banks** to apply named business events; see [Events](/pipeline/build/events).
+
+### Derived dataset
+
+A custom dataset built with a SQL query over the primary cost dataset, business datasets, and other artifacts, such as a chargeback report, margin by feature, or cost per tenant. The SQL is validated when the configuration loads. A partition date column is added automatically.
+
+### Commitment coverage report
+
+A pre-built indicator of how much eligible cloud usage is covered by commitment discounts (Reserved Instances, Savings Plans, committed-use discounts) and how well those commitments are used. It reads the FOCUS `CommitmentDiscount*` columns in your cost feed.
+
+### Anomaly detection
+
+Flags days when a cost moves outside its expected range. It looks at the daily list cost of the primary dataset for each combination of service, service category, charge category, provider, and billing account.
+
+| Setting | Options |
+|---|---|
+| Sensitivity | **Aggressive**, **Balanced**, or **Conservative** |
+| Look-back | How much history sets the expected range (default three months) |
+| Minimum cost difference | Ignore movements smaller than this amount |
+| Include daily trend | Account for a steady upward or downward trend |
+
+Output columns include `x_Actual`, `x_Expected`, the bounds, `x_Impact`, `x_ImpactPercentage`, and `x_AnomalyType`: **Higher than usual**, **Lower than usual**, **New cost**, or **Removed cost**. Filter on `x_AnomalyType IS NOT NULL` to keep only anomalies.
+
+## Contract intelligence
+
+These artifacts read signed contracts brought in through [Contract Intelligence](/connect-your-data/contract-intelligence).
+
+### Contract consumption
+
+One row per contract-month from the start of the term: the committed plan, consumption (monthly and cumulative), the remaining commitment, and a forecast for months not yet realized.
+
+| Option | What it does |
+|---|---|
+| Contract selection | All contract-linked data sources, or specific providers |
+| Reporting period | Through the current month, through each contract's end, or a set number of months past the run month |
+
+### Renewal and expiry tracker
+
+One row per contract: the expiry date, the as-of date, and the days until expiry. Set expiry thresholds as a control, with the **Contract renewal** preset.
+
+## Invoice intelligence
+
+### Invoice reconciliation
+
+Compares each invoice with the summed cost of every usage feed linked to it for the billing month: billed cost and tax on each side, the variance (invoice minus usage) as an amount and a percentage, and `x_ReconciliationStatus`: **Matched**, **Overbilled**, **Underbilled**, **Awaiting**, or **Overdue**. Overdue means no invoice arrived by your organization's financial close day in the following month.
+
+### Invoice audit
+
+Breaks each invoice's reconciliation down by charge category and the cost columns you choose, such as service or region. Values are matched loosely across the two sides; lines on only one side show as **Not invoiced** or **Not in usage**. Tax gets its own row.
+
+## Usage statement intelligence
+
+### Usage statement reconciliation and audit
+
+The prepaid counterpart of the invoice artifacts. It compares a usage statement with its linked usage feeds on effective cost, with the statuses **Matched**, **Overstated**, **Understated**, **Awaiting**, or **Overdue**. The audit breakdown marks lines missing from the statement as **Not in statement**.
+
+## Budget intelligence
+
+### Budget variance
+
+Compares spend with a **budget** business dataset across the budget's range.
+
+| Setting | Options |
+|---|---|
+| Cost metric | Default `BilledCost` |
+| Filters and reporting period | Which spend and which months to compare |
+| Group by | The budget's dimensions, such as team or cost center |
+| Granularity | The same as the budget or coarser |
+| Variance | As an amount, a percentage, or custom SQL |
+
+Future periods are filled from a forecast, and `BudgetDataStatus` marks each period **actual**, **forecast**, or **partial**. Spend with no budget line is kept, not dropped. Budget variance is separate from the budget link on a time series indicator.
+
+## Pipeline artifacts
+
+The pipeline also produces artifacts you can select, govern, and deliver without generating them:
+
+| Artifact | What it is |
+|---|---|
+| **Primary dataset** | The normalized, attributed, and allocated cost dataset that Model produces |
+| **Control** | The pass or fail results of a control group. See [Controls](/reference/controls). |
+| **Alert** | A breach raised by a failed control |

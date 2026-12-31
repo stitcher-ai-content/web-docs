@@ -15,6 +15,8 @@ Every artifact has a **group** and a **name** you assign when you create it. Tha
 
 ## Artifact types
 
+The main types are below. The full list, including anomaly detection, budget variance, and the contract, invoice, and usage statement artifacts, with every setting, is in [Artifact types](/reference/artifact-types).
+
 <CardGroup cols={2}>
   <Card title="Indicator / KPI" icon="chart-line">
     A single cost metric tracked over time at a granularity and grouping you choose — effective cost by team per month, or a unit-economics measure like cost per active user. Optionally linked to a budget.
@@ -26,7 +28,7 @@ Every artifact has a **group** and a **name** you assign when you create it. Tha
     An indicator of how much eligible usage is covered by cloud **commitment discounts** — Reserved Instances, Savings Plans, committed-use discounts — and how well they are utilized. Read from the FOCUS `CommitmentDiscount*` columns already in your cost feed.
   </Card>
   <Card title="Forecast" icon="wand-magic-sparkles" href="/pipeline/build/events">
-    A projection built on an Indicator, driven by named business events. A forecast is itself a generated artifact — see Events.
+    A projection added to an Indicator, driven by named business events. See Events.
   </Card>
 </CardGroup>
 

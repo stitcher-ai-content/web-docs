@@ -158,6 +158,19 @@
               "security/access-and-administration",
               "security/tenancy-and-guardrails"
             ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "reference/overview",
+              "reference/building-blocks",
+              "reference/connect-options",
+              "reference/model-operators",
+              "reference/normalize-functions",
+              "reference/allocation-options",
+              "reference/artifact-types",
+              "reference/controls"
+            ]
           }
         ]
       }
