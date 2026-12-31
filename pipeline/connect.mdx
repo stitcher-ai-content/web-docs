@@ -5,7 +5,7 @@ description: "Configure cost and business data sources, supply the per-provider 
 
 **Connect** is the first phase of the pipeline. You configure the **cost** and **business/reference** data sources to pull from, and — optionally — the **preconditions** that decide whether a run should proceed at all.
 
-You reference each source **by name**. The credentials and location behind that name are defined once in the Stitcher Console and validated before use; see [Connections & credentials](/data-foundation/connections-and-credentials). For the full catalog of what can be connected — cloud billing, warehouses, SaaS and usage APIs, and file or PDF sources — see the [data foundation](/data-foundation/overview).
+You reference each source **by name**. The credentials and location behind that name are defined once in the Stitcher Console and validated before use; see [Connections & credentials](/connect-your-data/connections-and-credentials). For the full catalog of what can be connected — cloud billing, warehouses, SaaS and usage APIs, and file or PDF sources — see [Connect your data](/connect-your-data/overview).
 
 ## Cost data sources
 
@@ -42,7 +42,7 @@ Some providers' billing exports leave out information Stitcher needs to compute 
 
 ## Business and reference data sources
 
-Business data brings the context that makes cost attributable — ownership, teams, cost centers, headcount, revenue, and budgets. Reference series such as customer count or transaction volume can also feed [forecasts](/pipeline/build/events). There are two ways to store it:
+Business data brings the context that makes cost attributable — ownership, teams, cost centers, headcount, revenue, and budgets. What to bring and how each kind is used is on [Business data](/connect-your-data/business-data); this section covers how a pipeline reads it. Reference series such as customer count or transaction volume can also feed [forecasts](/pipeline/build/events). There are two ways to store it:
 
 <Tabs>
   <Tab title="External storage">
@@ -79,7 +79,7 @@ Preconditions are the inexpensive safety net **before** the modeling work begins
   <Card title="Model the data" icon="diagram-project" href="/pipeline/model/overview">
     Prepare, normalize to FOCUS, enrich, and allocate.
   </Card>
-  <Card title="What can be connected" icon="database" href="/data-foundation/overview">
-    Datasets, connectors, and the full source catalog.
+  <Card title="Connect your data" icon="database" href="/connect-your-data/overview">
+    Connections, cost and business sources, and the full catalog.
   </Card>
 </CardGroup>

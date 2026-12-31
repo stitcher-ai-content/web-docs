@@ -3,7 +3,7 @@ title: "Cloud & SaaS cost management"
 description: "Cloud billing providers, data clouds, and SaaS/API providers arrive through native connectors and FOCUS exports; Commitment Discounts are reported from the billing feed, and AWS EKS/ECS split cost moves container spend onto the teams that consumed it."
 ---
 
-Cloud and SaaS spend is the bulk of most technology bills, and it is the most structured input to the [cost model](/cost-model/overview). Native FOCUS exports pass straight through; older export formats and provider APIs are normalized to [FOCUS](/data-foundation/focus) with a per-provider mapping. This page describes what is covered by family; the named list is on [Supported integrations](/data-foundation/integrations).
+Cloud and SaaS spend is the bulk of most technology bills, and it is the most structured input to the [cost model](/connect-your-data/overview). Native FOCUS exports pass straight through; older export formats and provider APIs are normalized to [FOCUS](/connect-your-data/focus) with a per-provider mapping. This page describes what is covered by family; the named list is on [Supported integrations](/connect-your-data/integrations).
 
 <Frame caption="Heterogeneous sources → one FOCUS-normalized, attributed table">
   ![Heterogeneous sources → one FOCUS-normalized, attributed table](/images/fig-02-normalize-before-after.png)
@@ -30,7 +30,7 @@ Cloud and SaaS spend is the bulk of most technology bills, and it is the most st
     **Twilio**, **Confluent Cloud**, **Elastic Cloud**, and **MongoDB Atlas** are each read through the provider's API and normalized to FOCUS with a per-provider mapping. Further SaaS connectors are being added.
   </Accordion>
   <Accordion title="Everything else — as an invoice" icon="file-pdf">
-    Vendors without a dedicated connector (for example Cloudflare, DigitalOcean, or GitHub) come in as PDF invoices or custom cost files. See [Custom & internal cost datasets](/cost-model/custom-and-internal). New providers are added without changing the model.
+    Vendors without a dedicated connector (for example Cloudflare, DigitalOcean, or GitHub) come in as PDF invoices or custom cost files. See [Custom & internal cost datasets](/connect-your-data/custom-and-internal). New providers are added without changing the model.
   </Accordion>
 </AccordionGroup>
 
@@ -65,13 +65,13 @@ How allocation rules work, including this predefined method, is covered in [Allo
 ## Next
 
 <CardGroup cols={3}>
-  <Card title="Supported integrations" icon="list" href="/data-foundation/integrations">
+  <Card title="Supported integrations" icon="list" href="/connect-your-data/integrations">
     The named catalog of providers, datasets, and connectors.
   </Card>
-  <Card title="Connections & credentials" icon="key" href="/data-foundation/connections-and-credentials">
+  <Card title="Connections & credentials" icon="key" href="/connect-your-data/connections-and-credentials">
     Set up a cloud or SaaS connection with least-privilege access.
   </Card>
-  <Card title="AI cost management" icon="microchip" href="/cost-model/ai-cost-management">
+  <Card title="AI cost management" icon="microchip" href="/connect-your-data/ai-cost-management">
     The next family of spend in the cost model.
   </Card>
 </CardGroup>

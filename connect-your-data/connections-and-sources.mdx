@@ -30,24 +30,24 @@ A connection comes in one of two kinds, and the source's side panel has a switch
 A **destination**, where Engage delivers output, is always a single-purpose connection with its dataset attached.
 
 <Note>
-Under the hood, every connection pairs a **dataset** (what the data is: an AWS cost and usage export, an OpenAI usage dataset, a vendor invoice, a headcount file) with a **connector** (how Stitcher reaches it: file or blob storage, a database, or a provider API). You choose these when you create a connection; the [integrations catalog](/data-foundation/integrations) lists every pairing available.
+Under the hood, every connection pairs a **dataset** (what the data is: an AWS cost and usage export, an OpenAI usage dataset, a vendor invoice, a headcount file) with a **connector** (how Stitcher reaches it: file or blob storage, a database, or a provider API). You choose these when you create a connection; the [integrations catalog](/connect-your-data/integrations) lists every pairing available.
 </Note>
 
 ## Kinds of dataset
 
 <AccordionGroup>
   <Accordion title="Cost datasets" icon="file-invoice-dollar">
-    Spend itself — cloud, SaaS, AI, vendor invoices, and internal IT. These are normalized to [FOCUS](/data-foundation/focus), the open cost language.
+    Spend itself — cloud, SaaS, AI, vendor invoices, and internal IT. These are normalized to [FOCUS](/connect-your-data/focus), the open cost language.
   </Accordion>
   <Accordion title="Business datasets" icon="sitemap">
-    The context that makes spend meaningful — ownership, teams, cost centers, headcount, revenue, budgets. You use them later to enrich cost, drive allocation, and measure KPIs.
+    The context that makes spend meaningful — ownership, teams, cost centers, headcount, revenue, budgets. You use them later to enrich cost, drive allocation, and measure KPIs. See [Business data](/connect-your-data/business-data).
   </Accordion>
   <Accordion title="Reference / feature data" icon="chart-line">
     Business series such as headcount or customer count over time. Brought in to improve forecasts beyond historical cost alone.
   </Accordion>
 </AccordionGroup>
 
-Most data is **structured** — Parquet, CSV, or database tables. Stitcher also ingests **unstructured** data, principally **PDF** invoices, which it maps into the cost model with AI. See [AI-powered ingestion](/data-foundation/ai-ingestion). If you also have the vendor's usage feed, link the invoice to the feed so it's reconciled rather than counted twice — see [Linking usage and invoices](/cost-model/contract-intelligence#linking-usage-and-invoices-so-nothing-double-counts).
+Most data is **structured** — Parquet, CSV, or database tables. Stitcher also ingests **unstructured** data, principally **PDF** invoices, which it maps into the cost model with AI. See [AI-powered ingestion](/connect-your-data/ai-ingestion). If you also have the vendor's usage feed, link the invoice to the feed so it's reconciled rather than counted twice — see [Linking usage and invoices](/connect-your-data/contract-intelligence#linking-usage-and-invoices-so-nothing-double-counts).
 
 ## A shared, multi-purpose source connection
 
@@ -57,7 +57,7 @@ You don't re-enter connection details every time you add a source. A **shared, m
 
 <Steps>
   <Step title="Define the shared connection once">
-    Enter the location and credentials for a system — a storage bucket or account, a warehouse — in the Stitcher Console. No dataset is attached; Stitcher validates the credentials and location. See [Connections & credentials](/data-foundation/connections-and-credentials).
+    Enter the location and credentials for a system — a storage bucket or account, a warehouse — in the Stitcher Console. No dataset is attached; Stitcher validates the credentials and location. See [Connections & credentials](/connect-your-data/connections-and-credentials).
   </Step>
   <Step title="Add a cost or business source">
     In the editor, add the source on the **Cost data** or **Business data** page. A **cost** source is spend that Stitcher normalizes to FOCUS. A **business** source is context — ownership, teams, budgets — joined to cost later. The shared connection is the same either way.
@@ -77,12 +77,12 @@ You don't re-enter connection details every time you add a source. A **shared, m
 </Frame>
 
 <Tip>
-Credentials never live in your configuration repository — only the connection's *name* is referenced from the model. The full reasoning, and how validation works, is in [Connections & credentials](/data-foundation/connections-and-credentials).
+Credentials never live in your configuration repository — only the connection's *name* is referenced from the model. The full reasoning, and how validation works, is in [Connections & credentials](/connect-your-data/connections-and-credentials).
 </Tip>
 
 ## What you can connect
 
-Stitcher is best understood by **retrieval family** rather than a connector-by-connector list. The table shows the breadth — which providers are covered, an example dataset for each, and how the data is retrieved. The named catalog, with what each provider ingests and how you set up access, is on [Supported integrations](/data-foundation/integrations).
+Stitcher is best understood by **retrieval family** rather than a connector-by-connector list. The table shows the breadth — which providers are covered, an example dataset for each, and how the data is retrieved. The named catalog, with what each provider ingests and how you set up access, is on [Supported integrations](/connect-your-data/integrations).
 
 | Provider(s) | Example dataset | How it's retrieved |
 |---|---|---|
@@ -96,19 +96,19 @@ Stitcher is best understood by **retrieval family** rather than a connector-by-c
 | Internal teams | Business data (ownership, headcount, budgets) | File / blob storage, database, or in-repo |
 
 <Note>
-New providers are added without changing the model — a source is always a dataset plus a connector in one of the three families above. For arbitrary vendors (cloud, SaaS, or non-IT) and for PDFs, see [AI-powered ingestion](/data-foundation/ai-ingestion).
+New providers are added without changing the model — a source is always a dataset plus a connector in one of the three families above. For arbitrary vendors (cloud, SaaS, or non-IT) and for PDFs, see [AI-powered ingestion](/connect-your-data/ai-ingestion).
 </Note>
 
 ## Next
 
 <CardGroup cols={3}>
-  <Card title="Supported integrations" icon="list-check" href="/data-foundation/integrations">
+  <Card title="Supported integrations" icon="list-check" href="/connect-your-data/integrations">
     The full provider catalog and how to set up access for each family.
   </Card>
-  <Card title="Connections & credentials" icon="key" href="/data-foundation/connections-and-credentials">
+  <Card title="Connections & credentials" icon="key" href="/connect-your-data/connections-and-credentials">
     Define a connection safely and validate it before use.
   </Card>
-  <Card title="FOCUS" icon="layer-group" href="/data-foundation/focus">
+  <Card title="FOCUS" icon="layer-group" href="/connect-your-data/focus">
     The open cost language every source is normalized into.
   </Card>
 </CardGroup>

@@ -36,7 +36,7 @@ Right after sign-in the icon spins while metadata is retrieved. Once it finishes
     - A cost source shows its **provider**, its **connection**, and its columns.
     - A business source shows its connection and columns — no provider, because business data isn't billed by anyone.
     - A source the model declares but that has no connection behind it yet appears as **Unconfigured** — a prompt to finish setup in the Stitcher Console.
-    - Vendor contracts brought in through [Contract Intelligence](/cost-model/contract-intelligence) appear under **Business**.
+    - Vendor contracts brought in through [Contract Intelligence](/connect-your-data/contract-intelligence) appear under **Business**.
   </Accordion>
   <Accordion title="Model — columns after each sub-stage, and allocation levels" icon="layer-group">
     Columns as they stand after **Prepare**, **Normalize**, and **Enrich** — so you can confirm what a Normalize step produced before you reference it in an Enrich rule.
@@ -68,7 +68,7 @@ Sources grouped the way connections are configured:
 
 - **Cost** — one entry per cost source, by provider and connection.
 - **Business** — one entry per business source.
-- **Shared, multi-purpose source connections** — a connection you've crafted several sources from. Expand it to see each source, tagged **cost** or **business**. See [Data connections & data sources](/data-foundation/overview).
+- **Shared, multi-purpose source connections** — a connection you've crafted several sources from. Expand it to see each source, tagged **cost** or **business**. See [Data connections & data sources](/connect-your-data/connections-and-sources).
 
 ## Columns grouped by origin
 
@@ -76,7 +76,7 @@ Inside any source or stage, toggle **All · FOCUS · Custom**:
 
 | Origin | What's in it |
 |---|---|
-| **FOCUS** | The standard columns every normalized source shares — `BilledCost`, `EffectiveCost`, `ServiceName`, `ChargePeriodStart`, and the rest of [FOCUS](/data-foundation/focus) |
+| **FOCUS** | The standard columns every normalized source shares — `BilledCost`, `EffectiveCost`, `ServiceName`, `ChargePeriodStart`, and the rest of [FOCUS](/connect-your-data/focus) |
 | **Custom** | Columns your source brought that FOCUS doesn't define, plus columns your Enrich and Allocate rules added |
 
 Each column shows its **type** and, where known, the **stage that introduced it**.
@@ -103,7 +103,7 @@ Switching **branch** or **environment** refreshes the metadata, so the browser n
   <Card title="Forms & autocomplete" icon="list-check" href="/authoring/forms-and-autocomplete">
     Use what you found — autocomplete offers exactly the columns the browser shows.
   </Card>
-  <Card title="Data connections & data sources" icon="database" href="/data-foundation/overview">
+  <Card title="Data connections & data sources" icon="database" href="/connect-your-data/connections-and-sources">
     Cost vs business datasets, and shared connections you craft sources from.
   </Card>
 </CardGroup>

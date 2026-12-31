@@ -1,0 +1,50 @@
+---
+title: "Stage your data in storage you own"
+description: "Copy the data you want modeled into a bucket you own and give Stitcher read access to that one location: no network openings, no broad access to your systems, one connection for many datasets."
+---
+
+You don't have to open your network or give Stitcher broad access to your systems. Instead, copy just the data you want to model into an intermediate storage location you own — Amazon S3, Google Cloud Storage, or Azure Blob Storage — and give Stitcher read access to that one location.
+
+| Without staging | With staging |
+|---|---|
+| Stitcher needs a path into each source system, and access to it | Stitcher reads one storage location; your source systems stay closed |
+| Access is as broad as the source system allows | Access covers only the files you chose to put there |
+| Each system needs its own credentials in Stitcher | One [shared, multi-purpose connection](/connect-your-data/connections-and-sources#a-shared-multi-purpose-source-connection) to the bucket backs every cost and business file in it |
+
+<Steps>
+  <Step title="Copy the data you want to model into your bucket">
+    Export or sync from your own systems on your side, with your own credentials — for example, a job that writes an AI platform's usage, your contract and invoice PDFs, or a headcount file to a folder in your bucket. Nothing in this step involves Stitcher.
+  </Step>
+  <Step title="Grant read access to that location">
+    Provision read access to the bucket or path, using the storage module for your cloud from the [Stitcher Terraform modules](https://github.com/StitcherAI/tf-modules), and create one shared connection to it in the Stitcher Console. See [Connections & credentials](/connect-your-data/connections-and-credentials).
+  </Step>
+  <Step title="Add a source per dataset">
+    In the editor, add a cost or business source for each folder or file set, all pointing at the same shared connection.
+  </Step>
+</Steps>
+
+<Info>
+Your credentials to your own systems never reach Stitcher. Stitcher holds only read access to the storage location, and you decide what lands there.
+</Info>
+
+## What fits this pattern
+
+| Data | Example |
+|---|---|
+| Custom cost files | Internal IT charges, or a vendor without a dedicated connector, as CSV or Parquet. See [Custom & internal cost](/connect-your-data/custom-and-internal). |
+| PDF invoices and contracts | Vendor invoices and signed contracts. See [AI-powered ingestion](/connect-your-data/ai-ingestion) and [Contract Intelligence](/connect-your-data/contract-intelligence). |
+| Business data | Ownership, headcount, and budget files. See [Business data](/connect-your-data/business-data). |
+| AI and platform usage you export yourself | Usage written to the bucket by a job you run. |
+
+Provider-managed feeds such as AWS CUR, Snowflake organization usage, or a provider API use their own single-purpose connection instead. See [Data connections & data sources](/connect-your-data/connections-and-sources).
+
+## Next
+
+<CardGroup cols={2}>
+  <Card title="Connections & credentials" icon="key" href="/connect-your-data/connections-and-credentials">
+    Create the shared connection and validate it.
+  </Card>
+  <Card title="Bring in a dataset" icon="list-check" href="/getting-started/bring-in-a-dataset">
+    The step-by-step for adding a source.
+  </Card>
+</CardGroup>

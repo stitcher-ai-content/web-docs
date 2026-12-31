@@ -35,16 +35,16 @@ Every artifact has a **group** and a **name** you assign when you create it. Tha
 An Indicator rolls detailed cost up with an **aggregation** — sum, average, a percentile, distinct count, and so on — at the **granularity** you choose (daily, weekly, monthly, quarterly, yearly) and the **grouping** you choose (by team, by service, by tenant).
 
 <Tip>
-**Unit economics are just Indicators** whose metric is cost divided by a business quantity — cost per inference, per feature, per tenant. That's what lets you [govern a unit-economics KPI against a threshold](/pipeline/build/govern) and what makes [AI unit economics](/cost-model/ai-cost-management) possible.
+**Unit economics are just Indicators** whose metric is cost divided by a business quantity — cost per inference, per feature, per tenant. That's what lets you [govern a unit-economics KPI against a threshold](/pipeline/build/govern) and what makes [AI unit economics](/connect-your-data/ai-cost-management) possible.
 </Tip>
 
 Optionally link an Indicator to a **budget** to combine it with budget figures and track **budget versus actual** and the variance between them.
 
 ### Commitment discount coverage
 
-The **Commitment-coverage report** indicator shows how much of your eligible cloud usage is covered by commitment discounts (Reserved Instances, Savings Plans, committed-use discounts) and how well those commitments are used, over time. It reads the FOCUS `CommitmentDiscount*` columns in your cost feed. See [Cloud & SaaS](/cost-model/cloud-and-saas#commitment-discounts).
+The **Commitment-coverage report** indicator shows how much of your eligible cloud usage is covered by commitment discounts (Reserved Instances, Savings Plans, committed-use discounts) and how well those commitments are used, over time. It reads the FOCUS `CommitmentDiscount*` columns in your cost feed. See [Cloud & SaaS](/connect-your-data/cloud-and-saas#commitment-discounts).
 
-Signed vendor contracts are a separate feature with their own artifacts: see [Contract Intelligence](/cost-model/contract-intelligence).
+Signed vendor contracts are a separate feature with their own artifacts: see [Contract Intelligence](/connect-your-data/contract-intelligence).
 
 ## Artifacts can be chained
 

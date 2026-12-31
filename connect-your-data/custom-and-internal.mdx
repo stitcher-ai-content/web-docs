@@ -1,0 +1,63 @@
+---
+title: "Custom & internal cost datasets"
+description: "Anything that costs money can be a cost dataset. Internal IT, vendors without a dedicated connector, and one-off spend enter as custom cost files or PDF invoices, normalized to FOCUS like a cloud bill."
+---
+
+Anything that costs money can be a cost dataset in the [cost model](/connect-your-data/overview). Internal IT — data-center, licensing, internal service charges — vendors without a dedicated connector, and one-off spend all enter as **custom cost datasets** and are normalized to [FOCUS](/connect-your-data/focus) like a cloud bill. The context that attributes this spend comes from [business data](/connect-your-data/business-data).
+
+## Two ways in
+
+<CardGroup cols={2}>
+  <Card title="Custom cost file" icon="file-csv">
+    Parquet or CSV — already in FOCUS, or in your own column layout — read from file or blob storage.
+  </Card>
+  <Card title="PDF invoice" icon="file-pdf">
+    A vendor's invoice PDF — cloud, SaaS, or non-IT — mapped into FOCUS with AI-powered ingestion.
+  </Card>
+</CardGroup>
+
+## Custom cost files
+
+You bring a custom cost file in through a **shared, multi-purpose source connection** to your storage account, then craft a cost source from it in the Stitcher Editor. At the point of use you name the **provider** the spend belongs to and choose the **schema**:
+
+| Schema | When to use it | What happens |
+|---|---|---|
+| **FOCUS** | Your file already uses FOCUS columns | Rows pass through as-is |
+| **Custom** | Your file has its own column layout | You map your columns to FOCUS in the editor; the mapping is saved as part of your model |
+
+Rows carry the provider name you assign, so the vendor's spend groups, filters, and allocates like any other provider's.
+
+## PDF invoices
+
+A custom cost source also accepts **PDF**. Through chat in the editor, Stitcher reads the invoice, proposes how to map it into FOCUS, shows a preview, and lets you refine before saving it as a source. Known vendors have dedicated invoice parsers; a general parser handles everyone else — including non-IT vendors. The full flow is on [AI-powered ingestion](/connect-your-data/ai-ingestion).
+
+<Frame caption="Bring a PDF invoice into chat; Stitcher proposes a FOCUS mapping to preview and refine">
+  ![Bring a PDF invoice into chat; Stitcher proposes a FOCUS mapping to preview and refine](/images/fig-08-chat-ingest-pdf-to-focus.png)
+</Frame>
+
+
+## How custom cost lands in FOCUS
+
+<Note>
+Guaranteed FOCUS columns — billing and charge periods, billed and effective cost, provider, service, currency, charge category — are populated for every custom source. Best-effort columns are populated to the extent the file or invoice carries them. Stitcher does not manufacture definition that isn't present in the source. See [FOCUS](/connect-your-data/focus).
+</Note>
+
+A signed contract is another way in: when a vendor has no billing feed, Stitcher can derive its cost from the contract itself. See [Contract Intelligence](/connect-your-data/contract-intelligence).
+
+## Next
+
+<Tip>
+Keep custom cost files and PDFs in a bucket you own and give Stitcher read access to that one location. See [Stage your data in storage you own](/connect-your-data/staging).
+</Tip>
+
+<CardGroup cols={3}>
+  <Card title="AI-powered ingestion" icon="wand-magic-sparkles" href="/connect-your-data/ai-ingestion">
+    Bring → propose → preview → refine → save, for PDFs and custom files.
+  </Card>
+  <Card title="Bring in a dataset" icon="list-check" href="/getting-started/bring-in-a-dataset">
+    The step-by-step for adding any source.
+  </Card>
+  <Card title="Contract Intelligence" icon="file-contract" href="/connect-your-data/contract-intelligence">
+    Turn a signed contract into a cost source.
+  </Card>
+</CardGroup>
