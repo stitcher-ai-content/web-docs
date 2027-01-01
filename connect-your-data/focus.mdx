@@ -20,32 +20,80 @@ Stitcher normalizes every cost source — a cloud bill, a SaaS invoice, a Kubern
 FOCUS is an open standard, not a Stitcher format. Stitcher's founder co-created it. Building your finance practice on FOCUS means your data stays portable and isn't locked to any one tool.
 </Note>
 
+## Supported FOCUS columns
+
+Normalized cost data uses the FOCUS columns below, grouped as the [FOCUS column library](https://focus.finops.org) groups them. Whether a column is filled depends on the source; see [Guaranteed vs best-effort columns](#guaranteed-vs-best-effort-columns).
+
+| Group | Columns |
+|---|---|
+| Account | `BillingAccountId`, `BillingAccountName`, `BillingAccountType`, `SubAccountId`, `SubAccountName`, `SubAccountType` |
+| Billing | `BilledCost`, `EffectiveCost`, `ListCost`, `ListUnitPrice`, `ContractedCost`, `ContractedUnitPrice`, `BillingCurrency`, `ConsumedQuantity`, `ConsumedUnit` |
+| Capacity reservation | `CapacityReservationId`, `CapacityReservationStatus` |
+| Charge | `ChargeCategory`, `ChargeClass`, `ChargeDescription`, `ChargeFrequency` |
+| Charge origination | `ServiceProviderName`, `HostProviderName`, `InvoiceIssuerName`, `InvoiceId` |
+| Commitment discount | `CommitmentDiscountId`, `CommitmentDiscountName`, `CommitmentDiscountType`, `CommitmentDiscountCategory`, `CommitmentDiscountStatus`, `CommitmentDiscountQuantity`, `CommitmentDiscountUnit` |
+| Location | `RegionId`, `RegionName`, `AvailabilityZone` |
+| Pricing | `PricingCategory`, `PricingQuantity`, `PricingUnit`, `PricingCurrency`, `PricingCurrencyListUnitPrice`, `PricingCurrencyContractedUnitPrice`, `PricingCurrencyEffectiveCost` |
+| Requester | `PrincipalId`, `CredentialId`, `RequesterDetails` |
+| Resource | `ResourceId`, `ResourceName`, `ResourceType`, `Tags` |
+| Service | `ServiceName`, `ServiceCategory`, `ServiceSubcategory` |
+| SKU | `SkuId`, `SkuPriceId`, `SkuPriceDetails`, `SkuMeter` |
+| Timeframe | `BillingPeriodStart`, `BillingPeriodEnd`, `ChargePeriodStart`, `ChargePeriodEnd` |
+
+Columns Stitcher adds beyond FOCUS start with `x_`, as the specification requires. For the AI-specific keys inside `SkuPriceDetails` and `RequesterDetails`, see [AI cost columns](/connect-your-data/ai-cost-management#ai-cost-columns).
+
+### Charge origination example
+
+The charge origination columns name the companies behind a charge. A single charge can involve up to three companies: the one that sells the service, the cloud it runs on, and the one that invoices you. FOCUS keeps them in separate columns, so you can find all of a vendor's cost however you bought it.
+
+| Column | Holds | Example: Snowflake bought through AWS Marketplace |
+|---|---|---|
+| `ServiceProviderName` | The company that sells the service | `Snowflake` |
+| `HostProviderName` | The cloud the service runs on, when you chose it | `AWS` |
+| `InvoiceIssuerName` | The company that issues the invoice you pay | `AWS` |
+
+Use `ServiceProviderName` to see what each vendor costs you, `HostProviderName` to see how much of your spend runs on each cloud, and `InvoiceIssuerName` to match cost to the invoices you receive, as [statement reconciliation](/reference/artifact-types#statement-reconciliation) does. Provider names are written one way everywhere, for example `AWS`, `Google Cloud`, `Microsoft`, `Anthropic`, `OpenAI`, `Snowflake`, and `Databricks`, whatever spelling the source uses.
+
+<Warning>
+`ProviderName` and `PublisherName` are still filled for existing reports and filters, but they will be deprecated. Move filters and reports to `ServiceProviderName` and `HostProviderName`.
+</Warning>
+
 ## Guaranteed vs best-effort columns
 
 Stitcher is precise about what normalization delivers. Some columns are always populated; others depend on what the source actually contains.
 
 <Tabs>
   <Tab title="Guaranteed">
-    A core set is populated for **every** normalized source:
+    Filled for **every** normalized source:
 
-    - Billing and charge periods (start and end)
-    - The cost metrics — billed cost and effective cost
-    - Provider and account
-    - Service
-    - Currency
-    - Charge category
+    | Group | Columns |
+    |---|---|
+    | Timeframe | `BillingPeriodStart`, `BillingPeriodEnd`, `ChargePeriodStart`, `ChargePeriodEnd` |
+    | Billing | `BilledCost`, `EffectiveCost`, `BillingCurrency` |
+    | Charge origination | `ServiceProviderName`, `InvoiceIssuerName` |
+    | Account | `BillingAccountId`, `BillingAccountName` |
+    | Service | `ServiceName` |
+    | Charge | `ChargeCategory` |
 
     This core is what makes any two sources comparable on day one.
   </Tab>
   <Tab title="Best-effort">
-    Richer columns are populated **to the extent the source data supports them**:
+    Filled **to the extent the source data supports them**:
 
-    - Resource ids, names, and types
-    - Regions
-    - Tags and labels
-    - Commitment and discount detail
-    - Unit prices and quantities
-    - SKUs
+    | Group | Columns |
+    |---|---|
+    | Resource | `ResourceId`, `ResourceName`, `ResourceType`, `Tags` |
+    | Location | `RegionId`, `RegionName`, `AvailabilityZone` |
+    | Account | `SubAccountId`, `SubAccountName`, `SubAccountType`, `BillingAccountType` |
+    | Charge origination | `HostProviderName`, `InvoiceId` |
+    | Service | `ServiceCategory`, `ServiceSubcategory` |
+    | Charge | `ChargeClass`, `ChargeDescription`, `ChargeFrequency` |
+    | Billing | `ListCost`, `ListUnitPrice`, `ContractedCost`, `ContractedUnitPrice`, `ConsumedQuantity`, `ConsumedUnit` |
+    | Pricing | `PricingCategory`, `PricingQuantity`, `PricingUnit`, and the `PricingCurrency*` columns |
+    | Commitment discount | All `CommitmentDiscount*` columns |
+    | Capacity reservation | `CapacityReservationId`, `CapacityReservationStatus` |
+    | SKU | `SkuId`, `SkuPriceId`, `SkuPriceDetails`, `SkuMeter` |
+    | Requester | `PrincipalId`, `CredentialId`, `RequesterDetails` |
 
     Where a source carries this detail, you get it; where it doesn't, the column stays empty rather than being guessed.
   </Tab>

@@ -8,7 +8,7 @@ description: "Build a Time series indicator (KPI) or a Derived dataset (SQL view
 [Generate](/pipeline/build/generate-artifacts) builds specialized outputs — artifacts — on top of your modeled cost data. This guide walks through building the two most common types: a **Time series indicator** (the artifact type behind every KPI) and a **Derived dataset** (a custom SQL view).
 
 <Note>
-  This assumes a modeled cost dataset already exists — normalized, attributed, and allocated (see [Model](/pipeline/model/overview)). Commitment-coverage reports use the same artifact-type picker but their own field set, not covered here.
+  This assumes a modeled cost dataset already exists — normalized, attributed, and allocated (see [Model](/pipeline/model/overview)).
 </Note>
 
 ## Choose the artifact type
@@ -22,8 +22,8 @@ In the editor, add a new artifact under **Generate** and choose an **Artifact ty
   <Card title="Derived dataset" icon="table">
     A custom view built with a SQL expression — covered below.
   </Card>
-  <Card title="Commitment coverage report" icon="file-contract">
-    Reserved-instance / savings-plan coverage and utilization — not covered here.
+  <Card title="Cost and usage table" icon="table-cells" href="/reference/artifact-types#cost-and-usage-table">
+    Several metrics side by side, from a preset — see Artifact types.
   </Card>
 </CardGroup>
 
@@ -35,7 +35,7 @@ In the editor, add a new artifact under **Generate** and choose an **Artifact ty
 
     <Steps>
       <Step title="General configuration">
-        Set the **Indicator name** (required) and, optionally, an **Artifact group** — the handle used to select this artifact later, when chaining, governing, or delivering it. Optionally add **preconditions** — cheap checks (for example *Provider has data* or *Data connection has data*, each with a name and provider/data connection) that must pass before the indicator runs.
+        Set the **Indicator name** (required) and, optionally, an **Artifact group** — the handle used to select this artifact later, when chaining, governing, or delivering it. Optionally add **preconditions** — cheap checks (for example *Provider has data* or *Data source has data*, each with a name and a provider or data source name) that must pass before the indicator runs.
       </Step>
       <Step title="Select the source data">
         Optionally add **cost selection filters** to ring-fence the rows this indicator aggregates — a **simple condition** (column, operator, value) or a **SQL condition**.
@@ -56,7 +56,7 @@ In the editor, add a new artifact under **Generate** and choose an **Artifact ty
 
     <Steps>
       <Step title="General configuration">
-        Set the **Derived dataset display name** (required) and, optionally, an **Artifact group** — the same handle-to-select-later mechanism as any artifact. Optionally add **preconditions** — the same *Provider has data* / *Data connection has data* checks available for every artifact type.
+        Set the **Derived dataset display name** (required) and, optionally, an **Artifact group** — the same handle-to-select-later mechanism as any artifact. Optionally add **preconditions** — the same *Provider has data* / *Data source has data* checks available for every artifact type.
       </Step>
       <Step title="SQL input">
         Write the **SQL query** that defines the derived dataset. Reference cost data and other artifacts by table name:

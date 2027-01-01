@@ -16,7 +16,7 @@ Getting a Stitcher account, GitHub access to your configuration repository, and 
     In the Stitcher Console, open **Pipelines**, click the **GitHub icon** for your pipeline, and choose **Edit pipeline configuration**. A browser tab opens VS Code already pointed at your repository. Install the editor there — nothing on your machine.
   </Card>
   <Card title="Desktop VS Code" icon="laptop-code">
-    Install the [Stitcher Editor](https://marketplace.visualstudio.com/items?itemName=StitcherAIInc.stitcherai-editor) from the **VS Code Marketplace** — search **Stitcher** in the Extensions view — then open a clone of your configuration repository.
+    Install the [Stitcher Editor](https://marketplace.visualstudio.com/items?itemName=StitcherAIInc.stitcherai-editor) from the **VS Code Marketplace** — search **Stitcher** in the Extensions view — then open a clone of your configuration repository. Requires VS Code 1.150 or later.
   </Card>
 </CardGroup>
 
@@ -42,14 +42,14 @@ The editor checks for newer versions of itself and shows a banner when one is av
     A browser tab opens the Stitcher sign-in page. Use **the same identity as the Stitcher Console** — your Stitcher account, or your corporate identity if your organization uses single sign-on. The first time, confirm the prompt to **trust the domain**.
   </Step>
   <Step title="Return to VS Code">
-    The browser hands control back to VS Code. The account area shows you're signed in, and your pipeline metadata loads.
+    If the browser asks to open Visual Studio Code, click **Open**, then **Close this tab**. If VS Code doesn't open, click **Open VS Code** on the page. The account area shows you're signed in, and your pipeline metadata loads.
   </Step>
 </Steps>
 
 To sign out, open the account menu at the bottom of the sidebar and choose **Sign out**. Signing out returns the editor to a plain text view of the repository — the schema browser, autocomplete, and AI chat need a signed-in session.
 
 <Info>
-Editor sessions last up to 12 hours, and end sooner after 12 hours idle; you're asked to sign in again after that. Signing out of the Stitcher Console also signs out the editor sessions you started from that browser — the sidebar then reads *"Not authorized on this pipeline… Sign out, then sign in again."*
+Editor sessions last up to 12 hours, and end sooner after 12 hours idle; you're asked to sign in again after that. A brief network drop doesn't sign you out: the Editor retries, then offers **Retry**, and keeps any chat message you were typing. Signing out of the Stitcher Console also signs out the editor sessions you started from that browser — the sidebar then reads *"Not authorized on this pipeline… Sign out, then sign in again."*
 </Info>
 
 ## How the editor chooses your environment
@@ -78,7 +78,7 @@ The schema browser, autocomplete, and AI chat all follow the selected environmen
 ## Verify it worked
 
 - The chat start page reads **What should we work on?**, with the Connect, Model, Build, and Engage stages and ready-made use cases.
-- The account menu's **Pipeline metadata** shows when it was last updated.
+- **Pipeline metadata**, under **Manage pipeline** in the sidebar header, shows when it was last updated.
 - Autocomplete offers columns and connections when you edit a configuration.
 
 If none of these appear, confirm the repository is still the open folder, then sign out and back in. The screenshots for each check are in [How to access Stitcher](/getting-started/access-stitcherai#verify-it-worked).

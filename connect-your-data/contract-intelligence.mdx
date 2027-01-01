@@ -21,7 +21,7 @@ It answers three questions:
     Write short **parsing instructions** in the source itself — markdown that says what matters in this agreement: term, committed amounts, rates, discounts, renewal terms. The form shows them formatted, with **Edit**. A source that still points at an instructions file offers **Move into this config** to bring them inline.
   </Step>
   <Step title="Parse into contract datasets">
-    Switch on and name the **contract datasets** you want — **SKU details**, **Cost data**, **Spend commitments**, **Prepayments**, **Discounts**. Each is a business dataset; they appear in the schema browser under Connect → Business like any other business data.
+    Switch on the **contract datasets** you want — **SKU details**, **Cost data**, **Spend commitments**, **Prepayments**, **Discounts**. Each is named for you as `<contract name> - <type>` (for example `Acme MSA - Discounts`), so contract names may use only letters, numbers, spaces, `-`, and `_`. Each is a business dataset; they appear in the schema browser under Connect → Business like any other business data.
   </Step>
 </Steps>
 
@@ -42,10 +42,10 @@ A live usage-based cost source — a Snowflake or Twilio feed, for example — c
 
 - When a usage feed is linked, the contract's consumption and committed-spend rows are dropped — the usage feed carries that cost — and the contract stays intelligence-only for commitment and liability, so the same spend is never counted twice. Fixed fees in the contract, such as services or support, are kept.
 - Mark the invoice's own cost source with **This cost source is an invoice** (or **This cost source is a usage statement** for prepaid statements). A linked invoice is kept out of the primary cost so it isn't counted on top of usage, but it is still read for reconciliation.
+- An invoice or usage statement source reads from a **Custom cost data** connection or a shared connection, and can't take its cost from a contract. Stitcher checks this before the run starts.
 - Invoice and statement links don't need a contract. A feed can link a contract, an invoice or usage statement, or all of them.
 - Only a **linked** invoice is kept out of cost. If an invoice is your only record of a vendor's spend, don't mark it — it is the cost source.
 - Several feeds can link the same invoice — one per region, for example — and reconciliation adds them together.
-- Invoices and statements arrive as files, so their cost source uses a Custom cost data connection or a shared connection.
 - A link that points at a source that doesn't exist, or isn't marked, fails the run rather than risk counting the vendor twice.
 
 ## Consumption and reconciliation
@@ -78,14 +78,11 @@ Contract artifacts are built in [Generate](/pipeline/build/generate-artifacts) l
   <Accordion title="Renewal/expiry tracker" icon="calendar-clock">
     One row per contract: expiry date, the as-of date, and days until expiry. Choose all contract-linked data sources or specific providers. Expiry thresholds (for example *expiring within 90 days*) are set as a [control](/pipeline/build/govern) on this artifact — the **Contract renewal** preset gives you Expired, ≤30 days, and ≤90 days tiers.
   </Accordion>
-  <Accordion title="Invoice reconciliation" icon="scale-balanced">
-    Compares each invoice with the summed cost of every usage feed linked to it for the billing month — billed cost and tax on each side, the variance (invoice minus usage) as an amount and a percentage, and a status: **Matched**, **Overbilled**, **Underbilled**, **Awaiting**, or **Overdue** (no invoice by your organization's financial close day in the following month — the 7th unless your administrator has changed it). **Matched** means the difference is within rounding tolerance. Run it for all invoice-linked sources or a named subset.
+  <Accordion title="Statement reconciliation" icon="scale-balanced">
+    Compares each invoice or usage statement with the summed cost of every usage feed linked to it for the month: an invoice on billed cost, a usage statement on effective cost, with tax kept separate. It reports the variance (statement minus usage) as an amount and a percentage, and a status: **Matched** (within rounding tolerance), **Over statement**, **Under statement**, **Awaiting**, **Overdue** (no statement by your organization's financial close day in the following month — the 7th unless your administrator has changed it), or **Not in usage**. Run it for all statement-linked sources or specific ones.
   </Accordion>
-  <Accordion title="Invoice audit" icon="magnifying-glass-dollar">
-    Breaks each invoice's reconciliation down by charge category and any cost columns you choose (for example service or region), so you can see which lines drive a variance. Values are matched loosely across invoice and usage; lines on only one side show as **Not invoiced** or **Not in usage**.
-  </Accordion>
-  <Accordion title="Usage statement reconciliation and audit" icon="file-invoice">
-    The prepaid counterpart of the invoice artifacts: compares a usage statement with its linked usage feeds on effective cost, with statuses **Matched**, **Overstated**, **Understated**, **Awaiting**, or **Overdue**, and an audit breakdown that marks lines **Not in statement**.
+  <Accordion title="Statement audit" icon="magnifying-glass-dollar">
+    Breaks each statement's reconciliation down by service, service category, charge category, and any columns you add (for example region), so you can see which lines drive a variance. Differently named values on each side are matched by AI; lines on only one side show as **Not in statement** or **Not in usage**. See [Artifact types](/reference/artifact-types#statement-intelligence).
   </Accordion>
 </AccordionGroup>
 

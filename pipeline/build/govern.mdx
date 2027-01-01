@@ -73,18 +73,17 @@ Pick the control type by the shape of the question.
 
 ## Ready-made controls
 
-For the contract, invoice, usage statement, and budget artifacts, you don't have to write conditions from scratch. Pick a **Preset** and the control's name and conditions are filled in; everything stays editable. Choose **Custom** to write your own.
+For the contract, statement reconciliation, and budget artifacts, you don't have to write conditions from scratch. Pick a **Preset** and the control's name and conditions are filled in; everything stays editable. Choose **Custom** to write your own.
 
 | Artifact | Preset | What it flags |
 |---|---|---|
 | Contract consumption | **Commitment consumption by percentage** / **by amount** | Over-run; approaching the limit (90% used, or within a buffer); under-use (more than 10% unspent, or above a buffer) |
 | Contract consumption | **Commitment use at term end** | A contract that ends over-committed, or more than 10% under — one verdict per contract |
 | Renewal/expiry tracker | **Contract renewal** | Expired, under 30 days, within 90 days — each contract reports only its closest tier |
-| Invoice reconciliation | **Invoice amount variance by percentage** / **by amount**, **Invoice overdue** | Overbilled or underbilled beyond a tolerance; an invoice not received by close |
-| Usage statement reconciliation | **Usage statement amount variance by percentage** / **by amount**, **Usage statement overdue** | Overstated or understated beyond a tolerance; a statement not received by close |
+| Statement reconciliation | **Statement amount variance by percentage** / **by amount**, **Statement overdue** | Over or under statement beyond a tolerance (±5% by default); a statement not received by close |
 | Budget variance | **Budget variance by percentage** / **by amount** | Over budget, more than 10% over, or under |
 
-Anomaly detection and the audit artifacts don't have presets. Write a custom control instead, for example to flag a *Higher than usual* anomaly above a set impact, or any line that is *Not invoiced*.
+Anomaly detection and the audit artifacts don't have presets. Write a custom control instead, for example to flag a *Higher than usual* anomaly above a set impact, or any line that is *Not in statement*.
 
 <Tip>
 Add **preconditions** to a control group to skip it when, for example, the provider has no data yet this month. A skipped group raises no alert, so a late feed doesn't look like a breach.

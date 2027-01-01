@@ -72,6 +72,22 @@ Provider data carries the **model, workspace, and API key**, and enrichment adds
 
 Once these measures exist, you can govern them like any other KPI — for example, alerting when cost per tenant or margin by feature crosses a threshold. See [Govern](/pipeline/build/govern).
 
+## AI cost columns
+
+AI detail lands in standard FOCUS columns, not in provider-specific columns, so the same query works across Anthropic, OpenAI, Cursor, and other AI providers. Five columns carry it:
+
+| Column | What it holds |
+|---|---|
+| `SkuPriceDetails` | What was priced, as key/value pairs. The FOCUS keys `ModelDeveloper`, `ModelId`, `ModelFamily`, `ModelVersion`, `TokenDirection` (Input or Output), and `TokenCacheAction` (Uncached, Read, or Write) appear with no prefix. Pricing attributes only one provider reports carry its prefix, such as a service tier, a batch or priority mode, or a context-window band (for example `x_openai_IsBatch`). |
+| `UsageDetails` | Activity that isn't priced itself, as key/value pairs: for example messages, conversations, and, for coding agents, sessions, commits, pull requests, and lines added. A metric several providers share has one name (`x_Sessions`, `x_Commits`), so you can compare coding agents side by side; a metric only one provider reports carries its prefix. |
+| `RequesterDetails` | Who or what made the request, as key/value pairs: a **Principal** entry (the user or service account, with its type, name, email, and groups where the provider reports them) and a **Credential** entry (the API key's name). |
+| `PrincipalId` | The id of the user or service account behind the usage |
+| `CredentialId` | The id of the API key used |
+
+Each provider fills these to the extent its data allows: an API that reports no key leaves `CredentialId` empty, and one that reports no user leaves `PrincipalId` empty. Where a coding agent's usage runs on a personal key, the key's owner is the principal, so coding-agent spend is attributed to the person using it.
+
+When usage detail can't be matched to its cost, for example usage that can't be split by API key and user, the billed cost is kept without that split rather than dropped. List prices follow each provider's published price sheet; a model that isn't on the sheet yet keeps its billed cost as its list cost.
+
 ## What the data can and can't carry
 
 <Warning>
