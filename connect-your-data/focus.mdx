@@ -22,14 +22,18 @@ FOCUS is an open standard, not a Stitcher format. Stitcher's founder co-created 
 
 ## Provider columns
 
-Every source fills the two FOCUS 1.3 provider columns, so you can find all of a provider's cost whichever way you bought it.
+A single charge can involve up to three companies: the one that sells the service, the cloud it runs on, and the one that invoices you. FOCUS keeps them in separate columns, so you can find all of a vendor's cost however you bought it.
 
-| Column | Holds |
-|---|---|
-| `ServiceProviderName` | The company that sells the service, for example `Snowflake`, or the seller of an AWS Marketplace or Google Cloud Marketplace listing |
-| `HostProviderName` | The cloud the service runs on, when you chose it, for example `AWS` for Snowflake or Databricks running in your AWS region |
+| Column | Holds | Example: Snowflake bought through AWS Marketplace |
+|---|---|---|
+| `ServiceProviderName` | The company that sells the service | `Snowflake` |
+| `HostProviderName` | The cloud the service runs on, when you chose it | `AWS` |
+| `InvoiceIssuerName` | The company that issues the invoice you pay | `AWS` |
+| `ProviderName`, `PublisherName` | The earlier FOCUS provider columns, kept for existing reports and filters | As the source reports them |
 
-Provider names are written one way everywhere, for example `AWS`, `Google Cloud`, `Microsoft`, `Anthropic`, `OpenAI`, `Snowflake`, and `Databricks`, whatever spelling the source uses. Contract-derived cost carries the vendor in both columns. The IT Finance Agent can break spend down by service provider or host provider.
+Use `ServiceProviderName` to see what each vendor costs you, `HostProviderName` to see how much of your spend runs on each cloud, and `InvoiceIssuerName` to match cost to the invoices you receive, as [statement reconciliation](/reference/artifact-types#statement-reconciliation) does.
+
+Provider names are written one way everywhere, for example `AWS`, `Google Cloud`, `Microsoft`, `Anthropic`, `OpenAI`, `Snowflake`, and `Databricks`, whatever spelling the source uses. Contract-derived cost carries the vendor as both the service and host provider. The IT Finance Agent can break spend down by service provider or host provider.
 
 ## Guaranteed vs best-effort columns
 
